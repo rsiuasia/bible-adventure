@@ -1,4 +1,4 @@
-import { el, art, button, roundButton, badge, page, comingSoon, guideSays, isWide, device, preload } from '../ui.js';
+import { el, art, button, roundButton, badge, page, guideSays, isWide, device, preload } from '../ui.js';
 import { t, pick } from '../i18n.js';
 import { go, redraw } from '../router.js';
 import { data } from '../content.js';
@@ -63,7 +63,7 @@ export default function map({ chapter } = {}) {
   const node = page({ background: `s_map_${d}`, cls: 'map' + (pick(data.chapters[now - 1]).length > 20 ? ' longname' : '') }, el('header', { class: 'top' },
     roundButton('back', t('backPlayers'), () => go('login')),
     el('div', { class: 'title' }, el('h1', {}, pick(data.chapters[now - 1])), el('div', { class: 'sub' }, t(isWide() ? 'mapCount' : 'mapCountShort', { s: season, n }))),
-    isWide() ? button('btn gold', null, comingSoon, t('myVerses')) : button('round', t('myVerses'), comingSoon, art('i_lamp'))),
+    isWide() ? button('btn gold', null, () => go('lamps'), t('myVerses')) : button('round', t('myVerses'), () => go('lamps'), art('i_lamp'))),
   el('nav', { class: 'chapters' }, chapters));
   node.insertBefore(stage, node.querySelector('.column'));
   return { node };

@@ -70,3 +70,73 @@ export function boardKey(board) {
   for (const c of JSON.stringify(board)) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
   return (h >>> 0).toString(36);
 }
+
+/** Three sums at one level. "words" says which written question the numbers go into. */
+export function sums(seed, level) {
+  const r = rng(seed);
+  const all = [];
+  if (level <= 2) {
+    const [low, high] = level === 1 ? [2, 5] : [6, 10];
+    for (let total = low; total <= high; total++) for (let a = 1; a < total; a++) if (level === 1 || (a > 1 && total - a > 1)) all.push([a, total - a]);
+  } else if (level === 3) {
+    for (let a = 11; a <= 18; a++) for (let b = a - 9; b <= 9; b++) all.push([a, -b]);
+  } else {
+    for (let a = 5; a <= 9; a++) for (let b = 5; b <= 9; b++) for (let c = 3; c <= 9; c++) if (a + b <= 20 && a + b - c > 2) all.push([a, b, -c]);
+  }
+  return r.shuffle(all).slice(0, 3).map((terms, i) => ({ terms, answer: terms.reduce((x, y) => x + y, 0), words: i }));
+}
+/** Three scales: the left side, what is on the right side, and what is missing there. */
+export function balance(seed, level) {
+  const r = rng(seed);
+  const all = [];
+  if (level <= 2) {
+    const [low, high] = level === 1 ? [2, 5] : [5, 10];
+    for (let total = low; total <= high; total++) for (let right = 1; right < total; right++) all.push({ left: [total], right });
+  } else if (level === 3) {
+    for (let a = 3; a <= 9; a++) for (let b = 3; b <= 9; b++) if (a + b >= 10 && a + b <= 13) for (let right = 6; right <= 9; right++) if (right !== a && right !== b && a + b - right > 1) all.push({ left: [a, b], right });
+  } else {
+    for (let a = 3; a <= 5; a++) for (let right = 5; right < a * 3 - 1; right++) if (a * 3 - right < 10) all.push({ left: [a, a, a], right });
+  }
+  return r.shuffle(all).slice(0, 3).map((x) => ({ ...x, answer: x.left.reduce((m, n) => m + n, 0) - x.right }));
+}
+/** Four numbers in a row. The right one can stand in any place. */
+export function numbers(seed, n, answer) {
+  const start = Math.max(1, answer - rng(seed + n * 977).int(4));
+  return [0, 1, 2, 3].map((i) => start + i);
+}
+
+const cellsOf = (w) => [...w.word].map((c, i) => [w.row + (w.down ? i : 0), w.col + (w.down ? 0 : i), c]);
+export const joined = (list) => {
+  const seen = new Set([0]);
+  for (let grew = true; grew;) {
+    grew = false;
+    list.forEach((w, i) => {
+      if (seen.has(i)) return;
+      const mine = new Set(cellsOf(w).map((c) => c[0] + ',' + c[1]));
+      if ([...seen].some((j) => cellsOf(list[j]).some((c) => mine.has(c[0] + ',' + c[1])))) { seen.add(i); grew = true; }
+    });
+  }
+  return seen.size === list.length;
+};
+/** The squares of a crossword. "help" is -1 for Easier, 0 for Just right and 1 for Harder. */
+export function crossword(words, written, help) {
+  let list = words.map((w, i) => ({ ...w, i }));
+  if (help < 0) for (let i = list.length - 1; i > 0; i--) { const less = list.filter((_, j) => j !== i); if (joined(less)) { list = less; break; } }
+  const cells = new Map();
+  list.forEach((w, n) => cellsOf(w).forEach(([row, col, letter], i) => {
+    const key = row + ',' + col;
+    const c = cells.get(key) || { row, col, letter, numbers: [], word: n, clash: false };
+    if (c.letter !== letter) c.clash = true;
+    if (i === 0) c.numbers.push(n + 1);
+    cells.set(key, c);
+  }));
+  let blanks = written.filter(([row, col]) => cells.has(row + ',' + col)).map(([row, col]) => cells.get(row + ',' + col));
+  // Easier fills in one letter more. Harder takes letters away, up to ten.
+  if (help < 0) blanks = blanks.filter((c, i) => blanks.findIndex((d) => d.word === c.word) === i);
+  if (help > 0) for (const c of cells.values()) if (!c.numbers.length && !blanks.includes(c) && blanks.length < 10) blanks.push(c);
+  blanks.sort((a, b) => a.word - b.word || a.row - b.row || a.col - b.col);
+  const all = [...cells.values()];
+  const top = Math.min(...all.map((c) => c.row)), left = Math.min(...all.map((c) => c.col));
+  all.forEach((c) => { c.row -= top; c.col -= left; });
+  return { words: list, cells: all, blanks, rows: Math.max(...all.map((c) => c.row)) + 1, cols: Math.max(...all.map((c) => c.col)) + 1 };
+}

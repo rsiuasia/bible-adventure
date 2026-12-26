@@ -39,7 +39,7 @@ export default function settings({ from }) {
     el('div', { class: 'row' }, el('span', {}, t(wide ? 'teacherPicture' : 'teacher')), el('div', { class: 'faces' }, !wide && button('soft', null, comingSoon, t('changePin')), teacherFaces)));
   const verse = data.verses[34];
   const quote = getLang() === 'zh' ? `「${verse.zh.text}」` : verse.en.text;
-  const record = card(t('recordVerse'), wide && el('p', {}, quote), wideButton(t('record'), comingSoon, { gold: true, mark: 'mic' }));
+  const record = card(t('recordVerse'), wide && el('p', {}, quote), wideButton(t('record'), () => go('recordings', { from }), { gold: true, mark: 'mic' }));
   record.classList.add('record');
   const grown = wide && card(t('grownUps'), el('div', { class: 'row' }, el('span', {}, t('teacherPin')), button('soft', null, comingSoon, t('change'))));
   const bible = button('bibleline', null, () => go('bibleText', { from }), t('bibleText'));

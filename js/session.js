@@ -2,11 +2,11 @@
 import * as store from './store.js';
 import { setLang, getLang } from './i18n.js';
 import { setEffects } from './sound.js';
-import { setReadAloud } from './voice.js';
+import { setReadAloud, setVoice } from './voice.js';
 let id = null;
 let langTouched = false;
 export const player = () => (id ? store.getPlayer(id) : null);
-export function apply(p) { setEffects(p.effects); setReadAloud(p.readAloud); }
+export function apply(p) { setEffects(p.effects); setReadAloud(p.readAloud); setVoice(p.voice); }
 export function enter(p) {
   id = p.id;
   // A language chosen on the login page goes with the player; otherwise the player's own is used.

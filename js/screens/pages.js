@@ -4,8 +4,9 @@ import { go } from '../router.js';
 import { data, story as find } from '../content.js';
 import * as store from '../store.js';
 import { player } from '../session.js';
-import { speak, autoSpeak, stop } from '../voice.js';
-import { nextStep, openStep } from './story.js';
+import { readPage, stop } from '../voice.js';
+import { hasRecording, pageKey } from '../record.js';
+import { goOn } from './story.js';
 
 /** Puts the key word in gold. In "joy ... joy" stories the first one is marked. */
 export function marked(words, key) {
@@ -32,16 +33,17 @@ export default function pages({ id, season, n, again }) {
   const open = (k) => go('pages', { id, season, n: k });
   const forward = () => {
     if (!last) return open(i + 1);
-    const step = nextStep(p, s, season);
-    return step ? openStep(id, step, season) : go('story', { id });
+    return goOn(id, season);
   };
   const words = pick(now).text;
   const dots = el('div', { class: 'pagedots', role: 'img', 'aria-label': t('pageOf', { n: i + 1, m: total }) }, full.pages.map((x, k) => el('i', { class: k <= i ? 'on' : '' })));
-  const speaker = speakerButton(() => speak(words));
+  const speaker = speakerButton(() => readPage(id, now.page, words));
   const text = el('p', { class: 'read' }, marked(words, pick(now).highlight));
   const picture = el('div', { class: 'picture' }, art(now.picture[d], '', pick(now.alt)));
   const label = last ? t('games') : t('nextPage');
-  if (!again) autoSpeak(words);
+  if (!again) readPage(id, now.page, words, true);
+  // A recorded page has its speaker even without a device voice.
+  hasRecording(pageKey(id, now.page, getLang())).then((yes) => { if (yes) speaker.classList.remove('speaker'); });
   const bar = { title: pick(s.title), sub: t('storyPage', { n: i + 1, m: total }), onBack: () => (i > 0 ? open(i - 1) : go('story', { id })) };
   const body = isWide()
     ? [picture, el('div', { class: 'under' }, el('div', { class: 'card text' }, text, speaker), el('div', { class: 'side' }, wideButton(label, forward, { gold: true, mark: 'next' }), dots))]

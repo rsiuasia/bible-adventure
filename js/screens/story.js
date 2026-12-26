@@ -11,9 +11,18 @@ const pictures = { maze: 'i_maze', match: 'i_sheep', odd: 'i_fish', sounds: { en
 export function nextStep(p, s, season) {
   const g = store.peek(p, s.id, season);
   if (!g.read) return 'story';
-  return gameList(s).find((x) => built.has(x) && !g.games[x]) || null;
+  return gameList(s).find((x) => built.has(x) && !g.games[x]) || (!g.verse && 'verse') || (!g.quiz && 'questions') || (!g.talk && 'talk') || null;
 }
-export function openStep(id, step, season) { return step === 'story' ? go('pages', { id, season }) : go('game', { id, game: step, season }); }
+const screens = { story: 'pages', verse: 'verse', questions: 'quiz', talk: 'talk' };
+export function openStep(id, step, season) { return screens[step] ? go(screens[step], { id, season }) : go('game', { id, game: step, season }); }
+/** Goes to the next step. When the last part is done, "Story finished" comes once. */
+export function goOn(id, season, show = false) {
+  const p = player();
+  const step = nextStep(p, find(id), season);
+  if (step) openStep(id, step, season);
+  else if (show || !store.peek(p, id, season).shown) go('finish', { id, season });
+  else go('story', { id });
+}
 
 export default function storyHome({ id }) {
   const p = player();
@@ -23,7 +32,7 @@ export default function storyHome({ id }) {
   const g = store.peek(p, id, season);
   if (p.here !== id) { p.here = id; store.save(p); }
   const full = data.full[id];
-  preload([...full.pages.map((x) => x.picture[d]), 'i_wise', 'b_shepherd']);
+  preload([...full.pages.map((x) => x.picture[d]), 'i_wise', 'b_shepherd', 'i_ewe', `s_night_${d}`]);
   const next = nextStep(p, s, season);
   const card = (key, done, picture, onTap) => {
     const b = button(`tile ${key === next ? 'gold' : ''}`, null, onTap, picture, el('span', {}, t(key)), done && badge('check'));
@@ -49,8 +58,8 @@ export default function storyHome({ id }) {
         el('div', { class: 'seasons' }, [1, 2, 3].map(seasonTab)),
         el('div', { class: 'tiles four' },
           card('story', g.read, art('i_book'), () => go('pages', { id, season })),
-          card('verse', g.verse, art('i_lamp'), comingSoon),
-          card('questions', g.quiz, el('span', { class: 'ask' }, '?'), comingSoon),
-          card('talk', g.talk, art('i_talk'), comingSoon)),
+          card('verse', g.verse, art('i_lamp'), () => go('verse', { id, season })),
+          card('questions', g.quiz, el('span', { class: 'ask' }, '?'), () => (g.read ? go('quiz', { id, season }) : guideSays(t('readFirst')))),
+          card('talk', g.talk, art('i_talk'), () => go('talk', { id, season }))),
         el('div', { class: 'tiles eight' }, gameList(s).map((key) => card(key, g.games[key], picture(key), built.has(key) ? () => go('game', { id, game: key, season }) : comingSoon)))))) };
 }

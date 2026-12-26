@@ -1,7 +1,7 @@
 // The frame around every game: question, guide, verse panel, Hint and Next.
 import { el, art, page, wideButton, roundButton, speakerButton, device, isWide } from '../ui.js';
 import { t, pick } from '../i18n.js';
-import { go } from '../router.js';
+import { go, redraw } from '../router.js';
 import { data, story as find, gameList } from '../content.js';
 import * as store from '../store.js';
 import { player } from '../session.js';
@@ -9,12 +9,16 @@ import { newSeed } from '../rng.js';
 import { boardKey } from './generate.js';
 import { speak, autoSpeak, stop } from '../voice.js';
 import { play } from '../sound.js';
-import { nextStep, openStep } from '../screens/story.js';
+import { goOn } from '../screens/story.js';
 import maze from './maze.js';
 import match from './match.js';
 import odd from './odd.js';
+import sounds from './sounds.js';
+import crossword from './crossword.js';
+import missing from './missing.js';
+import { sums, balance } from './numbers.js';
 
-const games = { maze, match, odd };
+const games = { maze, match, odd, sounds, crossword, missing, sums, balance };
 
 /** The saved board of an unfinished game, or a new board that was never used. */
 function getBoard(p, id, season, name, again) {
@@ -23,12 +27,17 @@ function getBoard(p, id, season, name, again) {
   const old = p.boards[slot];
   if (old && (again || (!old.finished && old.level === level))) return old;
   const used = (p.used[name] ??= []);
+  const full = data.full[id];
   let board;
+  let times = 0;
   do {
     const seed = newSeed();
     board = { seed, level, device: device(), tries: 0, finished: false, state: {} };
-    board.key = games[name].key ? boardKey(games[name].key(board)) : null;
-  } while (board.key && used.includes(board.key));
+    // The written sums come first. After that, new ones are made.
+    if (games[name].written && !times && level === season + 1) board.written = true;
+    board.key = games[name].key ? boardKey(games[name].key(board, full, season)) : null;
+    // A very small game can run out of new boards; then an old one may come again.
+  } while (board.key && used.includes(board.key) && ++times < 400);
   if (board.key) used.push(board.key);
   p.boards[slot] = board;
   store.save(p);
@@ -56,13 +65,13 @@ export default function game({ id, game: name, season, again }) {
 
   const next = isWide() ? wideButton(t('next'), forward, { gold: true, mark: 'next' }) : roundButton('next', t('next'), forward, 'gold');
   function forward() {
-    if (!progress.games[name]) { say(t('finishFirst')); return; }
-    const step = nextStep(p, s, season);
-    if (step) openStep(id, step, season); else go('story', { id });
+    if (g.advance?.()) return;
+    if (!progress.games[name] && !board.finished) { say(t('finishFirst')); return; }
+    goOn(id, season);
   }
 
   const g = games[name]({
-    board, season, d, level: board.level, story: s, full: data.full[id], say, save,
+    board, season, d, level: board.level, story: s, full: data.full[id], say, save, redraw,
     right: () => play('right'),
     /** Counts a wrong try. After the third one the game shows the answer. */
     wrong(hint) {
@@ -87,8 +96,9 @@ export default function game({ id, game: name, season, again }) {
   const hintButton = isWide() ? wideButton(t('hint'), hint, { mark: 'bulb' }) : roundButton('bulb', t('hint'), hint);
   const ask = pick(g.ask);
   say(g.message, false);
-  if (!again) autoSpeak(ask);
-  const speaker = speakerButton(() => speak(ask));
+  const aloud = g.aloud ? `${ask} ${g.aloud}` : ask;
+  if (!again) autoSpeak(aloud); else if (g.aloud && !board.finished && !board.state.ok) autoSpeak(g.aloud);
+  const speaker = speakerButton(() => speak(aloud));
   const guide = [art('i_wise', 'wise', t('guide')), bubble];
   const boardBox = el('div', { class: 'board' }, g.node);
   const number = gameList(s).indexOf(name) + 1;

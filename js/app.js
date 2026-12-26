@@ -12,6 +12,10 @@ import map from './screens/map.js';
 import story from './screens/story.js';
 import pages from './screens/pages.js';
 import settings, { bibleText } from './screens/settings.js';
+import verse from './screens/verse.js';
+import quiz from './screens/quiz.js';
+import { talk, finish, lamps } from './screens/finish.js';
+import recordings from './screens/recordings.js';
 import game from './games/game.js';
 
 const root = document.documentElement;
@@ -49,7 +53,7 @@ async function start() {
   store.init(data.version);
   console.info('Bible Adventure ' + data.version);
   setLang(store.getApp().lang || (/^zh/i.test(navigator.language) ? 'zh' : 'en'));
-  register({ login, newplayer, map, story, pages, settings, bibleText, game });
+  register({ login, newplayer, map, story, pages, settings, bibleText, game, verse, quiz, talk, finish, lamps, recordings });
   initVoice();
   fit();
   size = innerWidth + 'x' + innerHeight;

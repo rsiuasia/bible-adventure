@@ -349,91 +349,443 @@
  },
  "exit": {
   "en": "Exit",
-  "zh": "離開",
-  "new": true
+  "zh": "離開"
  },
  "close": {
   "en": "OK",
-  "zh": "好",
-  "new": true
+  "zh": "好"
  },
  "chapterN": {
   "en": "Chapter {n}, {t}",
-  "zh": "第 {n} 章，{t}",
-  "new": true
+  "zh": "第 {n} 章，{t}"
  },
  "seasonsDone": {
   "en": "{n} of 3 seasons finished",
-  "zh": "3 季完成了 {n} 季",
-  "new": true
+  "zh": "3 季完成了 {n} 季"
  },
  "youAreHere": {
   "en": "you are here",
-  "zh": "你在這裡",
-  "new": true
+  "zh": "你在這裡"
  },
  "typeName": {
   "en": "Type your name first.",
-  "zh": "先寫下你的名字。",
-  "new": true
+  "zh": "先寫下你的名字。"
  },
  "full": {
   "en": "There are already 6 players.",
-  "zh": "已經有 6 位玩家了。",
-  "new": true
+  "zh": "已經有 6 位玩家了。"
  },
  "finishFirst": {
   "en": "Finish this game first.",
-  "zh": "先完成這個遊戲吧。",
-  "new": true
+  "zh": "先完成這個遊戲吧。"
  },
  "showAnswer": {
   "en": "Here is the answer. Now you tap it!",
-  "zh": "答案在這裡，換你點點看！",
-  "new": true
+  "zh": "答案在這裡，換你點點看！"
  },
  "mazeHint": {
   "en": "Follow the little dots.",
-  "zh": "跟著小圓點走。",
-  "new": true
+  "zh": "跟著小圓點走。"
  },
  "allMatchHint": {
   "en": "Look at the face, the neck and the wool.",
-  "zh": "看看臉、脖子和羊毛。",
-  "new": true
+  "zh": "看看臉、脖子和羊毛。"
  },
  "seasonLocked": {
   "en": "Finish all 41 stories first. You have finished {n}.",
-  "zh": "要先完成全部 41 個故事。你已經完成了 {n} 個。",
-  "new": true
+  "zh": "要先完成全部 41 個故事。你已經完成了 {n} 個。"
  },
  "turnPhone": {
   "en": "Turn your phone",
-  "zh": "請把手機轉直",
-  "new": true
+  "zh": "請把手機轉直"
  },
  "addHome": {
   "en": "Add to Home Screen first, then make your player.",
-  "zh": "請先加入主畫面，再新增玩家。",
-  "new": true
+  "zh": "請先加入主畫面，再新增玩家。"
  },
  "bibleTextTitle": {
   "en": "Bible text",
-  "zh": "經文版權",
-  "new": true
+  "zh": "經文版權"
  },
  "choice": {
   "en": "Picture {n}",
-  "zh": "第 {n} 張圖",
-  "new": true
+  "zh": "第 {n} 張圖"
  },
  "mazeBoard": {
   "en": "Hedge maze",
-  "zh": "樹籬迷宮",
-  "new": true
+  "zh": "樹籬迷宮"
  },
  "comma": {
   "en": ": ",
   "zh": "："
+ },
+ "sumsAsk": {
+  "en": "Count the sheep and find the answer.",
+  "zh": "數一數羊，找出答案。"
+ },
+ "sumsStart": {
+  "en": "Count the sheep, then tap the number.",
+  "zh": "數一數羊，再點數字。"
+ },
+ "sumsWrong": {
+  "en": "Good try. Count the sheep one by one.",
+  "zh": "差一點！一隻一隻慢慢數。"
+ },
+ "sumsRight": {
+  "en": "Yes! Here comes the next one.",
+  "zh": "對了！下一題來了。"
+ },
+ "sumsDone": {
+  "en": "You solved every sum!",
+  "zh": "每一題都算對了！"
+ },
+ "threeSums": {
+  "en": "3 sums in this game",
+  "zh": "這個遊戲有 3 題"
+ },
+ "balanceAsk": {
+  "en": "Make both sides the same number.",
+  "zh": "讓兩邊的羊一樣多。"
+ },
+ "balanceStart": {
+  "en": "How many more sheep make both sides the same?",
+  "zh": "再加幾隻羊，兩邊才會一樣多？"
+ },
+ "balanceWrong": {
+  "en": "Good try. Count both sides again.",
+  "zh": "差一點！兩邊再數一次。"
+ },
+ "balanceRight": {
+  "en": "Yes! Both sides are the same.",
+  "zh": "對了！兩邊一樣多。"
+ },
+ "balanceDone": {
+  "en": "Every scale is level. Well done!",
+  "zh": "每一個天平都平了，做得好！"
+ },
+ "scaleAlt": {
+  "en": "A balance scale with sheep on both sides",
+  "zh": "兩邊都有羊的天平"
+ },
+ "crosswordAsk": {
+  "en": "Tap the letters to finish each word.",
+  "zh": "點一點下面的字，把詞填完整。"
+ },
+ "lightTheVerse": {
+  "en": "Light the verse",
+  "zh": "點亮經文"
+ },
+ "verseStart": {
+  "en": "Which word comes next?",
+  "zh": "下一個是哪個詞？"
+ },
+ "verseWrong": {
+  "en": "Good try. Read from the start and listen for the next word.",
+  "zh": "差一點！從頭讀一次，聽聽下一個是什麼。"
+ },
+ "verseDone": {
+  "en": "You lit the whole verse! Now read it together.",
+  "zh": "整節經文都點亮了！一起讀一次。"
+ },
+ "listen": {
+  "en": "Listen",
+  "zh": "聽"
+ },
+ "hearVerse": {
+  "en": "Hear the verse",
+  "zh": "聽經文"
+ },
+ "storyQuestions": {
+  "en": "Story questions",
+  "zh": "故事問題"
+ },
+ "pickRight": {
+  "en": "Pick the right answer.",
+  "zh": "選出對的答案。"
+ },
+ "pickBest": {
+  "en": "Pick the best way.",
+  "zh": "選出最好的做法。"
+ },
+ "fromStory": {
+  "en": "Pick the answer from the story.",
+  "zh": "從故事裡找答案。"
+ },
+ "whatDo": {
+  "en": "What would you do?",
+  "zh": "你會怎麼做？"
+ },
+ "withOthers": {
+  "en": "With others",
+  "zh": "和別人相處"
+ },
+ "inHeart": {
+  "en": "In my heart",
+  "zh": "我的心裡"
+ },
+ "notAnswer": {
+  "en": "That is not the answer",
+  "zh": "這不是答案喔"
+ },
+ "betterWay": {
+  "en": "Is there a better way?",
+  "zh": "有沒有更好的做法？"
+ },
+ "readPart": {
+  "en": "Let us read that part again.",
+  "zh": "我們再讀一次那一段吧。"
+ },
+ "readThen": {
+  "en": "Read this part of the story again. Then come back and try the question.",
+  "zh": "先再讀一次這一段故事，再回來回答。"
+ },
+ "readAgain": {
+  "en": "Read the story again",
+  "zh": "再讀一次故事"
+ },
+ "lookHere": {
+  "en": "Look for the answer on this page.",
+  "zh": "在這一頁找答案。"
+ },
+ "pageShows": {
+  "en": "What does this page show us?",
+  "zh": "這一頁教我們什麼？"
+ },
+ "backToQuestion": {
+  "en": "Back to the question",
+  "zh": "回到題目"
+ },
+ "tryAgain": {
+  "en": "Now try the question again.",
+  "zh": "現在再試一次。"
+ },
+ "talkWith": {
+  "en": "Talk with Dad or Mom",
+  "zh": "和爸爸媽媽聊一聊"
+ },
+ "nextQuestion": {
+  "en": "Next question",
+  "zh": "下一題"
+ },
+ "talkTogether": {
+  "en": "Talk together",
+  "zh": "一起談一談"
+ },
+ "openBible": {
+  "en": "Open your Bible",
+  "zh": "打開聖經"
+ },
+ "chooseOne": {
+  "en": "Choose one thing to do",
+  "zh": "選一件事來做"
+ },
+ "lightLantern": {
+  "en": "Light the lantern",
+  "zh": "點亮燈"
+ },
+ "lanternLit": {
+  "en": "Your lantern is lit.",
+  "zh": "你的燈點亮了。"
+ },
+ "openSeason2": {
+  "en": "Finish all 41 stories to open Season 2.",
+  "zh": "完成全部 41 個故事，就會開放第 2 季。"
+ },
+ "nextStory": {
+  "en": "Next story",
+  "zh": "下一個故事"
+ },
+ "soundsAsk": {
+  "en": "Tap the pictures that start with {s}.",
+  "zh": "點一點{s}開頭的圖。"
+ },
+ "crossNext": {
+  "en": "Find the next letter for word {n}.",
+  "zh": "找出第 {n} 題的下一個字。"
+ },
+ "crossWrong": {
+  "en": "Good try. Say the word slowly.",
+  "zh": "差一點！慢慢唸出這個詞。"
+ },
+ "crossDone": {
+  "en": "You finished the whole crossword!",
+  "zh": "整個填字遊戲都完成了！"
+ },
+ "missingAsk": {
+  "en": "Tap the first letter.",
+  "zh": "點一點少掉的那個字。"
+ },
+ "missingAsk2": {
+  "en": "Tap the letter that is missing.",
+  "zh": "點一點少掉的那個字。"
+ },
+ "missingStart": {
+  "en": "How does the word start?",
+  "zh": "少了哪一個字？"
+ },
+ "missingWrong": {
+  "en": "Good try. Say the word slowly: {w}.",
+  "zh": "差一點！慢慢唸這個詞：{w}。"
+ },
+ "missingDone": {
+  "en": "You found every letter!",
+  "zh": "你把每個字都找到了！"
+ },
+ "questionOf": {
+  "en": "Question {n} of 5",
+  "zh": "第 {n} 題，共 5 題"
+ },
+ "storyPageOf": {
+  "en": "Story, page {n} of {m}",
+  "zh": "故事第 {n} 頁，共 {m} 頁"
+ },
+ "storyFinished": {
+  "en": "Story finished!",
+  "zh": "故事完成了！"
+ },
+ "ofStories": {
+  "en": "{n} of 41 stories",
+  "zh": "{n}/41 個故事"
+ },
+ "moreStories": {
+  "en": "{n} more stories to go",
+  "zh": "還有 {n} 個故事"
+ },
+ "lanternsLit": {
+  "en": "{n} of 41 lanterns lit",
+  "zh": "41 盞燈，點亮了 {n} 盞"
+ },
+ "find": {
+  "en": "Find",
+  "zh": "翻到"
+ },
+ "readWith": {
+  "en": ". Read it with Dad or Mom.",
+  "zh": "，和爸爸或媽媽一起讀。"
+ },
+ "sayWord": {
+  "en": "Say the word slowly: {w}.",
+  "zh": "慢慢唸這個詞：{w}。",
+  "new": true
+ },
+ "countHint": {
+  "en": "Count the sheep one by one.",
+  "zh": "一隻一隻慢慢數。",
+  "new": true
+ },
+ "balanceHint": {
+  "en": "Count both sides again.",
+  "zh": "兩邊再數一次。",
+  "new": true
+ },
+ "soundsHint": {
+  "en": "Say the name of each picture. Listen to the start.",
+  "zh": "唸出每張圖的名字，聽聽開頭的音。",
+  "new": true
+ },
+ "letter": {
+  "en": "Letter {x}",
+  "zh": "字：{x}",
+  "new": true
+ },
+ "readFirst": {
+  "en": "Read the story first.",
+  "zh": "先讀故事吧。",
+  "new": true
+ },
+ "answerFirst": {
+  "en": "Pick an answer first.",
+  "zh": "先選一個答案吧。",
+  "new": true
+ },
+ "verseFirst": {
+  "en": "Finish the verse first.",
+  "zh": "先完成經文吧。",
+  "new": true
+ },
+ "noLantern": {
+  "en": "Finish a story, and its lantern lights up here.",
+  "zh": "完成一個故事，它的燈就會在這裡亮起來。",
+  "new": true
+ },
+ "askRecord": {
+  "en": "Ask Dad or Mom to record this verse in Settings.",
+  "zh": "請爸爸或媽媽到設定裡錄這節經文。",
+  "new": true
+ },
+ "recordings": {
+  "en": "Record",
+  "zh": "錄音"
+ },
+ "recordHelp": {
+  "en": "Record in your own voice. It stays on this device.",
+  "zh": "用你的聲音錄音，只會存在這台裝置上。",
+  "new": true
+ },
+ "stopRecord": {
+  "en": "Stop",
+  "zh": "停止",
+  "new": true
+ },
+ "deleteRecord": {
+  "en": "Delete",
+  "zh": "刪除"
+ },
+ "deleteAsk": {
+  "en": "Delete this recording?",
+  "zh": "要刪除這段錄音嗎？",
+  "new": true
+ },
+ "keep": {
+  "en": "Keep it",
+  "zh": "留著",
+  "new": true
+ },
+ "again": {
+  "en": "Again",
+  "zh": "重錄",
+  "new": true
+ },
+ "noMic": {
+  "en": "The microphone is off. Turn it on for this app in the settings of your device.",
+  "zh": "麥克風沒有打開。請到裝置的設定裡，讓這個程式使用麥克風。",
+  "new": true
+ },
+ "lampLit": {
+  "en": "{t}, verse learned",
+  "zh": "{t}，經文學會了"
+ },
+ "lampOff": {
+  "en": "Story {n}, not lit yet",
+  "zh": "故事 {n}，還沒點亮"
+ },
+ "justLit": {
+  "en": ", just lit",
+  "zh": "，剛點亮"
+ },
+ "questionWord": {
+  "en": "Question",
+  "zh": "問題"
+ },
+ "ofFive": {
+  "en": "{n} of 5",
+  "zh": "{n} / 5"
+ },
+ "versionESV": {
+  "en": "ESV",
+  "zh": "ESV"
+ },
+ "versionCNVT": {
+  "en": "新譯本",
+  "zh": "新譯本"
+ },
+ "verseIn": {
+  "en": "English",
+  "zh": "中文"
+ },
+ "notSaved": {
+  "en": "The recording was not saved. Please try again.",
+  "zh": "錄音沒有存好，請再錄一次。",
+  "new": true
  }
 }

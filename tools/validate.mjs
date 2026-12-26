@@ -23,6 +23,8 @@ for (const f of walk('js')) for (const m of text(f).matchAll(/\bt\('(\w+)'[,)]/g
 // Stories
 const { stories } = json('content/stories.json');
 const verses = json('content/verses.json').verses;
+const questions = json('content/questions.json');
+const artFile = (n) => (n === 'lost' ? 'i_sheep1000' : /^[a-z]_/.test(n) ? n : 'i_' + n);
 const picture = (n, where) => ok(existsSync(join(root, `art/${n}.webp`)), `${where}: the picture ${n}.webp is missing.`);
 ok(stories.length === 41, 'There must be 41 stories.');
 for (const s of stories) {
@@ -41,9 +43,44 @@ for (const s of stories) {
   }
   for (const o of Object.values(f.odd)) for (const c of o.choices) for (const n of c.art === 'friends' ? ['c_builder', 'c_ruth'] : [c.art]) picture(n, `${name}, Odd one out`);
   for (const list of Object.values(f.sums)) for (const q of list) ok(q.terms.reduce((a, b) => a + b, 0) === q.answer, `${name}: the sum ${q.terms} is not ${q.answer}.`);
+  for (const l of ['en', 'zh']) for (const [n, set] of Object.entries(f.sounds[l])) {
+    ok(set.pictures.filter((x) => x.right).length >= 2, `${name}, Beginning sounds, season ${n}, ${l}: at least two pictures must be right.`);
+    for (const x of set.pictures) { picture(artFile(x.art), `${name}, Beginning sounds`); ok(x.note, `${name}, Beginning sounds, season ${n}, ${l}: "${x.art}" needs a note.`); }
+  }
+  for (const l of ['en', 'zh']) for (const [n, set] of Object.entries(f.missing[l])) for (const w of set.words) {
+    picture(artFile(w.art), `${name}, Missing letter`);
+    ok([...w.word][w.gap] && set.tiles.includes([...w.word][w.gap]), `${name}, Missing letter, season ${n}, ${l}: the letter missing in "${w.word}" is not among the tiles.`);
+  }
+  for (const l of ['en', 'zh']) for (const [n, list] of Object.entries(f.crossword[l])) for (const help of [-1, 0, 1]) {
+    const where = `${name}, Crossword, season ${n}, ${l}`;
+    const g = make.crossword(list, f.crosswordBlanks[l][n], help);
+    ok(g.cells.every((c) => !c.clash), `${where}: two words cross with different letters.`);
+    ok(make.joined(g.words), `${where}: the words are not all joined.`);
+    ok(g.blanks.length && f.crosswordBlanks[l][n].every(([row, col]) => list.some((w) => [...w.word].some((_, i) => w.row + (w.down ? i : 0) === row && w.col + (w.down ? 0 : i) === col))), `${where}: an empty square is outside the words.`);
+    ok(g.words.every((w, i) => [...w.word].length > g.blanks.filter((b) => b.word === i).length), `${where}: a word has no letter to start with.`);
+    for (const w of list) if (!/\s/.test(w.clue) && /^[a-z_0-9]+$/.test(w.clue)) picture(artFile(w.clue), where);
+  }
+  for (const [n, list] of Object.entries(f.balance)) for (const q of list) ok(q.left.reduce((a, b) => a + b, 0) === q.right + q.answer, `${name}, Make it balance, season ${n}: ${q.left} is not ${q.right} + ${q.answer}.`);
+  for (const n of [1, 2, 3]) {
+    ok(f.sums[n].length === 3 && f.balance[n].length === 3, `${name}, season ${n} needs 3 sums and 3 scales.`);
+    ok(f.talk[n]?.en.do.length === 3 && f.talk[n]?.zh.do.length === 3, `${name}, Talk and do, season ${n} needs three things to do.`);
+    const set = questions.filter((q) => q.story === s.id && q.season === n);
+    if (n > 1 && !set.length) continue; // comes in a later phase
+    ok(set.length === 5 && [1, 2, 3, 4, 5].every((k) => set.some((q) => q.number === k)), `${name}, season ${n} needs questions 1 to 5.`);
+    for (const l of ['en', 'zh']) ok(f.quizYes[n]?.[l].length === 5, `${name}, season ${n}: five explanations are needed (${l}).`);
+    for (const q of set) {
+      const at = `Question ${q.id}`;
+      ok(q.pageStory || f.pages.some((p) => p.page === q.page), `${at}: page ${q.page} is not in the story.`);
+      ok(q.kind === ['', 'story', 'story', 'story', 'others', 'self'][q.number], `${at}: the kind "${q.kind}" is in the wrong place.`);
+      for (const l of ['en', 'zh']) ok(q[l]?.ask && new Set([q[l].answer, ...q[l].wrong]).size === 3, `${at}: it needs three different choices (${l}).`);
+      if (q.kind !== 'story') { for (const d of ['ipad', 'iphone']) picture(q.picture[d], at); ok(q.en.talk && q.zh.talk && q.alt?.en && q.alt?.zh, `${at} needs a talk line and a picture description.`); }
+    }
+  }
   const v = verses[s.id];
   if (!v) { fail(`${name} has no verse.`); continue; }
   ok(v.en.parts.join(' ') === v.en.text, `${name}: the English verse parts do not make the verse.`);
+  ok(!v.zh.words || v.zh.words.join('') === v.zh.text, `${name}: the Chinese verse words do not make the verse.`);
+  for (const l of ['en', 'zh']) ok(lines['version' + v[l].version], `${name}: the Bible version "${v[l].version}" has no name in app-text.json.`);
   ok(v.zh.parts.join('') === v.zh.text, `${name}: the Chinese verse parts do not make the verse.`);
 }
 
@@ -65,6 +102,22 @@ for (const level of [1, 2, 3, 4, 5]) for (let seed = 1; seed <= 200; seed++) {
   const [count, find] = make.matchSize[level];
   ok(b.cards.length === count && b.cards.filter((c) => c === b.target).length === find, `Find the match, level ${level}: board ${seed} has the wrong number of matches.`);
   ok(b.cards.every((c) => c === b.target || [1, 2].includes(make.difference(c, b.target))), `Find the match, level ${level}: board ${seed} has a picture that is too different.`);
+}
+const sumRange = { 1: [1, 5], 2: [1, 10], 3: [2, 17], 4: [3, 17] };
+for (const level of [1, 2, 3, 4]) for (let seed = 1; seed <= 200; seed++) {
+  const set = make.sums(seed * 7907, level);
+  ok(set.length === 3 && new Set(set.map((q) => String(q.terms))).size === 3, `Story sums, level ${level}: board ${seed} does not have three different sums.`);
+  for (const [i, q] of set.entries()) {
+    const total = q.terms.reduce((a, b) => a + b, 0);
+    ok(total === q.answer && total >= sumRange[level][0] && total <= sumRange[level][1], `Story sums, level ${level}: ${q.terms} is outside the rule.`);
+    ok(make.numbers(seed, i, q.answer).filter((n) => n === q.answer).length === 1, `Story sums, level ${level}: board ${seed} does not have one right answer.`);
+  }
+  const scales = make.balance(seed * 7901, level);
+  ok(scales.length === 3 && new Set(scales.map((q) => JSON.stringify(q))).size === 3, `Make it balance, level ${level}: board ${seed} does not have three different scales.`);
+  for (const [i, q] of scales.entries()) {
+    ok(q.answer > 0 && q.left.reduce((a, b) => a + b, 0) === q.right + q.answer, `Make it balance, level ${level}: board ${seed} is wrong.`);
+    ok(make.numbers(seed, i, q.answer).filter((n) => n === q.answer).length === 1, `Make it balance, level ${level}: board ${seed} does not have one right answer.`);
+  }
 }
 for (const k of make.sheep) picture('i_sheep' + k, 'Find the match');
 

@@ -26,6 +26,7 @@ const paths = {
   lock: '<rect x="7" y="14" width="18" height="13" rx="3"/><path d="M11 14v-4a5 5 0 0 1 10 0v4"/>',
   speaker: '<path d="M5 13v6h5l7 6V7l-7 6ZM22 12q3 4 0 8M25 9q6 7 0 14"/>',
   bulb: '<path d="M12 22h8M13 27h6M16 5a8 8 0 0 0-5 14c1 1 1 2 1 3h8c0-1 0-2 1-3a8 8 0 0 0-5-14Z"/>',
+  stop: '<rect x="8" y="8" width="16" height="16" rx="2"/>',
   mic: '<rect x="12" y="4" width="8" height="14" rx="4"/><path d="M7 15q0 8 9 8t9-8M16 23v5"/>',
 };
 export function icon(name, cls = '') {
@@ -64,13 +65,20 @@ export const dayBackground = () => `s_day_${device()}`;
 export const speakerButton = (onTap) => roundButton('speaker', t('readAloudBtn'), onTap, 'pale speaker');
 export const badge = (name) => el('span', { class: 'badge' }, icon(name));
 
+/** A picture named in a content file. Names without a prefix are i_<name>. */
+export function thing(name, cls = '') {
+  if (name === 'lost') return el('span', { class: 'thing lost ' + cls }, art('i_sheep1000'), el('b', {}, '?'));
+  const file = /^[a-z]_/.test(name) ? name : 'i_' + name;
+  return art(file, `thing ${file.startsWith('b_') ? 'round-art skyback' : ''} ${file.startsWith('c_') ? 'person' : ''} ${cls}`);
+}
+
 /** The guide says something in a card over the screen. */
-export function guideSays(words) {
+export function guideSays(words, ...buttons) {
   const layer = document.getElementById('overlay');
   const close = () => layer.replaceChildren();
   layer.replaceChildren(el('div', { class: 'veil', onclick: (e) => { if (e.target === e.currentTarget) close(); } },
     el('div', { class: 'card say', role: 'dialog', 'aria-modal': 'true' },
-      art('i_wise', 'wise', t('guide')), el('p', {}, words), wideButton(t('close'), close, { gold: true }))));
+      art('i_wise', 'wise', t('guide')), el('p', {}, words), buttons.length ? el('div', { class: 'two' }, buttons.map(([label, onTap, gold]) => wideButton(label, () => { close(); onTap?.(); }, { gold }))) : wideButton(t('close'), close, { gold: true }))));
   layer.querySelector('.btn').focus({ preventScroll: true });
 }
 export const comingSoon = () => guideSays(t('comingSoon'));
