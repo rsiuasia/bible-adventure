@@ -191,6 +191,11 @@
      "Make a card for someone you miss",
      "Pray for someone who feels lost",
      "Go with a friend who feels shy"
+    ],
+    "feelings": [
+     "scared",
+     "safe",
+     "happy"
     ]
    },
    "zh": {
@@ -199,6 +204,11 @@
      "做一張卡片給你想念的人",
      "為一個迷惘的人禱告",
      "陪一個害羞的朋友一起去"
+    ],
+    "feelings": [
+     "害怕",
+     "安全",
+     "開心"
     ]
    }
   },
@@ -209,6 +219,11 @@
      "Invite someone new to church",
      "Say sorry to God, and thank him",
      "Welcome someone who was away"
+    ],
+    "feelings": [
+     "lost",
+     "found",
+     "joy"
     ]
    },
    "zh": {
@@ -217,6 +232,11 @@
      "邀請新朋友來教會",
      "向神認錯，也感謝祂",
      "歡迎很久沒來的人"
+    ],
+    "feelings": [
+     "迷失",
+     "找到了",
+     "喜樂"
     ]
    }
   }
@@ -1462,5 +1482,19 @@
    "chapter": "15",
    "verses": "3–7"
   }
+ },
+ "verseTiles": {
+  "en": [
+   "sheep",
+   "counted",
+   "friends",
+   "found"
+  ],
+  "zh": [
+   "羊",
+   "朋友",
+   "歡樂，",
+   "回家"
+  ]
  }
 }

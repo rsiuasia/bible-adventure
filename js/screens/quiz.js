@@ -5,6 +5,7 @@ import { go } from '../router.js';
 import { data, story as find, questionsFor } from '../content.js';
 import * as store from '../store.js';
 import { player } from '../session.js';
+import { titleLine } from './story.js';
 import { rng, newSeed } from '../rng.js';
 import { speak, autoSpeak, stop, readPage } from '../voice.js';
 import { hasRecording, pageKey } from '../record.js';
@@ -34,8 +35,9 @@ export default function quiz({ id, season, again }) {
   const words = pick(q);
   const life = q.kind !== 'story';
   const from = q.pageStory || id;
-  const pages = data.full[from].pages;
-  const reading = pages[q.page - 1];
+  // A page of another story comes from the question itself, until that story is ready.
+  const pages = data.full[from]?.pages || [];
+  const reading = pages[q.page - 1] || { page: null, en: { text: q.read?.en }, zh: { text: q.read?.zh }, picture: find(from).art.scene, alt: find(from).title };
   const last = state.n === list.length - 1;
   const choices = [words.answer, ...words.wrong];
   const talk = life && state.ok;
@@ -74,9 +76,9 @@ export default function quiz({ id, season, again }) {
       wideButton(t('readAgain'), () => move({ view: 'read' }), { gold: true, mark: 'next' }));
   } else if (state.view === 'read') {
     const text = pick(reading).text;
-    aloud = () => readPage(from, reading.page, text);
+    aloud = () => (reading.page ? readPage(from, reading.page, text) : speak(text));
     const speaker = speakerButton(aloud);
-    hasRecording(pageKey(from, reading.page, getLang())).then((yes) => { if (yes) speaker.classList.remove('speaker'); });
+    if (reading.page) hasRecording(pageKey(from, reading.page, getLang())).then((yes) => { if (yes) speaker.classList.remove('speaker'); });
     const name = from === id ? t('storyPageOf', { n: q.page, m: pages.length }) : pick(find(from).title);
     inside = el('div', { class: 'readview' }, el('div', { class: 'quizpicture' }, art(reading.picture[d], '', pick(reading.alt))),
       el('div', {}, el('small', {}, name), el('div', { class: 'readline' }, el('p', {}, text), speaker)),
@@ -95,7 +97,8 @@ export default function quiz({ id, season, again }) {
     if (heard) autoSpeak(heard);
     else if (state.view === 'ask') autoSpeak(question);
     else if (state.view === 'wrong') autoSpeak(`${stops(wrongTitle)} ${t('readThen')}`);
-    else readPage(from, reading.page, pick(reading).text, true);
+    else if (reading.page) readPage(from, reading.page, pick(reading).text, true);
+    else autoSpeak(pick(reading).text);
   }
 
   const bubble = el('div', { class: 'bubble', 'aria-live': 'polite' }, message);
@@ -114,5 +117,5 @@ export default function quiz({ id, season, again }) {
       el('div', { class: 'guide' }, guide),
       el('div', { class: 'card count' }, el('h2', {}, count), lamps), next))]
     : [board, el('div', { class: 'guide' }, guide, next), el('div', { class: 'card count' }, el('strong', { 'aria-label': count }, t('questionWord'), el('br'), t('ofFive', { n: state.n + 1 })), lamps)];
-  return { node: page({ background: s.art.background[d], cls: 'quiz', bar: { title: t('storyQuestions'), sub: pick(s.title), onBack: () => go('story', { id }) } }, ...body), onLeave: stop };
+  return { node: page({ background: s.art.background[d], cls: 'quiz', bar: { title: t('storyQuestions'), sub: titleLine(s, season), onBack: () => go('story', { id, season }) } }, ...body), onLeave: stop };
 }

@@ -80,6 +80,8 @@ export function sums(seed, level) {
     for (let total = low; total <= high; total++) for (let a = 1; a < total; a++) if (level === 1 || (a > 1 && total - a > 1)) all.push([a, total - a]);
   } else if (level === 3) {
     for (let a = 11; a <= 18; a++) for (let b = a - 9; b <= 9; b++) all.push([a, -b]);
+  } else if (level === 5) {
+    for (let a = 10; a <= 15; a++) for (let b = 10; b <= 15; b++) all.push([a, b]);
   } else {
     for (let a = 5; a <= 9; a++) for (let b = 5; b <= 9; b++) for (let c = 3; c <= 9; c++) if (a + b <= 20 && a + b - c > 2) all.push([a, b, -c]);
   }
@@ -94,10 +96,13 @@ export function balance(seed, level) {
     for (let total = low; total <= high; total++) for (let right = 1; right < total; right++) all.push({ left: [total], right });
   } else if (level === 3) {
     for (let a = 3; a <= 9; a++) for (let b = 3; b <= 9; b++) if (a + b >= 10 && a + b <= 13) for (let right = 6; right <= 9; right++) if (right !== a && right !== b && a + b - right > 1) all.push({ left: [a, b], right });
+  } else if (level === 5) {
+    // 3 × 5 = 20 − ?: the right side has too many.
+    for (let times = 2; times <= 5; times++) for (let a = 2; a <= 5; a++) for (let right = 10; right <= 20; right++) if (times * a >= 6 && right - times * a >= 2 && right - times * a <= 9) all.push({ left: Array(times).fill(a), right, take: true });
   } else {
     for (let a = 3; a <= 5; a++) for (let right = 5; right < a * 3 - 1; right++) if (a * 3 - right < 10) all.push({ left: [a, a, a], right });
   }
-  return r.shuffle(all).slice(0, 3).map((x) => ({ ...x, answer: x.left.reduce((m, n) => m + n, 0) - x.right }));
+  return r.shuffle(all).slice(0, 3).map((x) => ({ ...x, answer: Math.abs(x.left.reduce((m, n) => m + n, 0) - x.right) }));
 }
 /** Four numbers in a row. The right one can stand in any place. */
 export function numbers(seed, n, answer) {

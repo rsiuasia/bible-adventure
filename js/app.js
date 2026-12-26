@@ -14,7 +14,8 @@ import pages from './screens/pages.js';
 import settings, { bibleText } from './screens/settings.js';
 import verse from './screens/verse.js';
 import quiz from './screens/quiz.js';
-import { talk, finish, lamps } from './screens/finish.js';
+import { talk, finish, seasonDone, lamps } from './screens/finish.js';
+import pin from './screens/pin.js';
 import recordings from './screens/recordings.js';
 import game from './games/game.js';
 
@@ -50,10 +51,10 @@ function guardGestures() {
 
 async function start() {
   await loadContent();
-  store.init(data.version);
+  store.init(data.version, new URLSearchParams(location.search).get('preview') === '1');
   console.info('Bible Adventure ' + data.version);
   setLang(store.getApp().lang || (/^zh/i.test(navigator.language) ? 'zh' : 'en'));
-  register({ login, newplayer, map, story, pages, settings, bibleText, game, verse, quiz, talk, finish, lamps, recordings });
+  register({ login, newplayer, map, story, pages, settings, bibleText, game, verse, quiz, talk, finish, seasonDone, lamps, recordings, pin });
   initVoice();
   fit();
   size = innerWidth + 'x' + innerHeight;

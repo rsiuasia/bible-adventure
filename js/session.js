@@ -12,13 +12,13 @@ export function enter(p) {
   // A language chosen on the login page goes with the player; otherwise the player's own is used.
   if (langTouched) { p.lang = getLang(); store.save(p); } else { setLang(p.lang); }
   langTouched = false;
-  store.saveApp({ last: p.id, lang: p.lang });
+  if (p.id !== store.PREVIEW) store.saveApp({ last: p.id, lang: p.lang });
   apply(p);
 }
 export function leaveSession() { id = null; }
 export function switchLanguage(l, p) {
   setLang(l);
-  store.saveApp({ lang: l });
+  if (p?.id !== store.PREVIEW) store.saveApp({ lang: l });
   if (p) { p.lang = l; store.save(p); } else { langTouched = true; }
 }
 export const saveNow = () => { const p = player(); if (p) store.save(p); };

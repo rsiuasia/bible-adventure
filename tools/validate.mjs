@@ -7,6 +7,7 @@ import { swFiles } from './build.mjs';
 import * as make from '../js/games/generate.js';
 
 const problems = [];
+const waiting = { 2: [], 3: [] }; // stories that would stop a child from finishing that season
 const fail = (m) => problems.push(m);
 const ok = (test, m) => { if (!test) fail(m); };
 
@@ -30,7 +31,7 @@ ok(stories.length === 41, 'There must be 41 stories.');
 for (const s of stories) {
   const name = `Story ${s.id} (${s.title.en})`;
   ok(s.games.picture.length === 3 && s.games.word.length === 3 && s.games.math.length === 2, `${name} needs 3 picture, 3 word and 2 math games.`);
-  if (!s.ready) continue;
+  if (!s.ready) { waiting[2].push(s.id); waiting[3].push(s.id); continue; }
   const file = `content/stories/${String(s.id).padStart(2, '0')}.json`;
   if (!existsSync(join(root, file))) { fail(`${name} is marked ready, but ${file} is missing.`); continue; }
   const f = json(file);
@@ -63,13 +64,15 @@ for (const s of stories) {
   for (const [n, list] of Object.entries(f.balance)) for (const q of list) ok(q.left.reduce((a, b) => a + b, 0) === q.right + q.answer, `${name}, Make it balance, season ${n}: ${q.left} is not ${q.right} + ${q.answer}.`);
   for (const n of [1, 2, 3]) {
     ok(f.sums[n].length === 3 && f.balance[n].length === 3, `${name}, season ${n} needs 3 sums and 3 scales.`);
-    ok(f.talk[n]?.en.do.length === 3 && f.talk[n]?.zh.do.length === 3, `${name}, Talk and do, season ${n} needs three things to do.`);
     const set = questions.filter((q) => q.story === s.id && q.season === n);
-    if (n > 1 && !set.length) continue; // comes in a later phase
+    if (n > 1 && !set.length) { waiting[n].push(s.id); continue; }
+    ok(f.odd[n] && f.balance[n] && ['en', 'zh'].every((l) => f.sounds[l][n] && f.crossword[l][n] && f.missing[l][n]), `${name}, season ${n}: a game has no content.`);
+    ok(f.talk[n]?.en.do.length === 3 && f.talk[n]?.zh.do.length === 3, `${name}, Talk and do, season ${n} needs three things to do.`);
     ok(set.length === 5 && [1, 2, 3, 4, 5].every((k) => set.some((q) => q.number === k)), `${name}, season ${n} needs questions 1 to 5.`);
     for (const l of ['en', 'zh']) ok(f.quizYes[n]?.[l].length === 5, `${name}, season ${n}: five explanations are needed (${l}).`);
     for (const q of set) {
       const at = `Question ${q.id}`;
+      if (q.pageStory && !stories.some((x) => x.id === q.pageStory && x.ready)) ok(q.read?.en && q.read?.zh, `${at}: the page is in story ${q.pageStory}, which is not ready, so the question needs its own "read" text.`);
       ok(q.pageStory || f.pages.some((p) => p.page === q.page), `${at}: page ${q.page} is not in the story.`);
       ok(q.kind === ['', 'story', 'story', 'story', 'others', 'self'][q.number], `${at}: the kind "${q.kind}" is in the wrong place.`);
       for (const l of ['en', 'zh']) ok(q[l]?.ask && new Set([q[l].answer, ...q[l].wrong]).size === 3, `${at}: it needs three different choices (${l}).`);
@@ -80,6 +83,14 @@ for (const s of stories) {
   if (!v) { fail(`${name} has no verse.`); continue; }
   ok(v.en.parts.join(' ') === v.en.text, `${name}: the English verse parts do not make the verse.`);
   ok(!v.zh.words || v.zh.words.join('') === v.zh.text, `${name}: the Chinese verse words do not make the verse.`);
+  // Season 2: the two missing words stand in the verse once, and are among the choices.
+  for (const l of ['en', 'zh']) {
+    const words = v[l].words || v[l].text.split(' ');
+    ok(v[l].gaps?.length === 2 && v[l].gaps.every((w) => words.filter((x) => x === w).length === 1 && f.verseTiles?.[l].includes(w)), `${name}: the missing words of the verse for Season 2 are not right (${l}).`);
+    const keys = new Set(f.pages.map((p) => p[l].highlight));
+    ok(keys.size >= 3, `${name}: Season 2 needs at least three different key words on the pages (${l}).`);
+    for (const p of f.pages) ok(p[l].text.split(p[l].highlight).length === 2, `${name}, page ${p.page}: the key word stands in the ${l} text more than once.`);
+  }
   for (const l of ['en', 'zh']) ok(lines['version' + v[l].version], `${name}: the Bible version "${v[l].version}" has no name in app-text.json.`);
   ok(v.zh.parts.join('') === v.zh.text, `${name}: the Chinese verse parts do not make the verse.`);
 }
@@ -103,8 +114,8 @@ for (const level of [1, 2, 3, 4, 5]) for (let seed = 1; seed <= 200; seed++) {
   ok(b.cards.length === count && b.cards.filter((c) => c === b.target).length === find, `Find the match, level ${level}: board ${seed} has the wrong number of matches.`);
   ok(b.cards.every((c) => c === b.target || [1, 2].includes(make.difference(c, b.target))), `Find the match, level ${level}: board ${seed} has a picture that is too different.`);
 }
-const sumRange = { 1: [1, 5], 2: [1, 10], 3: [2, 17], 4: [3, 17] };
-for (const level of [1, 2, 3, 4]) for (let seed = 1; seed <= 200; seed++) {
+const sumRange = { 1: [1, 5], 2: [1, 10], 3: [2, 17], 4: [3, 17], 5: [20, 30] };
+for (const level of [1, 2, 3, 4, 5]) for (let seed = 1; seed <= 200; seed++) {
   const set = make.sums(seed * 7907, level);
   ok(set.length === 3 && new Set(set.map((q) => String(q.terms))).size === 3, `Story sums, level ${level}: board ${seed} does not have three different sums.`);
   for (const [i, q] of set.entries()) {
@@ -115,7 +126,7 @@ for (const level of [1, 2, 3, 4]) for (let seed = 1; seed <= 200; seed++) {
   const scales = make.balance(seed * 7901, level);
   ok(scales.length === 3 && new Set(scales.map((q) => JSON.stringify(q))).size === 3, `Make it balance, level ${level}: board ${seed} does not have three different scales.`);
   for (const [i, q] of scales.entries()) {
-    ok(q.answer > 0 && q.left.reduce((a, b) => a + b, 0) === q.right + q.answer, `Make it balance, level ${level}: board ${seed} is wrong.`);
+    ok(q.answer > 0 && q.left.reduce((a, b) => a + b, 0) === q.right + (q.take ? -q.answer : q.answer), `Make it balance, level ${level}: board ${seed} is wrong.`);
     ok(make.numbers(seed, i, q.answer).filter((n) => n === q.answer).length === 1, `Make it balance, level ${level}: board ${seed} does not have one right answer.`);
   }
 }
@@ -152,4 +163,5 @@ for (const f of appFiles().filter((x) => /\.(js|css|html|json)$/.test(x))) for (
 
 const soon = stories.filter((s) => !s.ready).length;
 console.log(`${stories.length - soon} story is ready, ${soon} say "Coming soon".`);
+for (const n of [2, 3]) if (waiting[n].length) console.log(`Season ${n} is not ready for ${waiting[n].length} stories, so nobody can finish it yet: ${waiting[n].join(', ')}.`);
 if (problems.length) { console.error(problems.join('\n')); process.exitCode = 1; } else console.log('Everything is right.');

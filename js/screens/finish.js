@@ -7,7 +7,7 @@ import * as store from '../store.js';
 import { player } from '../session.js';
 import { autoSpeak, stop } from '../voice.js';
 import { play } from '../sound.js';
-import { goOn } from './story.js';
+import { goOn, titleLine } from './story.js';
 import { listen, reference } from './verse.js';
 
 export function talk({ id, season, again, chosen = null }) {
@@ -34,7 +34,7 @@ export function talk({ id, season, again, chosen = null }) {
     isWide() && el('div', { class: 'chips' }, chip(place.book), icon('next'), chip(place.chapter), icon('next'), chip(place.verses)));
   const deeds = section('i_star', t('chooseOne'), el('div', { class: 'deeds' }, cards));
   if (!again) autoSpeak(words.ask);
-  return { node: page({ background: s.art.background[device()], cls: 'talk', bar: { title: t('talk'), sub: pick(s.title), onBack: () => go('story', { id }) } },
+  return { node: page({ background: s.art.background[device()], cls: 'talk', bar: { title: t('talk'), sub: titleLine(s, season), onBack: () => go('story', { id, season }) } },
     el('div', { class: 'talkbody' }, isWide() ? [el('div', {}, together, bible), el('div', {}, deeds, light)] : [together, bible, deeds, light])), onLeave: stop };
 }
 
@@ -48,14 +48,34 @@ export function finish({ id, season, again }) {
   const lamps = [1, 2, 3].map((n) => {
     const lit = store.isFinished(p, id, n);
     const count = store.countFinished(p, n);
-    return el('div', { class: `bigLamp ${lit ? 'lit' : ''}` }, el('span', {}, art(lit ? 'i_lamp' : 'i_lampoff')), el('strong', {}, t('seasonN', { n })), el('small', {}, lit || n <= season ? t('ofStories', { n: count }) : t('locked')));
+    return el('div', { class: `bigLamp ${lit ? 'lit g' + n : ''}` }, el('span', {}, art(lit ? 'i_lamp' : 'i_lampoff')), el('strong', {}, t('seasonN', { n })), el('small', {}, lit || n <= season ? t('ofStories', { n: count }) : t(store.isOpen(p, n) ? 'openNow' : 'locked')));
   });
   const left = 41 - store.countFinished(p, season);
-  return { node: page({ background: `s_night_${device()}`, dark: true, cls: 'finish', bar: { title: pick(s.title), onBack: () => go('story', { id }) } },
+  return { node: page({ background: `s_night_${device()}`, dark: true, cls: 'finish', bar: { title: titleLine(s, season), onBack: () => go('story', { id, season }) } },
     el('div', { class: 'finished' }, el('h2', {}, t('storyFinished')), el('p', {}, t('lanternLit'))),
     el('div', { class: 'threeLamps' }, lamps),
-    el('div', { class: 'card more' }, art('i_wise', 'wise', t('guide')), el('div', { class: 'words' }, el('h2', {}, t('moreStories', { n: left })), el('p', {}, t('openSeason2'))),
+    el('div', { class: 'card more' }, art('i_wise', 'wise', t('guide')), el('div', { class: 'words' }, el('h2', {}, t(left > 1 ? 'moreStories' : left ? 'moreStories1' : 'allStories', { n: left })), left > 0 && season < 3 && el('p', {}, t('openSeason2', { n: season + 1 }))),
       el('div', { class: 'buttons' }, wideButton(t('nextStory'), () => go('map'), { gold: true, mark: 'next' }), wideButton(t('myVerses'), () => go('lamps', { fresh: id }))))), onLeave: stop };
+}
+
+/** After the last of the 41 stories of a season. */
+export function seasonDone({ season, again }) {
+  const p = player();
+  if (!p.seasonsShown?.includes(season)) { p.seasonsShown = [...(p.seasonsShown || []), season]; store.save(p); }
+  const next = season + 1;
+  const title = t('seasonFinished', { n: season });
+  if (!again) { play('done'); autoSpeak(`${title} ${t('allStories')}`); }
+  const lamps = [1, 2, 3].map((n) => el('div', { class: `bigLamp ${n <= season ? 'lit g' + n : ''}` }, el('span', {}, art(n <= season ? 'i_lamp' : 'i_lampoff')), el('strong', {}, t('seasonN', { n })),
+    el('small', {}, t(n <= season ? 'all41' : store.isOpen(p, n) ? 'openNow' : 'locked'))));
+  const [head, words] = [['asksWhy', 'readStoriesAgain'], ['livesIt', 'tellStories'], ['journeyDone', 'stillOpen']][season - 1];
+  const start = season < 3
+    ? wideButton(t('startSeason', { n: next }), () => (store.isOpen(p, next) ? go('map') : go('pin', { season: next })), { gold: true, mark: 'next' })
+    : wideButton(t('journeyMap'), () => go('map'), { gold: true, mark: 'next' });
+  return { node: page({ background: `s_night_${device()}`, dark: true, cls: 'finish seasondone', bar: { title: t('appTitle'), onBack: () => go('map') } },
+    el('div', { class: 'finished' }, el('h2', {}, title), el('p', {}, t('allStories'))),
+    el('div', { class: 'threeLamps' }, lamps),
+    el('div', { class: 'card more' }, art('i_wise', 'wise', t('guide')), el('div', { class: 'words' }, el('h2', {}, t(head)), el('p', {}, t(words))),
+      el('div', { class: 'buttons' }, start, wideButton(t('myVerses'), () => go('lamps'))))), onLeave: stop };
 }
 
 // How far each lantern hangs down, in units of the design.
@@ -72,7 +92,7 @@ export function lamps({ fresh, chosen }) {
   const l = getLang();
   const grid = el('div', { class: 'lampgrid' }, list.map((s, i) => {
     const on = isLit(s);
-    const b = button(`lamp ${on ? 'lit' : ''}`, on ? t('lampLit', { t: pick(s.title) }) : t('lampOff', { n: s.id }), () => go('lamps', { fresh, chosen: s.id }), art(on ? 'i_lamp' : 'i_lampoff'), el('span', {}, String(s.id)));
+    const b = button(`lamp ${on ? 'lit g' + [1, 2, 3].filter((n) => store.isFinished(p, s.id, n)).length : ''}`, on ? t('lampLit', { t: pick(s.title) }) : t('lampOff', { n: s.id }), () => go('lamps', { fresh, chosen: s.id }), art(on ? 'i_lamp' : 'i_lampoff'), el('span', {}, String(s.id)));
     b.style.paddingTop = hang[isWide() ? 'wide' : 'tall'][i] / 10 + 'rem';
     if (s === now) b.setAttribute('aria-current', 'true');
     return b;

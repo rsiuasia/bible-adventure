@@ -32,7 +32,7 @@ export default function map({ chapter } = {}) {
   const here = data.stories.find((s) => s.id === p.here) || data.stories.find((s) => s.ready);
   const now = chapter || here.chapter;
   const list = data.stories.filter((s) => s.chapter === now);
-  const season = 1;
+  const season = store.currentSeason(p);
   preload(['i_lampoff', here.art.background[d], here.art.scene[d], `s_stop_${d}`, ...['book', 'lamp', 'talk', 'maze', 'fish', 'sh', 'abc', 'sum', 'scale', 'bo', 'zi'].map((x) => 'i_' + x)]);
 
   const spots = places[isWide() ? 'wide' : 'tall'][list.length];

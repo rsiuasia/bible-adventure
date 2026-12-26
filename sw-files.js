@@ -1,6 +1,6 @@
 // Made by tools/build.mjs. Do not change by hand.
-self.APP_VERSION = '1.0.0-phase2';
-self.APP_HASH = '34e7c4299a';
+self.APP_VERSION = '1.0.0-phase3';
+self.APP_HASH = 'f8bad5fa09';
 self.APP_FILES = [
  "./index.html",
  "./style.css",
@@ -28,6 +28,7 @@ self.APP_FILES = [
  "./js/screens/map.js",
  "./js/screens/newplayer.js",
  "./js/screens/pages.js",
+ "./js/screens/pin.js",
  "./js/screens/quiz.js",
  "./js/screens/recordings.js",
  "./js/screens/settings.js",
@@ -94,12 +95,22 @@ self.APP_FILES = [
  "./art/i_talk.webp",
  "./art/i_wise.webp",
  "./art/i_zi.webp",
+ "./art/s_35_ipad.webp",
+ "./art/s_35_iphone.webp",
  "./art/s_day_ipad.webp",
  "./art/s_day_iphone.webp",
  "./art/s_life_34_1_4_ipad.webp",
  "./art/s_life_34_1_4_iphone.webp",
  "./art/s_life_34_1_5_ipad.webp",
  "./art/s_life_34_1_5_iphone.webp",
+ "./art/s_life_34_2_4_ipad.webp",
+ "./art/s_life_34_2_4_iphone.webp",
+ "./art/s_life_34_2_5_ipad.webp",
+ "./art/s_life_34_2_5_iphone.webp",
+ "./art/s_life_34_3_4_ipad.webp",
+ "./art/s_life_34_3_4_iphone.webp",
+ "./art/s_life_34_3_5_ipad.webp",
+ "./art/s_life_34_3_5_iphone.webp",
  "./art/s_map_ipad.webp",
  "./art/s_map_iphone.webp",
  "./art/s_night_ipad.webp",

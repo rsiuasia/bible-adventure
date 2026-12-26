@@ -1,4 +1,4 @@
-# Bible Adventure 1.0.0-phase2
+# Bible Adventure 1.0.0-phase3
 
 A Bible story game for iPad and iPhone, in English and Traditional Chinese.
 
@@ -17,6 +17,14 @@ It is plain HTML, CSS and JavaScript. There is nothing to install and no server.
 - `content/questions.json`: the story questions. `page` is the page the child reads again after a wrong answer.
 - `content/verses.json`: the verses. Never change a verse here without the approved text.
 - `version.json`: the only place where the version is written by hand. The first line of this file must match it.
+
+## Seasons
+
+- The next season opens when all 41 stories of the season before it are finished. Stories that still say "Coming soon" count too, so Season 2 stays closed until every story is in the app.
+- In Settings, "Next season" decides if it opens by itself, or if a grown-up opens it with the teacher PIN. The PIN is 2027 on a new install. It only keeps children away. It is not real security.
+- For testing only: open the page with `?preview=1` at the end of the address. This adds a player called "Preview" with all three seasons open. It never changes the other players, and it is gone again without `?preview=1`.
+- In Season 2, the choices on a story page are the key words (`highlight`) of the pages. `verseTiles` in the story file holds the choices for the two missing words of the verse.
+- A question with `pageStory` sends the child to a page of another story. Until that story is ready, the question shows its own `read` text.
 
 ## Recordings
 

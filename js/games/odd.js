@@ -1,4 +1,4 @@
-import { el, isWide } from '../ui.js';
+import { el, art, isWide } from '../ui.js';
 import { t, pick, getLang } from '../i18n.js';
 import { rng } from '../rng.js';
 import { choiceCard, tilt } from './choices.js';
@@ -31,15 +31,18 @@ export default function odd({ board, full, season, level, done, right, wrong, sa
   let list = words.choices.map((c, i) => ({ ...c, i }));
   if (level < season + 1) { const drop = r.pick(list.filter((c) => c.name !== words.answer)); list = list.filter((c) => c !== drop); }
   list = r.shuffle(list);
+  // Words stand under the pictures when each picture has its own name. Three times "sheep" would give the answer away.
+  const named = new Set(words.choices.map((c) => c.name)).size === words.choices.length;
+  const nameOf = (c) => (getLang() === 'zh' ? c.zh : c.name);
   const cards = list.map((c, i) => {
-    const node = choiceCard(t('choice', { n: i + 1 }), () => {
+    const node = choiceCard(named ? nameOf(c) : t('choice', { n: i + 1 }), () => {
       if (board.finished) return;
       if (c.name !== words.answer) { tilt(cards, node); if (wrong(getLang() === 'zh' ? c.whyZh : c.why)) show(); return; }
       cards.forEach((x) => x.classList.remove('wrong', 'show'));
       node.classList.add('right');
       right();
       done(pick(words).yes);
-    }, el('span', { class: 'drawing' }));
+    }, el('span', { class: 'oddcard' }, el('span', { class: 'drawing' }), named && el('span', { class: 'name' }, nameOf(c))));
     if (board.finished && c.name === words.answer) node.classList.add('right');
     return node;
   });
@@ -56,14 +59,22 @@ export default function odd({ board, full, season, level, done, right, wrong, sa
       const cols = wide && list.length > 4 ? 3 : 2;
       const rows = Math.ceil(list.length / cols);
       const cw = Math.floor((w - gap * (cols - 1)) / cols), ch = Math.floor((h - gap * (rows - 1)) / rows);
-      const room = wide ? [cw - 72 * unit, ch - 60 * unit] : [cw - 24 * unit, ch - 40 * unit];
+      const room = named ? (wide ? [cw - 52 * unit, ch - 111 * unit] : [cw - 36 * unit, ch - 46 * unit]) : wide ? [cw - 72 * unit, ch - 60 * unit] : [cw - 24 * unit, ch - 40 * unit];
       list.forEach(async (c, i) => {
         cards[i].style.width = cw + 'px';
         cards[i].style.height = ch + 'px';
+        const drawing = cards[i].querySelector('.drawing');
+        drawing.style.height = named ? room[1] + 'px' : '';
+        if (named && drawings(c.art)[0].startsWith('c_')) {
+          // People stand in a frame, like a portrait.
+          const side = Math.min(room[0], room[1] * 0.9);
+          drawing.replaceChildren(el('span', { class: 'portrait', style: `width:${side}px;height:${side}px` }, drawings(c.art).map((x) => art(x))));
+          return;
+        }
         const boxes = await Promise.all(drawings(c.art).map(trim));
         // Everything in one card has the same height.
         const k = Math.min(room[0] / boxes.reduce((n, b) => n + b.bw / b.bh, 0), room[1]);
-        cards[i].querySelector('.drawing').replaceChildren(...boxes.map((b) => {
+        drawing.replaceChildren(...boxes.map((b) => {
           const s = k / b.bh;
           return el('span', { style: `position:relative;display:block;overflow:hidden;width:${b.bw * s}px;height:${k}px` },
             el('img', { src: b.src, alt: '', style: `position:absolute;max-width:none;width:${b.w * s}px;height:${b.h * s}px;left:${-b.x * s}px;top:${-b.y * s}px` }));

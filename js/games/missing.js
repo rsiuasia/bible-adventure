@@ -34,7 +34,7 @@ export default function missing({ board, full, season, level, say, save, done, r
     right();
     if (now()) { save(); draw(); say(message()); } else { done(t('missingDone')); draw(); }
   }, el('span', {}, x)));
-  const message = () => (!now() ? t('missingDone') : now().at === 0 || lang === 'zh' ? t('missingStart') : t('missingAsk2'));
+  const message = () => t(!now() ? 'missingDone' : now().at === 0 || lang === 'zh' ? 'missingStart' : 'missingWhich');
   const show = () => tiles[letters.indexOf(now().letter)].classList.add('show');
   function draw() {
     words.forEach((w, row) => {
@@ -50,11 +50,12 @@ export default function missing({ board, full, season, level, say, save, done, r
   }
   draw();
   if (board.tries >= 3 && !board.finished) show();
+  const longest = Math.max(...words.map((w) => [...w.word].length));
   const ask = t(help > 0 || season > 1 ? 'missingAsk2' : 'missingAsk');
   return {
     ask: { en: ask, zh: ask },
     message: message(),
-    node: el('div', { class: 'missingset' }, el('div', { class: 'wordrows', style: `--n:${Math.max(...words.map((w) => [...w.word].length))}` }, rows), el('div', { class: `keys ${tiles.length > 6 ? 'many' : ''}` }, tiles)),
+    node: el('div', { class: 'missingset' }, el('div', { class: `wordrows ${longest > 5 ? 'long' : ''}`, style: `--n:${longest}` }, rows), el('div', { class: `keys ${tiles.length > 6 ? 'many' : tiles.length === 6 ? 'six' : tiles.length === 5 ? 'five' : ''}` }, tiles)),
     hint() { if (now()) say(t('sayWord', { w: words[now().row].word })); },
   };
 }

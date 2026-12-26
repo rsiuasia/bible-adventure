@@ -14,9 +14,11 @@ export default function crossword({ board, full, season, level, say, save, done,
   const at = () => mine.used.length;
   const now = () => g.blanks[at()];
   const squares = g.cells.map((c) => el('div', { class: 'square' }, c.numbers.length > 0 && el('small', {}, c.numbers.join('/')), el('span', {})));
+  const isPicture = (w) => /^([a-z]+_)?[a-z]+\d*$/.test(w.clue);
+  const inWords = !g.words.every(isPicture);
   const clues = g.words.map((w, i) => {
-    const picture = /^([a-z]+_)?[a-z]+\d*$/.test(w.clue) && !/\s/.test(w.clue);
-    return el('div', { class: 'clue' }, picture && thing(w.clue), el('span', {}, picture ? (help > 0 ? String(i + 1) : `${i + 1} ${w.word}`) : `${i + 1} ${w.clue}`));
+    const picture = isPicture(w);
+    return el('div', { class: 'clue' }, picture && thing(w.clue), el('span', {}, picture ? (help > 0 ? String(i + 1) : `${i + 1} ${w.word}`) : `${i + 1}. ${w.clue}`));
   });
   const tiles = letters.map((x, i) => button('key', t('letter', { x }), () => {
     if (board.finished || mine.used.includes(i)) return;
@@ -41,12 +43,12 @@ export default function crossword({ board, full, season, level, say, save, done,
   draw();
   if (board.tries >= 3 && !board.finished) show();
   const grid = el('div', { class: 'grid' }, squares);
-  const under = el('div', { class: `keys ${tiles.length > 8 ? 'many' : ''}` }, tiles);
-  const clueBox = el('div', { class: `clues ${help > 0 ? 'bare' : ''}`, style: `--n:${g.words.length > 4 ? 3 : g.words.length}` }, clues);
+  const under = el('div', { class: `keys ${tiles.length > 8 ? 'many' : ''}`, style: `--k:${tiles.length > 6 ? Math.ceil(tiles.length / 2) : tiles.length}` }, tiles);
+  const clueBox = el('div', { class: `clues n${g.words.length} ${inWords ? 'inwords' : help > 0 ? 'bare' : ''}`, style: `--n:${g.words.length}` }, clues);
   return {
     ask: { en: t('crosswordAsk'), zh: t('crosswordAsk') },
     message: message(),
-    node: el('div', { class: 'cross' }, el('div', { class: 'crosstop' }, grid, clueBox), under),
+    node: el('div', { class: 'cross' }, el('div', { class: 'crosstop' }, inWords && !isWide() ? [clueBox, grid] : [grid, clueBox]), under),
     mounted(w, h) {
       const unit = parseFloat(getComputedStyle(document.documentElement).fontSize) / 10;
       const rest = under.offsetHeight + (isWide() ? 30 : 24) * unit + (isWide() ? 0 : clueBox.offsetHeight);
@@ -55,7 +57,7 @@ export default function crossword({ board, full, season, level, say, save, done,
       const cell = Math.min(wish * unit, (h - rest) / g.rows);
       const gap = 4 * unit;
       grid.style.cssText = `width:${cell * g.cols - gap}px;height:${cell * g.rows - gap}px;font-size:${(cell - gap) * 0.575}px`;
-      squares.forEach((s, i) => { s.style.cssText = `left:${g.cells[i].col * cell}px;top:${g.cells[i].row * cell}px;width:${cell - gap}px;height:${cell - gap}px`; });
+      squares.forEach((s, i) => { s.style.cssText = `left:${g.cells[i].col * cell}px;top:${g.cells[i].row * cell}px;width:${cell - gap}px;height:${cell - gap}px;border-radius:${Math.min(10 * unit, cell * 0.22)}px;border-width:${Math.min(3 * unit, Math.max(1.5, cell * 0.07))}px`; });
     },
     hint() { if (now()) say(t('sayWord', { w: g.words[now().word].word })); },
   };

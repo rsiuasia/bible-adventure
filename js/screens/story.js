@@ -1,7 +1,7 @@
 import { el, art, button, badge, icon, page, comingSoon, guideSays, device, preload } from '../ui.js';
 import { t, pick, getLang } from '../i18n.js';
 import { go } from '../router.js';
-import { data, story as find, gameList, built } from '../content.js';
+import { data, story as find, gameList, built, hasSeason } from '../content.js';
 import * as store from '../store.js';
 import { player } from '../session.js';
 
@@ -19,16 +19,23 @@ export function openStep(id, step, season) { return screens[step] ? go(screens[s
 export function goOn(id, season, show = false) {
   const p = player();
   const step = nextStep(p, find(id), season);
-  if (step) openStep(id, step, season);
-  else if (show || !store.peek(p, id, season).shown) go('finish', { id, season });
-  else go('story', { id });
+  if (step) return openStep(id, step, season);
+  // The last of the 41 stories shows "Season finished", once.
+  if (store.countFinished(p, season) >= store.STORIES && !p.seasonsShown?.includes(season)) return go('seasonDone', { id, season });
+  if (show || !store.peek(p, id, season).shown) return go('finish', { id, season });
+  return go('story', { id, season });
 }
 
-export default function storyHome({ id }) {
+/** "The lost sheep, Season 2". The first season has only the name. */
+export const titleLine = (s, season) => (season > 1 ? t('titleSeason', { t: pick(s.title), n: season }) : pick(s.title));
+
+export default function storyHome({ id, season: wanted }) {
   const p = player();
   const s = find(id);
   const d = device();
-  const season = 1;
+  const usable = (n) => store.isOpen(p, n) && hasSeason(id, n);
+  const now = store.currentSeason(p);
+  const season = [wanted, now, 1].find((n) => n && usable(n)) || 1;
   const g = store.peek(p, id, season);
   if (p.here !== id) { p.here = id; store.save(p); }
   const full = data.full[id];
@@ -45,10 +52,18 @@ export default function storyHome({ id }) {
     return art(typeof a === 'string' ? a : a[getLang()]);
   };
   const seasonTab = (n) => {
-    const open = n === 1;
+    const open = store.isOpen(p, n);
+    const done = store.isFinished(p, id, n);
     const words = el('span', {}, el('strong', {}, t('seasonN', { n })), el('small', {}, t('season' + n)));
-    return button('season ' + (open ? 'gold' : 'shut'), `${t('seasonN', { n })}, ${t('season' + n)}${open ? '' : ', ' + t('locked')}`,
-      () => { if (!open) guideSays(t('seasonLocked', { n: store.countFinished(p, n - 1) })); }, words, !open && icon('lock'));
+    const b = button(`season ${n === season ? 'gold' : open ? 'free' : 'shut'}`, [t('seasonN', { n }), t('season' + n), !open ? t('locked') : done ? t('finished') : t('openNow')].join(', '), () => {
+      if (n === season) return;
+      if (open && hasSeason(id, n)) go('story', { id, season: n });
+      else if (open) comingSoon();
+      else if (store.canOpen(p, n)) go('pin', { season: n, id });
+      else guideSays(t('seasonLocked', { n: store.countFinished(p, n - 1) }));
+    }, words, !open ? icon('lock') : done && icon('check'));
+    b.setAttribute('aria-pressed', n === season);
+    return b;
   };
   const home = id === 34 ? `s_stop_${d}` : s.art.scene[d];
   return { node: page({ background: s.art.background[d], cls: 'story', bar: { title: pick(s.title), sub: pick(s.passage), onBack: () => go('map') } },

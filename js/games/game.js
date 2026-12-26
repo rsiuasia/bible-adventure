@@ -102,7 +102,7 @@ export default function game({ id, game: name, season, again }) {
   const guide = [art('i_wise', 'wise', t('guide')), bubble];
   const boardBox = el('div', { class: 'board' }, g.node);
   const number = gameList(s).indexOf(name) + 1;
-  const bar = { title: t(name), sub: t('gameOf', { s: season, n: number }), onBack: () => go('story', { id }) };
+  const bar = { title: t(name), sub: t('gameOf', { s: season, n: number }), onBack: () => go('story', { id, season }) };
   const body = isWide()
     ? [el('div', { class: 'play' }, boardBox, el('div', { class: 'aside' },
       el('div', { class: 'card askcard' }, el('p', {}, ask), speaker),

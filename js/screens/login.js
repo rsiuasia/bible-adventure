@@ -17,11 +17,12 @@ export default function login() {
   const other = getLang() === 'en' ? 'zh' : 'en';
   const tile = (picture, name, note, onTap, extra) => button('player', null, onTap,
     el('span', { class: 'face' }, art(picture)), el('span', { class: 'who' }, el('strong', {}, name), el('small', {}, note)), extra);
-  const tiles = store.listPlayers().map((p) => {
+  const everyone = [...store.listPlayers(), store.previewPlayer()].filter(Boolean);
+  const tiles = everyone.map((p) => {
     const n = store.countFinished(p, 1);
     return tile('t_kid_' + p.picture, p.name, n === 1 ? t('lanterns1') : t('lanterns', { n }), () => { enter(p); refreshVoice(); go('map'); });
   });
-  store.listPlayers().forEach((p, i) => { if ([...p.name].reduce((n, c) => n + (c > '\u2e7f' ? 2 : 1), 0) > 7) tiles[i].classList.add('long'); });
+  everyone.forEach((p, i) => { if ([...p.name].reduce((n, c) => n + (c > '\u2e7f' ? 2 : 1), 0) > 7) tiles[i].classList.add('long'); });
   const add = button('player add', null, () => (store.listPlayers().length >= store.MAX_PLAYERS ? guideSays(t('full')) : go('newplayer')),
     el('span', { class: 'plus' }, icon('plus')), el('span', { class: 'who' }, getLang() === 'zh' ? [t('newPlayer').slice(0, 2), el('br'), t('newPlayer').slice(2)] : t('newPlayer')));
   const teacher = tile('b_' + store.getApp().teacher, t('teacher'), t('lessonPlans'), comingSoon, el('span', { class: 'locktag' }, icon('lock')));

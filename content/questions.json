@@ -1,146 +1,17 @@
 [
- {
-  "id": "s34-1-1",
-  "story": 34,
-  "season": 1,
-  "number": 1,
-  "page": 2,
-  "en": {
-   "ask": "How many sheep were not lost?",
-   "answer": "99",
-   "wrong": [
-    "100",
-    "90"
-   ]
-  },
-  "zh": {
-   "ask": "有幾隻羊沒有走失？",
-   "answer": "99",
-   "wrong": [
-    "100",
-    "90"
-   ]
-  },
-  "kind": "story"
- },
- {
-  "id": "s34-1-2",
-  "story": 34,
-  "season": 1,
-  "number": 2,
-  "page": 3,
-  "en": {
-   "ask": "How long did he look for the lost sheep?",
-   "answer": "Until he found it",
-   "wrong": [
-    "Until it got dark",
-    "For one whole day"
-   ]
-  },
-  "zh": {
-   "ask": "他找那隻羊找了多久？",
-   "answer": "一直找到為止",
-   "wrong": [
-    "找到天黑",
-    "找了一整天"
-   ]
-  },
-  "kind": "story"
- },
- {
-  "id": "s34-1-3",
-  "story": 34,
-  "season": 1,
-  "number": 3,
-  "page": 5,
-  "en": {
-   "ask": "What does the shepherd show us about God?",
-   "answer": "He looks for each one who is lost",
-   "wrong": [
-    "He cares most about the biggest group",
-    "He waits for the lost to come back alone"
-   ]
-  },
-  "zh": {
-   "ask": "從這個牧羊人，我們看見神是怎樣的？",
-   "answer": "祂尋找每一個失喪的人",
-   "wrong": [
-    "祂最在乎人數最多的那一群",
-    "祂等失喪的人自己回來"
-   ]
-  },
-  "kind": "story"
- },
- {
-  "id": "s34-1-4",
-  "story": 34,
-  "season": 1,
-  "number": 4,
-  "kind": "others",
-  "page": 2,
-  "en": {
-   "ask": "Your friend has not come to class for two weeks. What can you do?",
-   "answer": "Ask Mom to help you call him",
-   "wrong": [
-    "Wait until he comes back",
-    "Play with other friends, and forget him"
-   ],
-   "talk": "Who have we not seen for a long time?",
-   "yes": "Yes! The shepherd went to look, too."
-  },
-  "zh": {
-   "ask": "朋友兩個星期沒有來上課了。你可以怎麼做？",
-   "answer": "請媽媽幫你打電話給他",
-   "wrong": [
-    "等他自己回來",
-    "和別的朋友玩，把他忘了"
-   ],
-   "talk": "有誰，我們很久沒有見到了？",
-   "yes": "對了！牧羊人也主動去找羊。"
-  },
-  "picture": {
-   "ipad": "s_life_34_1_4_ipad",
-   "iphone": "s_life_34_1_4_iphone"
-  },
-  "alt": {
-   "en": "Two children wait for a friend whose place is empty",
-   "zh": "兩個孩子看著朋友空空的位子"
-  }
- },
- {
-  "id": "s34-1-5",
-  "story": 34,
-  "season": 1,
-  "number": 5,
-  "kind": "self",
-  "page": 5,
-  "en": {
-   "ask": "Some children say, “You cannot play with us.” What can you tell yourself?",
-   "answer": "I am sad, but God loves me",
-   "wrong": [
-    "Nobody will ever like me",
-    "I do not need any friends"
-   ],
-   "talk": "Has this happened to you? What can we do next time?",
-   "yes": "Yes! You matter to God, even on a sad day."
-  },
-  "zh": {
-   "ask": "有些小朋友說：「不要和你玩。」你可以對自己說什麼？",
-   "answer": "我很難過，但是神愛我",
-   "wrong": [
-    "永遠不會有人喜歡我",
-    "我不需要朋友"
-   ],
-   "talk": "你遇過這樣的事嗎？下次可以怎麼做？",
-   "yes": "對了！難過的日子，神也看你為寶貴。"
-  },
-  "picture": {
-   "ipad": "s_life_34_1_5_ipad",
-   "iphone": "s_life_34_1_5_iphone"
-  },
-  "alt": {
-   "en": "Three children play with a ball, and one boy stands alone",
-   "zh": "三個孩子在玩球，一個男孩自己站著"
-  }
- }
+ {"id": "s34-1-1", "story": 34, "season": 1, "number": 1, "page": 2, "en": {"ask": "How many sheep were not lost?", "answer": "99", "wrong": ["100", "90"]}, "zh": {"ask": "有幾隻羊沒有走失？", "answer": "99", "wrong": ["100", "90"]}, "kind": "story"},
+ {"id": "s34-1-2", "story": 34, "season": 1, "number": 2, "page": 3, "en": {"ask": "How long did he look for the lost sheep?", "answer": "Until he found it", "wrong": ["Until it got dark", "For one whole day"]}, "zh": {"ask": "他找那隻羊找了多久？", "answer": "一直找到為止", "wrong": ["找到天黑", "找了一整天"]}, "kind": "story"},
+ {"id": "s34-1-3", "story": 34, "season": 1, "number": 3, "page": 5, "en": {"ask": "What does the shepherd show us about God?", "answer": "He looks for each one who is lost", "wrong": ["He cares most about the biggest group", "He waits for the lost to come back alone"]}, "zh": {"ask": "從這個牧羊人，我們看見神是怎樣的？", "answer": "祂尋找每一個失喪的人", "wrong": ["祂最在乎人數最多的那一群", "祂等失喪的人自己回來"]}, "kind": "story"},
+ {"id": "s34-1-4", "story": 34, "season": 1, "number": 4, "kind": "others", "page": 2, "en": {"ask": "Your friend has not come to class for two weeks. What can you do?", "answer": "Ask Mom to help you call him", "wrong": ["Wait until he comes back", "Play with other friends, and forget him"], "talk": "Who have we not seen for a long time?", "yes": "Yes! The shepherd went to look, too."}, "zh": {"ask": "朋友兩個星期沒有來上課了。你可以怎麼做？", "answer": "請媽媽幫你打電話給他", "wrong": ["等他自己回來", "和別的朋友玩，把他忘了"], "talk": "有誰，我們很久沒有見到了？", "yes": "對了！牧羊人也主動去找羊。"}, "picture": {"ipad": "s_life_34_1_4_ipad", "iphone": "s_life_34_1_4_iphone"}, "alt": {"en": "Two children wait for a friend whose place is empty", "zh": "兩個孩子看著朋友空空的位子"}},
+ {"id": "s34-1-5", "story": 34, "season": 1, "number": 5, "kind": "self", "page": 5, "en": {"ask": "Some children say, “You cannot play with us.” What can you tell yourself?", "answer": "I am sad, but God loves me", "wrong": ["Nobody will ever like me", "I do not need any friends"], "talk": "Has this happened to you? What can we do next time?", "yes": "Yes! You matter to God, even on a sad day."}, "zh": {"ask": "有些小朋友說：「不要和你玩。」你可以對自己說什麼？", "answer": "我很難過，但是神愛我", "wrong": ["永遠不會有人喜歡我", "我不需要朋友"], "talk": "你遇過這樣的事嗎？下次可以怎麼做？", "yes": "對了！難過的日子，神也看你為寶貴。"}, "picture": {"ipad": "s_life_34_1_5_ipad", "iphone": "s_life_34_1_5_iphone"}, "alt": {"en": "Three children play with a ball, and one boy stands alone", "zh": "三個孩子在玩球，一個男孩自己站著"}},
+ {"id": "s34-2-1", "story": 34, "season": 2, "number": 1, "page": 1, "en": {"ask": "Who complained that Jesus ate with people who did wrong?", "answer": "The religious leaders", "wrong": ["The shepherds", "His own friends"]}, "zh": {"ask": "誰抱怨耶穌和罪人一起吃飯？", "answer": "宗教領袖", "wrong": ["牧羊人們", "祂自己的朋友"]}, "kind": "story"},
+ {"id": "s34-2-2", "story": 34, "season": 2, "number": 2, "page": 2, "en": {"ask": "Why did the shepherd leave the ninety-nine?", "answer": "One was missing, and he cared about it", "wrong": ["He was tired of looking after them", "He wanted to buy more sheep"]}, "zh": {"ask": "牧羊人為什麼離開那九十九隻羊？", "answer": "有一隻不見了，他很在乎", "wrong": ["他不想再照顧牠們了", "他想再買一些羊"]}, "kind": "story"},
+ {"id": "s34-2-3", "story": 34, "season": 2, "number": 3, "page": 5, "en": {"ask": "When is there joy in heaven?", "answer": "When one person turns back to God", "wrong": ["Only when nobody is ever lost", "When a shepherd has many sheep"]}, "zh": {"ask": "什麼時候天上會充滿喜樂？", "answer": "當一個人回轉歸向神", "wrong": ["只有從來沒有人走失的時候", "當牧羊人有很多羊"]}, "kind": "story"},
+ {"id": "s34-2-4", "story": 34, "season": 2, "number": 4, "kind": "others", "page": 2, "en": {"ask": "You are playing in a group. A boy walks away sad, and only you see him. What can you do?", "answer": "Go after him, and ask what is wrong", "wrong": ["Finish the game, then look for him", "Tell the others that he does not like the game"], "talk": "Who may feel sad and not say it?", "yes": "Yes! The shepherd did not wait, either."}, "zh": {"ask": "大家一起玩，有個男生難過地走開，只有你看見。你可以怎麼做？", "answer": "跟過去，問他怎麼了", "wrong": ["先玩完，再去找他", "告訴別人，他不喜歡這個遊戲"], "talk": "有誰可能很難過，卻沒有說出來？", "yes": "對了！牧羊人也沒有等。"}, "picture": {"ipad": "s_life_34_2_4_ipad", "iphone": "s_life_34_2_4_iphone"}, "alt": {"en": "A boy walks away sad while the others play", "zh": "大家在玩，一個男孩難過地走開"}},
+ {"id": "s34-2-5", "story": 34, "season": 2, "number": 5, "kind": "self", "page": 3, "en": {"ask": "You are lost in a big store. What can you do?", "answer": "Stay inside, pray, and ask a worker for help", "wrong": ["Run around, and look for Mom everywhere", "Go out to the car, and wait for Mom there"], "talk": "Let us make a plan. What do we do if you get lost?", "yes": "Yes! And Mom is looking for you, too."}, "zh": {"ask": "你在大賣場走丟了。你可以怎麼做？", "answer": "留在店裡，禱告，請店員幫忙", "wrong": ["到處跑，到處找媽媽", "走出去，在車子旁邊等媽媽"], "talk": "我們來想一個辦法：走丟了要怎麼做？", "yes": "對了！媽媽也正在找你。"}, "picture": {"ipad": "s_life_34_2_5_ipad", "iphone": "s_life_34_2_5_iphone"}, "alt": {"en": "A boy is lost in a big store", "zh": "一個男孩在大賣場走丟了"}},
+ {"id": "s34-3-1", "story": 34, "season": 3, "number": 1, "page": 5, "en": {"ask": "Who is the lost sheep like?", "answer": "Someone who has turned away from God", "wrong": ["Someone who never does wrong", "Someone with many friends"]}, "zh": {"ask": "迷失的羊像誰？", "answer": "離開了神的人", "wrong": ["從來不做錯事的人", "有很多朋友的人"]}, "kind": "story"},
+ {"id": "s34-3-2", "story": 34, "season": 3, "number": 2, "page": null, "en": {"ask": "Which other story is about someone lost who is welcomed home?", "answer": "The prodigal son", "wrong": ["The two builders", "The talents"]}, "zh": {"ask": "還有哪個故事，也講到失去的人回家受歡迎？", "answer": "浪子回頭", "wrong": ["兩個蓋房子的人", "才幹的比喻"]}, "pageStory": 35, "kind": "story", "read": {"en": "The son was still far away when his father saw him. His father ran to him and hugged him. “My son was lost, and now he is found!”", "zh": "兒子還在很遠的地方，父親就看見他，跑過去抱住他，說：「我這個兒子是失而又得的！」"}},
+ {"id": "s34-3-3", "story": 34, "season": 3, "number": 3, "page": 5, "en": {"ask": "What did the religious leaders not understand?", "answer": "God loves the people they complained about", "wrong": ["God loves only people who do right", "God is angry when people come back"]}, "zh": {"ask": "宗教領袖不明白什麼？", "answer": "他們所抱怨的那些人，神也愛", "wrong": ["神只愛做對事的人", "有人回來，神會生氣"]}, "kind": "story"},
+ {"id": "s34-3-4", "story": 34, "season": 3, "number": 4, "kind": "others", "page": 2, "en": {"ask": "Someone in class is left out. How can you be like the shepherd?", "answer": "Go to them and ask them to join in", "wrong": ["Wait for them to come to you", "Tell them to find other friends"], "talk": "Who is left out in your class? What can you do on Monday?", "yes": "Yes! The shepherd went to find his sheep."}, "zh": {"ask": "班上有人被冷落了。你可以怎樣像牧羊人一樣？", "answer": "走過去，邀請他一起玩", "wrong": ["等他自己過來", "叫他去找別的朋友"], "talk": "班上有誰常常被冷落？星期一你可以怎麼做？", "yes": "對了！牧羊人主動去找他的羊。"}, "picture": {"ipad": "s_life_34_3_4_ipad", "iphone": "s_life_34_3_4_iphone"}, "alt": {"en": "A girl stands alone while the others talk", "zh": "別人在說話，一個女孩自己站著"}},
+ {"id": "s34-3-5", "story": 34, "season": 3, "number": 5, "kind": "self", "page": 5, "en": {"ask": "You did something wrong, and you feel far from God. What can you do?", "answer": "Come back to him, and say sorry", "wrong": ["Stay away until you are good again", "Try to forget about it"], "talk": "How does God feel when we come back?", "yes": "Yes! God is glad when we come back."}, "zh": {"ask": "你做錯了事，覺得離神很遠。你可以怎麼做？", "answer": "回到神那裡，說對不起", "wrong": ["先離遠一點，等變乖再回來", "想辦法忘記這件事"], "talk": "我們回到神那裡，祂的心情怎麼樣？", "yes": "對了！我們回來，神很歡喜。"}, "picture": {"ipad": "s_life_34_3_5_ipad", "iphone": "s_life_34_3_5_iphone"}, "alt": {"en": "A boy stands alone at night", "zh": "晚上，一個男孩自己站著"}}
 ]

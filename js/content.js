@@ -14,3 +14,5 @@ export const gameList = (s) => [...s.games.picture, ...s.games.word, ...s.games.
 export const built = new Set(['maze', 'match', 'odd', 'sounds', 'crossword', 'missing', 'sums', 'balance']);
 /** The five questions of a story in one season, in order. */
 export const questionsFor = (id, season) => data.questions.filter((q) => q.story === id && q.season === season).sort((a, b) => a.number - b.number);
+/** False when a ready story has no words yet for this season. */
+export const hasSeason = (id, season) => questionsFor(id, season).length === 5 && !!data.full[id]?.talk[season];
