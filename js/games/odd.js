@@ -1,0 +1,75 @@
+import { el, isWide } from '../ui.js';
+import { t, pick, getLang } from '../i18n.js';
+import { rng } from '../rng.js';
+import { choiceCard, tilt } from './choices.js';
+
+/** Finds the edge of the drawing, so it can fill its card. */
+const edges = new Map();
+async function trim(name) {
+  if (edges.has(name)) return edges.get(name);
+  const img = new Image();
+  img.src = `./art/${name}.webp`;
+  await img.decode();
+  const w = img.naturalWidth, h = img.naturalHeight;
+  const c = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d', { willReadFrequently: true });
+  c.drawImage(img, 0, 0);
+  const a = c.getImageData(0, 0, w, h).data;
+  let x1 = w, y1 = h, x2 = 0, y2 = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (a[(y * w + x) * 4 + 3] > 16) { x1 = Math.min(x1, x); x2 = Math.max(x2, x + 1); y1 = Math.min(y1, y); y2 = Math.max(y2, y + 1); }
+  const box = { src: img.src, w, h, x: x1, y: y1, bw: x2 - x1, bh: y2 - y1 };
+  edges.set(name, box);
+  return box;
+}
+
+/** "friends" is two people side by side in one card. */
+export const drawings = (name) => (name === 'friends' ? ['c_builder', 'c_ruth'] : [name]);
+
+export default function odd({ board, full, season, level, done, right, wrong, say }) {
+  const words = full.odd[season];
+  const r = rng(board.seed);
+  // "Easier" shows the same pictures with one fewer.
+  let list = words.choices.map((c, i) => ({ ...c, i }));
+  if (level < season + 1) { const drop = r.pick(list.filter((c) => c.name !== words.answer)); list = list.filter((c) => c !== drop); }
+  list = r.shuffle(list);
+  const cards = list.map((c, i) => {
+    const node = choiceCard(t('choice', { n: i + 1 }), () => {
+      if (board.finished) return;
+      if (c.name !== words.answer) { tilt(cards, node); if (wrong(getLang() === 'zh' ? c.whyZh : c.why)) show(); return; }
+      cards.forEach((x) => x.classList.remove('wrong', 'show'));
+      node.classList.add('right');
+      right();
+      done(pick(words).yes);
+    }, el('span', { class: 'drawing' }));
+    if (board.finished && c.name === words.answer) node.classList.add('right');
+    return node;
+  });
+  const show = () => cards[list.findIndex((c) => c.name === words.answer)].classList.add('show');
+  if (board.tries >= 3 && !board.finished) show();
+  return {
+    ask: { en: words.en.ask, zh: words.zh.ask },
+    message: board.finished ? pick(words).yes : pick(words).hint,
+    node: el('div', { class: 'oddset' }, cards),
+    mounted(w, h) {
+      const wide = isWide();
+      const unit = parseFloat(getComputedStyle(document.documentElement).fontSize) / 10;
+      const gap = (wide ? 28 : 18) * unit;
+      const cols = wide && list.length > 4 ? 3 : 2;
+      const rows = Math.ceil(list.length / cols);
+      const cw = Math.floor((w - gap * (cols - 1)) / cols), ch = Math.floor((h - gap * (rows - 1)) / rows);
+      const room = wide ? [cw - 72 * unit, ch - 60 * unit] : [cw - 24 * unit, ch - 40 * unit];
+      list.forEach(async (c, i) => {
+        cards[i].style.width = cw + 'px';
+        cards[i].style.height = ch + 'px';
+        const boxes = await Promise.all(drawings(c.art).map(trim));
+        // Everything in one card has the same height.
+        const k = Math.min(room[0] / boxes.reduce((n, b) => n + b.bw / b.bh, 0), room[1]);
+        cards[i].querySelector('.drawing').replaceChildren(...boxes.map((b) => {
+          const s = k / b.bh;
+          return el('span', { style: `position:relative;display:block;overflow:hidden;width:${b.bw * s}px;height:${k}px` },
+            el('img', { src: b.src, alt: '', style: `position:absolute;max-width:none;width:${b.w * s}px;height:${b.h * s}px;left:${-b.x * s}px;top:${-b.y * s}px` }));
+        }));
+      });
+    },
+    hint: () => say(pick(words).hint),
+  };
+}

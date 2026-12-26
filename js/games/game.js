@@ -1,0 +1,106 @@
+// The frame around every game: question, guide, verse panel, Hint and Next.
+import { el, art, page, wideButton, roundButton, speakerButton, device, isWide } from '../ui.js';
+import { t, pick } from '../i18n.js';
+import { go } from '../router.js';
+import { data, story as find, gameList } from '../content.js';
+import * as store from '../store.js';
+import { player } from '../session.js';
+import { newSeed } from '../rng.js';
+import { boardKey } from './generate.js';
+import { speak, autoSpeak, stop } from '../voice.js';
+import { play } from '../sound.js';
+import { nextStep, openStep } from '../screens/story.js';
+import maze from './maze.js';
+import match from './match.js';
+import odd from './odd.js';
+
+const games = { maze, match, odd };
+
+/** The saved board of an unfinished game, or a new board that was never used. */
+function getBoard(p, id, season, name, again) {
+  const slot = `${id}.${season}.${name}`;
+  const level = store.level(p, season);
+  const old = p.boards[slot];
+  if (old && (again || (!old.finished && old.level === level))) return old;
+  const used = (p.used[name] ??= []);
+  let board;
+  do {
+    const seed = newSeed();
+    board = { seed, level, device: device(), tries: 0, finished: false, state: {} };
+    board.key = games[name].key ? boardKey(games[name].key(board)) : null;
+  } while (board.key && used.includes(board.key));
+  if (board.key) used.push(board.key);
+  p.boards[slot] = board;
+  store.save(p);
+  return board;
+}
+
+export default function game({ id, game: name, season, again }) {
+  const p = player();
+  const s = find(id);
+  const board = getBoard(p, id, season, name, again);
+  const progress = store.progress(p, id, season);
+  const verse = pick(data.verses[id]);
+  const d = device();
+  const save = () => store.save(p);
+
+  const bubble = el('div', { class: 'bubble', 'aria-live': 'polite' });
+  const say = (words, aloud = true) => { bubble.textContent = words; if (aloud) autoSpeak(words); };
+
+  const panel = el('div', { class: 'panel' });
+  const drawVerse = (fresh) => {
+    const count = Math.floor((Object.keys(progress.games).length * verse.parts.length) / 8);
+    panel.replaceChildren(...verse.parts.map((words, i) => el('div', { class: `part ${i < count ? 'lit' : ''} ${fresh && i === count - 1 ? 'fresh' : ''}` }, i < count ? words : '• • •')));
+  };
+  drawVerse();
+
+  const next = isWide() ? wideButton(t('next'), forward, { gold: true, mark: 'next' }) : roundButton('next', t('next'), forward, 'gold');
+  function forward() {
+    if (!progress.games[name]) { say(t('finishFirst')); return; }
+    const step = nextStep(p, s, season);
+    if (step) openStep(id, step, season); else go('story', { id });
+  }
+
+  const g = games[name]({
+    board, season, d, level: board.level, story: s, full: data.full[id], say, save,
+    right: () => play('right'),
+    /** Counts a wrong try. After the third one the game shows the answer. */
+    wrong(hint) {
+      play('wrong');
+      board.tries++;
+      save();
+      const show = board.tries >= 3;
+      say(show ? t('showAnswer') : hint);
+      return show;
+    },
+    done(words) {
+      board.finished = true;
+      const first = !progress.games[name];
+      progress.games[name] = true;
+      save();
+      play('done');
+      say(words);
+      if (first) drawVerse(true);
+    },
+  });
+  const hint = () => { if (!board.finished) g.hint(); };
+  const hintButton = isWide() ? wideButton(t('hint'), hint, { mark: 'bulb' }) : roundButton('bulb', t('hint'), hint);
+  const ask = pick(g.ask);
+  say(g.message, false);
+  if (!again) autoSpeak(ask);
+  const speaker = speakerButton(() => speak(ask));
+  const guide = [art('i_wise', 'wise', t('guide')), bubble];
+  const boardBox = el('div', { class: 'board' }, g.node);
+  const number = gameList(s).indexOf(name) + 1;
+  const bar = { title: t(name), sub: t('gameOf', { s: season, n: number }), onBack: () => go('story', { id }) };
+  const body = isWide()
+    ? [el('div', { class: 'play' }, boardBox, el('div', { class: 'aside' },
+      el('div', { class: 'card askcard' }, el('p', {}, ask), speaker),
+      el('div', { class: 'guide' }, guide),
+      el('div', { class: 'card versecard' }, el('h2', {}, t('lightVerse')), panel),
+      el('div', { class: 'actions' }, hintButton, next)))]
+    : [el('div', { class: 'askline' }, el('p', {}, ask), speaker), boardBox, el('div', { class: 'guide' }, guide, hintButton, next), panel];
+  // Runs after the page is on screen, when the size of the board is known.
+  queueMicrotask(() => { if (boardBox.isConnected) { const c = getComputedStyle(boardBox); g.mounted?.(boardBox.clientWidth - 2 * parseFloat(c.paddingLeft), boardBox.clientHeight - 2 * parseFloat(c.paddingTop)); } });
+  return { node: page({ background: s.art.background[d], cls: 'game ' + name, bar }, ...body), onLeave: () => { stop(); g.leave?.(); save(); } };
+}
