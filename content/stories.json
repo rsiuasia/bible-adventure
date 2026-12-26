@@ -1,0 +1,1799 @@
+{
+ "chapters": [
+  {
+   "id": 1,
+   "en": "In the beginning",
+   "zh": "起初"
+  },
+  {
+   "id": 2,
+   "en": "God leads his people",
+   "zh": "神帶領祂的百姓"
+  },
+  {
+   "id": 3,
+   "en": "Kings, queens and prophets",
+   "zh": "君王、王后與先知"
+  },
+  {
+   "id": 4,
+   "en": "Jesus is here",
+   "zh": "耶穌來了"
+  },
+  {
+   "id": 5,
+   "en": "Stories Jesus told",
+   "zh": "耶穌講的故事"
+  },
+  {
+   "id": 6,
+   "en": "Jesus is alive",
+   "zh": "耶穌活著"
+  }
+ ],
+ "stories": [
+  {
+   "id": 1,
+   "chapter": 1,
+   "title": {
+    "en": "Creation",
+    "zh": "神創造世界"
+   },
+   "passage": {
+    "en": "Genesis 1",
+    "zh": "創世記 1"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "odd",
+     "next",
+     "differences"
+    ],
+    "word": [
+     "wordsearch",
+     "sounds",
+     "crossword"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_01_ipad",
+     "iphone": "s_01_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_garden_ipad",
+     "iphone": "s_bg_garden_iphone"
+    }
+   }
+  },
+  {
+   "id": 2,
+   "chapter": 1,
+   "title": {
+    "en": "Adam and Eve",
+    "zh": "亞當和夏娃"
+   },
+   "passage": {
+    "en": "Genesis 3",
+    "zh": "創世記 3"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "match",
+     "maze",
+     "odd"
+    ],
+    "word": [
+     "missing",
+     "wordsearch",
+     "wordpicture"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_02_ipad",
+     "iphone": "s_02_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_desertdusk_ipad",
+     "iphone": "s_bg_desertdusk_iphone"
+    }
+   }
+  },
+  {
+   "id": 3,
+   "chapter": 1,
+   "title": {
+    "en": "Noah’s ark",
+    "zh": "挪亞方舟"
+   },
+   "passage": {
+    "en": "Genesis 6–9",
+    "zh": "創世記 6–9"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "match",
+     "next",
+     "maze"
+    ],
+    "word": [
+     "crossword",
+     "sounds",
+     "wordsearch"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_03_ipad",
+     "iphone": "s_03_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_rainbow_ipad",
+     "iphone": "s_bg_rainbow_iphone"
+    }
+   }
+  },
+  {
+   "id": 4,
+   "chapter": 1,
+   "title": {
+    "en": "Abraham counts the stars",
+    "zh": "亞伯拉罕數星星"
+   },
+   "passage": {
+    "en": "Genesis 15, 21",
+    "zh": "創世記 15、21"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "path",
+     "match",
+     "differences"
+    ],
+    "word": [
+     "wordsearch",
+     "missing",
+     "crossword"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_04_ipad",
+     "iphone": "s_04_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_desertnight_ipad",
+     "iphone": "s_bg_desertnight_iphone"
+    }
+   }
+  },
+  {
+   "id": 5,
+   "chapter": 1,
+   "title": {
+    "en": "Jacob and Esau",
+    "zh": "雅各和以掃"
+   },
+   "passage": {
+    "en": "Genesis 25, 27, 32, 33",
+    "zh": "創世記 25、27、32、33"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "match",
+     "odd",
+     "maze"
+    ],
+    "word": [
+     "crossword",
+     "wordpicture",
+     "missing"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_05_ipad",
+     "iphone": "s_05_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_desert_ipad",
+     "iphone": "s_bg_desert_iphone"
+    }
+   }
+  },
+  {
+   "id": 6,
+   "chapter": 1,
+   "title": {
+    "en": "Joseph and his brothers",
+    "zh": "約瑟和他的哥哥們"
+   },
+   "passage": {
+    "en": "Genesis 37–50",
+    "zh": "創世記 37–50"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "next",
+     "differences",
+     "odd"
+    ],
+    "word": [
+     "crossword",
+     "sounds",
+     "wordsearch"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_06_ipad",
+     "iphone": "s_06_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_field_ipad",
+     "iphone": "s_bg_field_iphone"
+    }
+   }
+  },
+  {
+   "id": 7,
+   "chapter": 1,
+   "title": {
+    "en": "Job trusts God",
+    "zh": "約伯信靠神"
+   },
+   "passage": {
+    "en": "Job 1–2, 38, 42",
+    "zh": "約伯記 1–2、38、42"
+   },
+   "message": {
+    "en": "Trust God, even on sad days",
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "odd",
+     "match",
+     "path"
+    ],
+    "word": [
+     "wordsearch",
+     "missing",
+     "wordpicture"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_07_ipad",
+     "iphone": "s_07_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_desertdusk_ipad",
+     "iphone": "s_bg_desertdusk_iphone"
+    }
+   }
+  },
+  {
+   "id": 8,
+   "chapter": 2,
+   "title": {
+    "en": "Moses and the Red Sea",
+    "zh": "摩西過紅海"
+   },
+   "passage": {
+    "en": "Exodus 14",
+    "zh": "出埃及記 14"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "maze",
+     "match",
+     "path"
+    ],
+    "word": [
+     "crossword",
+     "sounds",
+     "wordsearch"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_08_ipad",
+     "iphone": "s_08_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_redsea_ipad",
+     "iphone": "s_bg_redsea_iphone"
+    }
+   }
+  },
+  {
+   "id": 9,
+   "chapter": 2,
+   "title": {
+    "en": "Joshua and Jericho",
+    "zh": "約書亞和耶利哥城"
+   },
+   "passage": {
+    "en": "Joshua 1, 6",
+    "zh": "約書亞記 1、6"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "maze",
+     "next",
+     "differences"
+    ],
+    "word": [
+     "wordsearch",
+     "crossword",
+     "missing"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_09_ipad",
+     "iphone": "s_09_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_citywall_ipad",
+     "iphone": "s_bg_citywall_iphone"
+    }
+   }
+  },
+  {
+   "id": 10,
+   "chapter": 2,
+   "title": {
+    "en": "Gideon",
+    "zh": "基甸"
+   },
+   "passage": {
+    "en": "Judges 6–7",
+    "zh": "士師記 6–7"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "odd",
+     "match",
+     "next"
+    ],
+    "word": [
+     "crossword",
+     "wordpicture",
+     "sounds"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_10_ipad",
+     "iphone": "s_10_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_nighthills_ipad",
+     "iphone": "s_bg_nighthills_iphone"
+    }
+   }
+  },
+  {
+   "id": 11,
+   "chapter": 2,
+   "title": {
+    "en": "Samson",
+    "zh": "參孫"
+   },
+   "passage": {
+    "en": "Judges 13–16",
+    "zh": "士師記 13–16"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "match",
+     "differences",
+     "odd"
+    ],
+    "word": [
+     "wordsearch",
+     "missing",
+     "crossword"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_11_ipad",
+     "iphone": "s_11_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_temple_ipad",
+     "iphone": "s_bg_temple_iphone"
+    }
+   }
+  },
+  {
+   "id": 12,
+   "chapter": 2,
+   "title": {
+    "en": "Ruth and Naomi",
+    "zh": "路得和拿俄米"
+   },
+   "passage": {
+    "en": "Ruth 1–4",
+    "zh": "路得記 1–4"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "next",
+     "maze",
+     "match"
+    ],
+    "word": [
+     "wordsearch",
+     "sounds",
+     "wordpicture"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_12_ipad",
+     "iphone": "s_12_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_grain_ipad",
+     "iphone": "s_bg_grain_iphone"
+    }
+   }
+  },
+  {
+   "id": 13,
+   "chapter": 2,
+   "title": {
+    "en": "Samuel hears God",
+    "zh": "撒母耳聽見神"
+   },
+   "passage": {
+    "en": "1 Samuel 3",
+    "zh": "撒母耳記上 3"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "maze",
+     "odd",
+     "differences"
+    ],
+    "word": [
+     "crossword",
+     "missing",
+     "wordsearch"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_13_ipad",
+     "iphone": "s_13_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_roomnight_ipad",
+     "iphone": "s_bg_roomnight_iphone"
+    }
+   }
+  },
+  {
+   "id": 14,
+   "chapter": 3,
+   "title": {
+    "en": "David and Goliath",
+    "zh": "大衛和歌利亞"
+   },
+   "passage": {
+    "en": "1 Samuel 17",
+    "zh": "撒母耳記上 17"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "next",
+     "match",
+     "path"
+    ],
+    "word": [
+     "crossword",
+     "wordsearch",
+     "sounds"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_14_ipad",
+     "iphone": "s_14_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_desert_ipad",
+     "iphone": "s_bg_desert_iphone"
+    }
+   }
+  },
+  {
+   "id": 15,
+   "chapter": 3,
+   "title": {
+    "en": "David and Jonathan",
+    "zh": "大衛和約拿單"
+   },
+   "passage": {
+    "en": "1 Samuel 18–20",
+    "zh": "撒母耳記上 18–20"
+   },
+   "message": {
+    "en": "Be a loyal friend",
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "match",
+     "maze",
+     "differences"
+    ],
+    "word": [
+     "missing",
+     "wordpicture",
+     "wordsearch"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_15_ipad",
+     "iphone": "s_15_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_field_ipad",
+     "iphone": "s_bg_field_iphone"
+    }
+   }
+  },
+  {
+   "id": 16,
+   "chapter": 3,
+   "title": {
+    "en": "Solomon asks for wisdom",
+    "zh": "所羅門求智慧"
+   },
+   "passage": {
+    "en": "1 Kings 3",
+    "zh": "列王紀上 3"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "odd",
+     "next",
+     "path"
+    ],
+    "word": [
+     "wordsearch",
+     "crossword",
+     "missing"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_16_ipad",
+     "iphone": "s_16_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_palacenight_ipad",
+     "iphone": "s_bg_palacenight_iphone"
+    }
+   }
+  },
+  {
+   "id": 17,
+   "chapter": 3,
+   "title": {
+    "en": "Elijah on Mount Carmel",
+    "zh": "以利亞在迦密山"
+   },
+   "passage": {
+    "en": "1 Kings 18",
+    "zh": "列王紀上 18"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "differences",
+     "next",
+     "match"
+    ],
+    "word": [
+     "crossword",
+     "sounds",
+     "wordsearch"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_17_ipad",
+     "iphone": "s_17_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_mountain_ipad",
+     "iphone": "s_bg_mountain_iphone"
+    }
+   }
+  },
+  {
+   "id": 18,
+   "chapter": 3,
+   "title": {
+    "en": "Elisha and the widow",
+    "zh": "以利沙和寡婦"
+   },
+   "passage": {
+    "en": "2 Kings 4:1–7",
+    "zh": "列王紀下 4:1–7"
+   },
+   "message": {
+    "en": "God cares about what we need",
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "match",
+     "path",
+     "odd"
+    ],
+    "word": [
+     "wordpicture",
+     "crossword",
+     "missing"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_18_ipad",
+     "iphone": "s_18_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_roomday_ipad",
+     "iphone": "s_bg_roomday_iphone"
+    }
+   }
+  },
+  {
+   "id": 19,
+   "chapter": 3,
+   "title": {
+    "en": "Jonah and the big fish",
+    "zh": "約拿和大魚"
+   },
+   "passage": {
+    "en": "Jonah 1–4",
+    "zh": "約拿書 1–4"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "maze",
+     "odd",
+     "differences"
+    ],
+    "word": [
+     "wordsearch",
+     "sounds",
+     "crossword"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_19_ipad",
+     "iphone": "s_19_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_undersea_ipad",
+     "iphone": "s_bg_undersea_iphone"
+    }
+   }
+  },
+  {
+   "id": 20,
+   "chapter": 3,
+   "title": {
+    "en": "King Josiah",
+    "zh": "約西亞王"
+   },
+   "passage": {
+    "en": "2 Kings 22–23",
+    "zh": "列王紀下 22–23"
+   },
+   "message": {
+    "en": "Love God's Word",
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "differences",
+     "match",
+     "maze"
+    ],
+    "word": [
+     "crossword",
+     "missing",
+     "wordsearch"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_20_ipad",
+     "iphone": "s_20_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_temple_ipad",
+     "iphone": "s_bg_temple_iphone"
+    }
+   }
+  },
+  {
+   "id": 21,
+   "chapter": 3,
+   "title": {
+    "en": "Daniel and the lions",
+    "zh": "但以理在獅子坑"
+   },
+   "passage": {
+    "en": "Daniel 6",
+    "zh": "但以理書 6"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "maze",
+     "match",
+     "odd"
+    ],
+    "word": [
+     "crossword",
+     "wordpicture",
+     "wordsearch"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_21_ipad",
+     "iphone": "s_21_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_den_ipad",
+     "iphone": "s_bg_den_iphone"
+    }
+   }
+  },
+  {
+   "id": 22,
+   "chapter": 3,
+   "title": {
+    "en": "Queen Esther",
+    "zh": "以斯帖王后"
+   },
+   "passage": {
+    "en": "Esther 2–8",
+    "zh": "以斯帖記 2–8"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "next",
+     "odd",
+     "match"
+    ],
+    "word": [
+     "wordsearch",
+     "sounds",
+     "missing"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_22_ipad",
+     "iphone": "s_22_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_palaceday_ipad",
+     "iphone": "s_bg_palaceday_iphone"
+    }
+   }
+  },
+  {
+   "id": 23,
+   "chapter": 3,
+   "title": {
+    "en": "Nehemiah builds the wall",
+    "zh": "尼希米重建城牆"
+   },
+   "passage": {
+    "en": "Nehemiah 1–6",
+    "zh": "尼希米記 1–6"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "next",
+     "odd",
+     "differences"
+    ],
+    "word": [
+     "crossword",
+     "wordsearch",
+     "wordpicture"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_23_ipad",
+     "iphone": "s_23_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_brokenwall_ipad",
+     "iphone": "s_bg_brokenwall_iphone"
+    }
+   }
+  },
+  {
+   "id": 24,
+   "chapter": 4,
+   "title": {
+    "en": "Jesus is born",
+    "zh": "耶穌降生"
+   },
+   "passage": {
+    "en": "Luke 2",
+    "zh": "路加福音 2"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "path",
+     "differences",
+     "match"
+    ],
+    "word": [
+     "crossword",
+     "sounds",
+     "wordsearch"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_24_ipad",
+     "iphone": "s_24_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_stable_ipad",
+     "iphone": "s_bg_stable_iphone"
+    }
+   }
+  },
+  {
+   "id": 25,
+   "chapter": 4,
+   "title": {
+    "en": "Jesus calms the storm",
+    "zh": "耶穌平靜風浪"
+   },
+   "passage": {
+    "en": "Mark 4",
+    "zh": "馬可福音 4"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "maze",
+     "next",
+     "odd"
+    ],
+    "word": [
+     "missing",
+     "wordsearch",
+     "crossword"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_25_2_ipad",
+     "iphone": "s_25_2_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_stormsea_ipad",
+     "iphone": "s_bg_stormsea_iphone"
+    }
+   }
+  },
+  {
+   "id": 26,
+   "chapter": 4,
+   "title": {
+    "en": "Loaves and fish",
+    "zh": "五餅二魚"
+   },
+   "passage": {
+    "en": "John 6:1–14, 35",
+    "zh": "約翰福音 6:1–14、35"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "next",
+     "match",
+     "odd"
+    ],
+    "word": [
+     "crossword",
+     "wordpicture",
+     "sounds"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_26_ipad",
+     "iphone": "s_26_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_lake_ipad",
+     "iphone": "s_bg_lake_iphone"
+    }
+   }
+  },
+  {
+   "id": 27,
+   "chapter": 4,
+   "title": {
+    "en": "Peter walks on the water",
+    "zh": "彼得走在水面上"
+   },
+   "passage": {
+    "en": "Matthew 14",
+    "zh": "馬太福音 14"
+   },
+   "message": {
+    "en": "Keep your eyes on Jesus",
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "maze",
+     "differences",
+     "path"
+    ],
+    "word": [
+     "wordsearch",
+     "missing",
+     "crossword"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_27_ipad",
+     "iphone": "s_27_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_nightsea_ipad",
+     "iphone": "s_bg_nightsea_iphone"
+    }
+   }
+  },
+  {
+   "id": 28,
+   "chapter": 4,
+   "title": {
+    "en": "Zacchaeus",
+    "zh": "撒該"
+   },
+   "passage": {
+    "en": "Luke 19",
+    "zh": "路加福音 19"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "maze",
+     "odd",
+     "path"
+    ],
+    "word": [
+     "crossword",
+     "sounds",
+     "wordsearch"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_28_ipad",
+     "iphone": "s_28_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_town_ipad",
+     "iphone": "s_bg_town_iphone"
+    }
+   }
+  },
+  {
+   "id": 29,
+   "chapter": 5,
+   "title": {
+    "en": "The wise and foolish builders",
+    "zh": "兩個蓋房子的人"
+   },
+   "passage": {
+    "en": "Matthew 7:24–27",
+    "zh": "馬太福音 7:24–27"
+   },
+   "message": {
+    "en": "Hear Jesus' words and do them",
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "differences",
+     "odd",
+     "match"
+    ],
+    "word": [
+     "wordpicture",
+     "crossword",
+     "wordsearch"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_29_ipad",
+     "iphone": "s_29_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_stormsea_ipad",
+     "iphone": "s_bg_stormsea_iphone"
+    }
+   }
+  },
+  {
+   "id": 30,
+   "chapter": 5,
+   "title": {
+    "en": "The sower",
+    "zh": "撒種的比喻"
+   },
+   "passage": {
+    "en": "Matthew 13:1–23",
+    "zh": "馬太福音 13:1–23"
+   },
+   "message": {
+    "en": "Let God's Word grow in your heart",
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "next",
+     "match",
+     "path"
+    ],
+    "word": [
+     "wordsearch",
+     "sounds",
+     "crossword"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_30_ipad",
+     "iphone": "s_30_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_plough_ipad",
+     "iphone": "s_bg_plough_iphone"
+    }
+   }
+  },
+  {
+   "id": 31,
+   "chapter": 5,
+   "title": {
+    "en": "The hidden treasure and the pearl",
+    "zh": "隱藏的寶貝"
+   },
+   "passage": {
+    "en": "Matthew 13:44–46",
+    "zh": "馬太福音 13:44–46"
+   },
+   "message": {
+    "en": "God's Kingdom is worth more than anything",
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "maze",
+     "differences",
+     "match"
+    ],
+    "word": [
+     "crossword",
+     "missing",
+     "wordsearch"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_31_ipad",
+     "iphone": "s_31_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_field_ipad",
+     "iphone": "s_bg_field_iphone"
+    }
+   }
+  },
+  {
+   "id": 32,
+   "chapter": 5,
+   "title": {
+    "en": "The unforgiving servant",
+    "zh": "不饒恕人的僕人"
+   },
+   "passage": {
+    "en": "Matthew 18:21–35",
+    "zh": "馬太福音 18:21–35"
+   },
+   "message": {
+    "en": "Forgive others as God forgives you",
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "match",
+     "path",
+     "odd"
+    ],
+    "word": [
+     "wordsearch",
+     "wordpicture",
+     "crossword"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_32_ipad",
+     "iphone": "s_32_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_palaceday_ipad",
+     "iphone": "s_bg_palaceday_iphone"
+    }
+   }
+  },
+  {
+   "id": 33,
+   "chapter": 5,
+   "title": {
+    "en": "The good Samaritan",
+    "zh": "好撒瑪利亞人"
+   },
+   "passage": {
+    "en": "Luke 10",
+    "zh": "路加福音 10"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "path",
+     "odd",
+     "differences"
+    ],
+    "word": [
+     "wordsearch",
+     "missing",
+     "sounds"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_33_ipad",
+     "iphone": "s_33_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_rockyroad_ipad",
+     "iphone": "s_bg_rockyroad_iphone"
+    }
+   }
+  },
+  {
+   "id": 34,
+   "chapter": 5,
+   "title": {
+    "en": "The lost sheep",
+    "zh": "迷失的羊"
+   },
+   "passage": {
+    "en": "Luke 15",
+    "zh": "路加福音 15"
+   },
+   "message": {
+    "en": "Every one of us matters to God",
+    "zh": "我們每一個人，神都看為寶貴"
+   },
+   "games": {
+    "picture": [
+     "maze",
+     "match",
+     "odd"
+    ],
+    "word": [
+     "sounds",
+     "crossword",
+     "missing"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": true,
+   "art": {
+    "scene": {
+     "ipad": "s_story_ipad",
+     "iphone": "s_story_iphone"
+    },
+    "background": {
+     "ipad": "s_day_ipad",
+     "iphone": "s_day_iphone"
+    }
+   }
+  },
+  {
+   "id": 35,
+   "chapter": 5,
+   "title": {
+    "en": "The prodigal son",
+    "zh": "浪子回頭"
+   },
+   "passage": {
+    "en": "Luke 15",
+    "zh": "路加福音 15"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "maze",
+     "differences",
+     "next"
+    ],
+    "word": [
+     "wordsearch",
+     "crossword",
+     "wordpicture"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_35_ipad",
+     "iphone": "s_35_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_homeroad_ipad",
+     "iphone": "s_bg_homeroad_iphone"
+    }
+   }
+  },
+  {
+   "id": 36,
+   "chapter": 5,
+   "title": {
+    "en": "The talents",
+    "zh": "才幹的比喻"
+   },
+   "passage": {
+    "en": "Matthew 25:14–30",
+    "zh": "馬太福音 25:14–30"
+   },
+   "message": {
+    "en": "Use what God gives you",
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "path",
+     "match",
+     "next"
+    ],
+    "word": [
+     "crossword",
+     "missing",
+     "wordsearch"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_36_ipad",
+     "iphone": "s_36_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_town_ipad",
+     "iphone": "s_bg_town_iphone"
+    }
+   }
+  },
+  {
+   "id": 37,
+   "chapter": 6,
+   "title": {
+    "en": "Jesus on the cross",
+    "zh": "耶穌釘十字架"
+   },
+   "passage": {
+    "en": "Luke 23",
+    "zh": "路加福音 23"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "match",
+     "path",
+     "differences"
+    ],
+    "word": [
+     "wordsearch",
+     "missing",
+     "wordpicture"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_37_ipad",
+     "iphone": "s_37_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_dusk_ipad",
+     "iphone": "s_bg_dusk_iphone"
+    }
+   }
+  },
+  {
+   "id": 38,
+   "chapter": 6,
+   "title": {
+    "en": "Jesus is risen!",
+    "zh": "耶穌復活了！"
+   },
+   "passage": {
+    "en": "Luke 24",
+    "zh": "路加福音 24"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "differences",
+     "maze",
+     "next"
+    ],
+    "word": [
+     "crossword",
+     "wordsearch",
+     "sounds"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_38_ipad",
+     "iphone": "s_38_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_gardendawn_ipad",
+     "iphone": "s_bg_gardendawn_iphone"
+    }
+   }
+  },
+  {
+   "id": 39,
+   "chapter": 6,
+   "title": {
+    "en": "Pentecost",
+    "zh": "五旬節"
+   },
+   "passage": {
+    "en": "Acts 2",
+    "zh": "使徒行傳 2"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "next",
+     "match",
+     "odd"
+    ],
+    "word": [
+     "wordsearch",
+     "crossword",
+     "sounds"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_39_ipad",
+     "iphone": "s_39_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_roomlamp_ipad",
+     "iphone": "s_bg_roomlamp_iphone"
+    }
+   }
+  },
+  {
+   "id": 40,
+   "chapter": 6,
+   "title": {
+    "en": "Paul meets Jesus",
+    "zh": "保羅遇見耶穌"
+   },
+   "passage": {
+    "en": "Acts 9",
+    "zh": "使徒行傳 9"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "maze",
+     "odd",
+     "differences"
+    ],
+    "word": [
+     "crossword",
+     "wordsearch",
+     "missing"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_40_ipad",
+     "iphone": "s_40_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_rockyroad_ipad",
+     "iphone": "s_bg_rockyroad_iphone"
+    }
+   }
+  },
+  {
+   "id": 41,
+   "chapter": 6,
+   "title": {
+    "en": "Jesus is coming back",
+    "zh": "耶穌要再來"
+   },
+   "passage": {
+    "en": "Acts 1:11, Revelation 21–22",
+    "zh": "使徒行傳 1:11、啟示錄 21–22"
+   },
+   "message": {
+    "en": null,
+    "zh": null
+   },
+   "games": {
+    "picture": [
+     "next",
+     "path",
+     "match"
+    ],
+    "word": [
+     "wordsearch",
+     "wordpicture",
+     "crossword"
+    ],
+    "math": [
+     "sums",
+     "balance"
+    ]
+   },
+   "ready": false,
+   "art": {
+    "scene": {
+     "ipad": "s_41_ipad",
+     "iphone": "s_41_iphone"
+    },
+    "background": {
+     "ipad": "s_bg_glory_ipad",
+     "iphone": "s_bg_glory_iphone"
+    }
+   }
+  }
+ ]
+}

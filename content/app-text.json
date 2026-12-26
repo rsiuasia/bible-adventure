@@ -1,0 +1,439 @@
+{
+ "settings": {
+  "en": "Settings",
+  "zh": "設定"
+ },
+ "newPlayer": {
+  "en": "New player",
+  "zh": "新增玩家"
+ },
+ "teacher": {
+  "en": "Teacher",
+  "zh": "老師"
+ },
+ "lessonPlans": {
+  "en": "Lesson plans",
+  "zh": "教案"
+ },
+ "name": {
+  "en": "Name",
+  "zh": "名字"
+ },
+ "choosePicture": {
+  "en": "Choose a picture",
+  "zh": "選一張圖"
+ },
+ "myVerses": {
+  "en": "My verses",
+  "zh": "我的經文"
+ },
+ "back": {
+  "en": "Return",
+  "zh": "返回"
+ },
+ "backPlayers": {
+  "en": "Return to players",
+  "zh": "回到玩家"
+ },
+ "home": {
+  "en": "Home, journey map",
+  "zh": "回到旅程地圖"
+ },
+ "readAloudBtn": {
+  "en": "Read it aloud",
+  "zh": "唸給我聽"
+ },
+ "nextPage": {
+  "en": "Next page",
+  "zh": "下一頁"
+ },
+ "games": {
+  "en": "Games",
+  "zh": "遊戲"
+ },
+ "hint": {
+  "en": "Hint",
+  "zh": "提示"
+ },
+ "next": {
+  "en": "Next",
+  "zh": "下一步"
+ },
+ "lightVerse": {
+  "en": "Light up the verse",
+  "zh": "點亮經文"
+ },
+ "story": {
+  "en": "Story",
+  "zh": "故事"
+ },
+ "verse": {
+  "en": "Verse",
+  "zh": "經文"
+ },
+ "questions": {
+  "en": "Questions",
+  "zh": "問題"
+ },
+ "talk": {
+  "en": "Talk and do",
+  "zh": "談一談，做一做"
+ },
+ "maze": {
+  "en": "Maze",
+  "zh": "迷宮"
+ },
+ "match": {
+  "en": "Find the match",
+  "zh": "找一樣的"
+ },
+ "odd": {
+  "en": "Odd one out",
+  "zh": "哪個不一樣"
+ },
+ "sounds": {
+  "en": "Beginning sounds",
+  "zh": "開頭的音"
+ },
+ "crossword": {
+  "en": "Crossword",
+  "zh": "填字遊戲"
+ },
+ "missing": {
+  "en": "Missing letter",
+  "zh": "少了哪個字"
+ },
+ "sums": {
+  "en": "Story sums",
+  "zh": "故事算一算"
+ },
+ "balance": {
+  "en": "Make it balance",
+  "zh": "天平平衡"
+ },
+ "season1": {
+  "en": "Discover",
+  "zh": "認識"
+ },
+ "season2": {
+  "en": "Explore",
+  "zh": "探索"
+ },
+ "season3": {
+  "en": "Live it",
+  "zh": "活出來"
+ },
+ "difficulty": {
+  "en": "Difficulty",
+  "zh": "難度"
+ },
+ "easier": {
+  "en": "Easier",
+  "zh": "簡單一點"
+ },
+ "justRight": {
+  "en": "Just right",
+  "zh": "剛剛好"
+ },
+ "right": {
+  "en": "Right",
+  "zh": "剛好"
+ },
+ "harder": {
+  "en": "Harder",
+  "zh": "難一點"
+ },
+ "levels": {
+  "en": "Each season is one level harder",
+  "zh": "每一季難一級"
+ },
+ "nextSeason": {
+  "en": "Next season",
+  "zh": "下一季"
+ },
+ "opens": {
+  "en": "Opens",
+  "zh": "直接開放"
+ },
+ "askMe": {
+  "en": "Ask me",
+  "zh": "先問我"
+ },
+ "language": {
+  "en": "Language",
+  "zh": "語言"
+ },
+ "wholeApp": {
+  "en": "Whole app",
+  "zh": "整個程式"
+ },
+ "voice": {
+  "en": "Voice",
+  "zh": "聲音來源"
+ },
+ "dad": {
+  "en": "Dad",
+  "zh": "爸爸"
+ },
+ "ipad": {
+  "en": "iPad",
+  "zh": "iPad"
+ },
+ "iphone": {
+  "en": "iPhone",
+  "zh": "iPhone"
+ },
+ "sound": {
+  "en": "Sound",
+  "zh": "聲音"
+ },
+ "readAloud": {
+  "en": "Read aloud",
+  "zh": "朗讀"
+ },
+ "soundEffects": {
+  "en": "Sound effects",
+  "zh": "音效"
+ },
+ "off": {
+  "en": "Off",
+  "zh": "關"
+ },
+ "on": {
+  "en": "On",
+  "zh": "開"
+ },
+ "teacherPicture": {
+  "en": "Teacher picture",
+  "zh": "老師圖片"
+ },
+ "queen": {
+  "en": "Queen",
+  "zh": "王后"
+ },
+ "king": {
+  "en": "King",
+  "zh": "國王"
+ },
+ "recordVerse": {
+  "en": "Record a verse",
+  "zh": "錄一段經文"
+ },
+ "record": {
+  "en": "Record",
+  "zh": "錄音"
+ },
+ "grownUps": {
+  "en": "For grown-ups",
+  "zh": "給大人"
+ },
+ "teacherPin": {
+  "en": "Teacher PIN",
+  "zh": "老師密碼"
+ },
+ "change": {
+  "en": "Change",
+  "zh": "更改"
+ },
+ "changePin": {
+  "en": "Change PIN",
+  "zh": "更改密碼"
+ },
+ "bibleText": {
+  "en": "Bible text: ESV, © 2001 Crossway, and Chinese New Version, © Worldwide Bible Society.",
+  "zh": "經文取自《聖經新譯本》，版權屬於環球聖經公會；英文經文取自 ESV，© 2001 Crossway。"
+ },
+ "mazeHelp": {
+  "en": "Drag your finger. You can go back any time.",
+  "zh": "用手指畫路線，隨時可以往回走。"
+ },
+ "guide": {
+  "en": "Wise man guide",
+  "zh": "智者"
+ },
+ "finished": {
+  "en": "Finished",
+  "zh": "完成了"
+ },
+ "locked": {
+  "en": "Locked",
+  "zh": "還沒開放"
+ },
+ "b1": {
+  "en": "Lamp boy",
+  "zh": "提燈男孩"
+ },
+ "b2": {
+  "en": "Shepherd boy",
+  "zh": "牧羊男孩"
+ },
+ "b3": {
+  "en": "Fisher boy",
+  "zh": "漁夫男孩"
+ },
+ "b4": {
+  "en": "Music boy",
+  "zh": "音樂男孩"
+ },
+ "g1": {
+  "en": "Lamp girl",
+  "zh": "提燈女孩"
+ },
+ "g2": {
+  "en": "Flower girl",
+  "zh": "花朵女孩"
+ },
+ "g3": {
+  "en": "Well girl",
+  "zh": "提水女孩"
+ },
+ "g4": {
+  "en": "Bird girl",
+  "zh": "小鳥女孩"
+ },
+ "map29": {
+  "en": "Wise and foolish builders",
+  "zh": "兩個蓋房子的人"
+ },
+ "map31": {
+  "en": "The hidden treasure",
+  "zh": "隱藏的寶貝"
+ },
+ "start": {
+  "en": "Start",
+  "zh": "開始"
+ },
+ "appTitle": {
+  "en": "Bible Adventure",
+  "zh": "聖經大冒險"
+ },
+ "seasonN": {
+  "en": "Season {n}",
+  "zh": "第 {n} 季"
+ },
+ "levelN": {
+  "en": "Level {n}",
+  "zh": "第 {n} 級"
+ },
+ "lanterns": {
+  "en": "{n} lanterns",
+  "zh": "{n} 盞燈"
+ },
+ "lanterns1": {
+  "en": "1 lantern",
+  "zh": "1 盞燈"
+ },
+ "mapCount": {
+  "en": "Season {s}: {n} of 41 stories finished",
+  "zh": "第 {s} 季：41 個故事，完成 {n} 個"
+ },
+ "mapCountShort": {
+  "en": "Season {s}: {n} of 41",
+  "zh": "第 {s} 季：{n}/41"
+ },
+ "storyPage": {
+  "en": "Story, page {n} of {m}",
+  "zh": "故事第 {n} 頁"
+ },
+ "pageOf": {
+  "en": "Page {n} of {m}",
+  "zh": "第 {n} 頁，共 {m} 頁"
+ },
+ "gameOf": {
+  "en": "Season {s}, game {n} of 8",
+  "zh": "第 {s} 季，8 個遊戲的第 {n} 個"
+ },
+ "comingSoon": {
+  "en": "Coming soon",
+  "zh": "即將推出"
+ },
+ "exit": {
+  "en": "Exit",
+  "zh": "離開",
+  "new": true
+ },
+ "close": {
+  "en": "OK",
+  "zh": "好",
+  "new": true
+ },
+ "chapterN": {
+  "en": "Chapter {n}, {t}",
+  "zh": "第 {n} 章，{t}",
+  "new": true
+ },
+ "seasonsDone": {
+  "en": "{n} of 3 seasons finished",
+  "zh": "3 季完成了 {n} 季",
+  "new": true
+ },
+ "youAreHere": {
+  "en": "you are here",
+  "zh": "你在這裡",
+  "new": true
+ },
+ "typeName": {
+  "en": "Type your name first.",
+  "zh": "先寫下你的名字。",
+  "new": true
+ },
+ "full": {
+  "en": "There are already 6 players.",
+  "zh": "已經有 6 位玩家了。",
+  "new": true
+ },
+ "finishFirst": {
+  "en": "Finish this game first.",
+  "zh": "先完成這個遊戲吧。",
+  "new": true
+ },
+ "showAnswer": {
+  "en": "Here is the answer. Now you tap it!",
+  "zh": "答案在這裡，換你點點看！",
+  "new": true
+ },
+ "mazeHint": {
+  "en": "Follow the little dots.",
+  "zh": "跟著小圓點走。",
+  "new": true
+ },
+ "allMatchHint": {
+  "en": "Look at the face, the neck and the wool.",
+  "zh": "看看臉、脖子和羊毛。",
+  "new": true
+ },
+ "seasonLocked": {
+  "en": "Finish all 41 stories first. You have finished {n}.",
+  "zh": "要先完成全部 41 個故事。你已經完成了 {n} 個。",
+  "new": true
+ },
+ "turnPhone": {
+  "en": "Turn your phone",
+  "zh": "請把手機轉直",
+  "new": true
+ },
+ "addHome": {
+  "en": "Add to Home Screen first, then make your player.",
+  "zh": "請先加入主畫面，再新增玩家。",
+  "new": true
+ },
+ "bibleTextTitle": {
+  "en": "Bible text",
+  "zh": "經文版權",
+  "new": true
+ },
+ "choice": {
+  "en": "Picture {n}",
+  "zh": "第 {n} 張圖",
+  "new": true
+ },
+ "mazeBoard": {
+  "en": "Hedge maze",
+  "zh": "樹籬迷宮",
+  "new": true
+ },
+ "comma": {
+  "en": ": ",
+  "zh": "："
+ }
+}

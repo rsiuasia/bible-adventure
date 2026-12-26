@@ -1,0 +1,71 @@
+{
+ "notice": {
+  "en": "Scripture quotations marked ESV are from the ESV® Bible. Replace this line with the full notice on crossway.org/permissions before the app is shared.",
+  "zh": "《聖經新譯本》版權屬於環球聖經公會。分享程式以前，請換成環球聖經公會核准的聲明。"
+ },
+ "motto": {
+  "ref": {
+   "en": "Matthew 6:33",
+   "zh": "馬太福音 6:33"
+  },
+  "en": "seek first the kingdom of God",
+  "zh": "你們要先求他的國和他的義",
+  "approved": false
+ },
+ "verses": {
+  "34": {
+   "ref": {
+    "en": "Luke 15:6",
+    "zh": "路加福音 15:6"
+   },
+   "en": {
+    "version": "ESV",
+    "text": "Rejoice with me, for I have found my sheep that was lost.",
+    "parts": [
+     "Rejoice",
+     "with me,",
+     "for I have",
+     "found",
+     "my",
+     "sheep",
+     "that was",
+     "lost."
+    ],
+    "gaps": [
+     "found",
+     "sheep"
+    ]
+   },
+   "zh": {
+    "version": "CNVT",
+    "text": "請大家和我一同歡樂，因為我失去的羊已經找到了！",
+    "parts": [
+     "請大家",
+     "和我",
+     "一同歡樂，",
+     "因為",
+     "我失去的",
+     "羊",
+     "已經",
+     "找到了！"
+    ],
+    "words": [
+     "請大家",
+     "和我",
+     "一同",
+     "歡樂，",
+     "因為",
+     "我",
+     "失去的",
+     "羊",
+     "已經",
+     "找到了！"
+    ],
+    "gaps": [
+     "歡樂，",
+     "羊"
+    ]
+   }
+  }
+ }
+}

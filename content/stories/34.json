@@ -1,0 +1,1158 @@
+{
+ "story": 34,
+ "pages": [
+  {
+   "page": 1,
+   "en": {
+    "text": "Many people came to hear Jesus. The religious leaders complained, “He eats with people who do wrong!” So Jesus told them a story.",
+    "highlight": "story"
+   },
+   "zh": {
+    "text": "很多人來聽耶穌講道。宗教領袖抱怨說：「他竟然和罪人一起吃飯！」於是耶穌給他們講了一個故事。",
+    "highlight": "故事"
+   },
+   "picture": {
+    "ipad": "s_story1_ipad",
+    "iphone": "s_story1_iphone"
+   },
+   "alt": {
+    "en": "Jesus teaches the people while two leaders complain",
+    "zh": "耶穌教導眾人，兩個領袖在抱怨"
+   }
+  },
+  {
+   "page": 2,
+   "en": {
+    "text": "A shepherd had one hundred sheep. One was missing! He left the ninety-nine in the open country and went to look for it.",
+    "highlight": "missing"
+   },
+   "zh": {
+    "text": "有一個牧羊人，他有一百隻羊。有一隻不見了！他把九十九隻羊留在曠野，去找那一隻。",
+    "highlight": "不見了"
+   },
+   "picture": {
+    "ipad": "s_story_ipad",
+    "iphone": "s_story_iphone"
+   },
+   "alt": {
+    "en": "A shepherd leaves his flock to look for one lost sheep",
+    "zh": "牧羊人離開羊群，去找一隻迷失的羊"
+   }
+  },
+  {
+   "page": 3,
+   "en": {
+    "text": "The shepherd looked and looked. He did not give up. He looked until he found his sheep!",
+    "highlight": "found"
+   },
+   "zh": {
+    "text": "牧羊人找了又找，一點也不放棄，終於找到了他的羊！",
+    "highlight": "找到了"
+   },
+   "picture": {
+    "ipad": "s_story3_ipad",
+    "iphone": "s_story3_iphone"
+   },
+   "alt": {
+    "en": "The shepherd finds the lost sheep by the rocks",
+    "zh": "牧羊人在石頭旁找到迷失的羊"
+   }
+  },
+  {
+   "page": 4,
+   "en": {
+    "text": "He put it on his shoulders and went home full of joy. He called his friends and neighbors: “Be glad with me! I have found my sheep!”",
+    "highlight": "joy"
+   },
+   "zh": {
+    "text": "他把羊扛在肩上，心裡充滿了喜樂，回到家，就請朋友和鄰舍來，說：「和我一同歡樂吧！我的羊找到了！」",
+    "highlight": "喜樂"
+   },
+   "picture": {
+    "ipad": "s_stopwide_ipad",
+    "iphone": "s_stop_ipad"
+   },
+   "alt": {
+    "en": "The shepherd carries the sheep home on his shoulders",
+    "zh": "牧羊人把羊扛在肩上回家"
+   }
+  },
+  {
+   "page": 5,
+   "en": {
+    "text": "Jesus said, “There is joy in heaven when one person turns back to God.” God looks for each one who is lost, like the shepherd.",
+    "highlight": "joy"
+   },
+   "zh": {
+    "text": "耶穌說：「一個人回轉歸向神，天上就充滿了喜樂。」神尋找每一個失喪的人，就像這個牧羊人一樣。",
+    "highlight": "喜樂"
+   },
+   "picture": {
+    "ipad": "s_story5_ipad",
+    "iphone": "s_story5_iphone"
+   },
+   "alt": {
+    "en": "Jesus speaks to the people, and they are glad",
+    "zh": "耶穌對眾人說話，大家都很歡喜"
+   }
+  }
+ ],
+ "quizYes": {
+  "1": {
+   "en": [
+    "Yes! Ninety-nine were safe.",
+    "Yes! He did not give up.",
+    "Yes! And that means you.",
+    "Yes! The shepherd went to look, too.",
+    "Yes! You matter to God, even on a sad day."
+   ],
+   "zh": [
+    "對了！有九十九隻平安無事。",
+    "對了！他沒有放棄。",
+    "對了！你也是祂所尋找的。",
+    "對了！牧羊人也主動去找羊。",
+    "對了！難過的日子，神也看你為寶貴。"
+   ]
+  },
+  "2": {
+   "en": [
+    "Yes! The religious leaders complained.",
+    "Yes! He cared about the one.",
+    "Yes! One person matters that much.",
+    "Yes! The shepherd did not wait, either.",
+    "Yes! And Mom is looking for you, too."
+   ],
+   "zh": [
+    "對了！是宗教領袖在抱怨。",
+    "對了！他在乎那一隻。",
+    "對了！一個人就是這麼寶貴。",
+    "對了！牧羊人也沒有等。",
+    "對了！媽媽也正在找你。"
+   ]
+  },
+  "3": {
+   "en": [
+    "Yes! And God wants that person back.",
+    "Yes! The father ran to welcome his son.",
+    "Yes! There is joy in heaven when they come back.",
+    "Yes! The shepherd went to find his sheep.",
+    "Yes! God is glad when we come back."
+   ],
+   "zh": [
+    "對了！神很想要那個人回來。",
+    "對了！父親跑去迎接他的兒子。",
+    "對了！他們回來，天上就充滿喜樂。",
+    "對了！牧羊人主動去找他的羊。",
+    "對了！我們回來，神很歡喜。"
+   ]
+  }
+ },
+ "talk": {
+  "1": {
+   "en": {
+    "ask": "How do you think the sheep felt when the shepherd found it?",
+    "do": [
+     "Ask someone who is alone to play",
+     "Thank God for looking for you",
+     "Help someone find a lost thing"
+    ]
+   },
+   "zh": {
+    "ask": "牧羊人找到羊的時候，你覺得羊有什麼感覺？",
+    "do": [
+     "找一個孤單的人一起玩",
+     "感謝神尋找你",
+     "幫別人找不見的東西"
+    ]
+   }
+  },
+  "2": {
+   "en": {
+    "ask": "When did someone come to look for you? How did it feel?",
+    "do": [
+     "Make a card for someone you miss",
+     "Pray for someone who feels lost",
+     "Go with a friend who feels shy"
+    ]
+   },
+   "zh": {
+    "ask": "什麼時候有人來找過你？你有什麼感覺？",
+    "do": [
+     "做一張卡片給你想念的人",
+     "為一個迷惘的人禱告",
+     "陪一個害羞的朋友一起去"
+    ]
+   }
+  },
+  "3": {
+   "en": {
+    "ask": "Tell this story to someone at home. Use your own words.",
+    "do": [
+     "Invite someone new to church",
+     "Say sorry to God, and thank him",
+     "Welcome someone who was away"
+    ]
+   },
+   "zh": {
+    "ask": "回家用自己的話，把這個故事講給家人聽。",
+    "do": [
+     "邀請新朋友來教會",
+     "向神認錯，也感謝祂",
+     "歡迎很久沒來的人"
+    ]
+   }
+  }
+ },
+ "odd": {
+  "1": {
+   "en": {
+    "ask": "Which one is not a sheep?",
+    "hint": "Look at the ears and the horns.",
+    "yes": "Yes! That is a goat."
+   },
+   "zh": {
+    "ask": "哪一隻不是綿羊？",
+    "hint": "看看耳朵和角。",
+    "yes": "對了！那是山羊。"
+   },
+   "answer": "goat",
+   "choices": [
+    {
+     "art": "i_sheep",
+     "name": "sheep",
+     "zh": "綿羊",
+     "why": "That is a sheep. Look for horns.",
+     "whyZh": "那是綿羊。找找看誰有鬍子和角。"
+    },
+    {
+     "art": "i_sheep1010",
+     "name": "sheep",
+     "zh": "綿羊",
+     "why": "That is a sheep. Look for horns.",
+     "whyZh": "那是綿羊。找找看誰有鬍子和角。"
+    },
+    {
+     "art": "i_goat",
+     "name": "goat",
+     "zh": "山羊",
+     "why": null,
+     "whyZh": null
+    },
+    {
+     "art": "i_sheep0100",
+     "name": "sheep",
+     "zh": "綿羊",
+     "why": "That is a sheep. Look for horns.",
+     "whyZh": "那是綿羊。找找看誰有鬍子和角。"
+    }
+   ]
+  },
+  "2": {
+   "en": {
+    "ask": "Which animal cannot walk up a hill?",
+    "hint": "Look at their legs.",
+    "yes": "Yes! A fish swims. It cannot walk."
+   },
+   "zh": {
+    "ask": "哪一種動物不能走上山？",
+    "hint": "看看牠們的腳。",
+    "yes": "對了！魚會游泳，不會走路。"
+   },
+   "answer": "fish",
+   "choices": [
+    {
+     "art": "i_sheep",
+     "name": "sheep",
+     "zh": "綿羊",
+     "why": "It has legs, so it can walk.",
+     "whyZh": "牠有腳，會走路。"
+    },
+    {
+     "art": "i_donkey",
+     "name": "donkey",
+     "zh": "驢子",
+     "why": "It has legs, so it can walk.",
+     "whyZh": "牠有腳，會走路。"
+    },
+    {
+     "art": "i_goat",
+     "name": "goat",
+     "zh": "山羊",
+     "why": "It has legs, so it can walk.",
+     "whyZh": "牠有腳，會走路。"
+    },
+    {
+     "art": "i_fish",
+     "name": "fish",
+     "zh": "魚",
+     "why": null,
+     "whyZh": null
+    },
+    {
+     "art": "i_hog",
+     "name": "hedgehog",
+     "zh": "刺蝟",
+     "why": "It has legs, so it can walk.",
+     "whyZh": "牠有腳，會走路。"
+    }
+   ]
+  },
+  "3": {
+   "en": {
+    "ask": "Which one is not in this story?",
+    "hint": "Think back to the story.",
+    "yes": "Yes! There was no boat in this story."
+   },
+   "zh": {
+    "ask": "哪一個不在這個故事裡？",
+    "hint": "想一想故事。",
+    "yes": "對了！這個故事裡沒有船。"
+   },
+   "answer": "boat",
+   "choices": [
+    {
+     "art": "i_sheep",
+     "name": "sheep",
+     "zh": "綿羊",
+     "why": "The sheep was lost.",
+     "whyZh": "羊走失了。"
+    },
+    {
+     "art": "c_shepherd",
+     "name": "shepherd",
+     "zh": "牧羊人",
+     "why": "He looked for his sheep.",
+     "whyZh": "他去找他的羊。"
+    },
+    {
+     "art": "friends",
+     "name": "friends",
+     "zh": "朋友",
+     "why": "He called his friends to be glad.",
+     "whyZh": "他請朋友來一同歡樂。"
+    },
+    {
+     "art": "i_boat",
+     "name": "boat",
+     "zh": "船",
+     "why": null,
+     "whyZh": null
+    },
+    {
+     "art": "i_house",
+     "name": "home",
+     "zh": "家",
+     "why": "He went home with his sheep.",
+     "whyZh": "他帶著羊回家。"
+    }
+   ]
+  }
+ },
+ "sounds": {
+  "en": {
+   "1": {
+    "sound": "h",
+    "start": "H, h, home! What else?",
+    "done": "Home and hedgehog. Both start with h!",
+    "pictures": [
+     {
+      "art": "house",
+      "note": "home",
+      "right": true
+     },
+     {
+      "art": "sun",
+      "note": "Sun starts with s.",
+      "right": false
+     },
+     {
+      "art": "boat",
+      "note": "Boat starts with b.",
+      "right": false
+     },
+     {
+      "art": "hog",
+      "note": "hedgehog",
+      "right": true
+     }
+    ]
+   },
+   "2": {
+    "sound": "b",
+    "start": "B, b, boat! What else?",
+    "done": "Boat, basket, book. All start with b!",
+    "pictures": [
+     {
+      "art": "boat",
+      "note": "boat",
+      "right": true
+     },
+     {
+      "art": "fish",
+      "note": "Fish starts with f.",
+      "right": false
+     },
+     {
+      "art": "basket",
+      "note": "basket",
+      "right": true
+     },
+     {
+      "art": "goat",
+      "note": "Goat starts with g.",
+      "right": false
+     },
+     {
+      "art": "lamp",
+      "note": "Lamp starts with l.",
+      "right": false
+     },
+     {
+      "art": "book",
+      "note": "book",
+      "right": true
+     }
+    ]
+   },
+   "3": {
+    "sound": "Sh",
+    "start": "Sheep starts with sh. What else?",
+    "done": "Sheep, shell, shoe. All sh!",
+    "pictures": [
+     {
+      "art": "sheep",
+      "note": "sheep",
+      "right": true
+     },
+     {
+      "art": "sun",
+      "note": "Sun starts with s.",
+      "right": false
+     },
+     {
+      "art": "shell",
+      "note": "shell",
+      "right": true
+     },
+     {
+      "art": "star",
+      "note": "Star starts with st.",
+      "right": false
+     },
+     {
+      "art": "shoe",
+      "note": "shoe",
+      "right": true
+     },
+     {
+      "art": "fish",
+      "note": "Fish ends with sh. Listen to the start.",
+      "right": false
+     }
+    ]
+   }
+  },
+  "zh": {
+   "1": {
+    "sound": "ㄕ",
+    "start": "ㄕ、ㄕ，書！還有呢？",
+    "done": "書和山羊，開頭都是ㄕ！",
+    "pictures": [
+     {
+      "art": "book",
+      "note": "書",
+      "right": true
+     },
+     {
+      "art": "fish",
+      "note": "魚是「ㄩˊ」，不是ㄕ。",
+      "right": false
+     },
+     {
+      "art": "lamp",
+      "note": "燈是「ㄉㄥ」，開頭是ㄉ。",
+      "right": false
+     },
+     {
+      "art": "goat",
+      "note": "山羊",
+      "right": true
+     }
+    ]
+   },
+   "2": {
+    "sound": "ㄅ",
+    "start": "ㄅ、ㄅ，貝殼！還有呢？",
+    "done": "貝殼、繃帶、寶箱，開頭都是ㄅ！",
+    "pictures": [
+     {
+      "art": "shell",
+      "note": "貝殼",
+      "right": true
+     },
+     {
+      "art": "sun",
+      "note": "太陽是「ㄊㄞˋ」，開頭是ㄊ。",
+      "right": false
+     },
+     {
+      "art": "bandage",
+      "note": "繃帶",
+      "right": true
+     },
+     {
+      "art": "basket",
+      "note": "籃子是「ㄌㄢˊ」，開頭是ㄌ。",
+      "right": false
+     },
+     {
+      "art": "boat",
+      "note": "船是「ㄔㄨㄢˊ」，開頭是ㄔ。",
+      "right": false
+     },
+     {
+      "art": "chest",
+      "note": "寶箱",
+      "right": true
+     }
+    ]
+   },
+   "3": {
+    "sound": "ㄒ",
+    "start": "星星的開頭是ㄒ。還有呢？",
+    "done": "星星、鞋子、小羊，開頭都是ㄒ！",
+    "pictures": [
+     {
+      "art": "star",
+      "note": "星星",
+      "right": true
+     },
+     {
+      "art": "book",
+      "note": "書是「ㄕㄨ」，舌頭要捲起來。",
+      "right": false
+     },
+     {
+      "art": "shoe",
+      "note": "鞋子",
+      "right": true
+     },
+     {
+      "art": "goat",
+      "note": "山羊是「ㄕㄢ」，再聽一次。",
+      "right": false
+     },
+     {
+      "art": "sheep",
+      "note": "小羊",
+      "right": true
+     },
+     {
+      "art": "boat",
+      "note": "船是「ㄔㄨㄢˊ」，開頭是ㄔ。",
+      "right": false
+     }
+    ]
+   }
+  }
+ },
+ "crossword": {
+  "en": {
+   "1": [
+    {
+     "word": "home",
+     "row": 0,
+     "col": 2,
+     "down": true,
+     "clue": "house"
+    },
+    {
+     "word": "help",
+     "row": 0,
+     "col": 4,
+     "down": true,
+     "clue": "b_shepherd"
+    },
+    {
+     "word": "lost",
+     "row": 1,
+     "col": 0,
+     "down": true,
+     "clue": "lost"
+    },
+    {
+     "word": "sheep",
+     "row": 3,
+     "col": 0,
+     "down": false,
+     "clue": "sheep"
+    }
+   ],
+   "2": [
+    {
+     "word": "shepherd",
+     "row": 0,
+     "col": 3,
+     "down": true,
+     "clue": "b_shepherd"
+    },
+    {
+     "word": "flock",
+     "row": 0,
+     "col": 6,
+     "down": true,
+     "clue": "flock"
+    },
+    {
+     "word": "hill",
+     "row": 1,
+     "col": 3,
+     "down": false,
+     "clue": "hill"
+    },
+    {
+     "word": "happy",
+     "row": 3,
+     "col": 0,
+     "down": false,
+     "clue": "happy"
+    },
+    {
+     "word": "friend",
+     "row": 5,
+     "col": 0,
+     "down": false,
+     "clue": "c_ruth"
+    }
+   ],
+   "3": [
+    {
+     "word": "look",
+     "row": 0,
+     "col": 0,
+     "down": true,
+     "clue": "Use your eyes to find it"
+    },
+    {
+     "word": "heaven",
+     "row": 0,
+     "col": 2,
+     "down": true,
+     "clue": "There is joy here when someone turns back to God"
+    },
+    {
+     "word": "open",
+     "row": 1,
+     "col": 0,
+     "down": false,
+     "clue": "Not closed"
+    },
+    {
+     "word": "joy",
+     "row": 3,
+     "col": 4,
+     "down": false,
+     "clue": "A very glad feeling"
+    },
+    {
+     "word": "one",
+     "row": 3,
+     "col": 5,
+     "down": true,
+     "clue": "How many sheep were missing"
+    },
+    {
+     "word": "hundred",
+     "row": 5,
+     "col": 0,
+     "down": false,
+     "clue": "All his sheep together"
+    }
+   ]
+  },
+  "zh": {
+   "1": [
+    {
+     "word": "一百隻羊",
+     "row": 0,
+     "col": 1,
+     "down": false,
+     "clue": "flock"
+    },
+    {
+     "word": "一同歡樂",
+     "row": 0,
+     "col": 1,
+     "down": true,
+     "clue": "happy"
+    },
+    {
+     "word": "羊群",
+     "row": 0,
+     "col": 4,
+     "down": true,
+     "clue": "sheep"
+    },
+    {
+     "word": "快樂",
+     "row": 3,
+     "col": 0,
+     "down": false,
+     "clue": "sun"
+    }
+   ],
+   "2": [
+    {
+     "word": "小羊",
+     "row": 0,
+     "col": 0,
+     "down": false,
+     "clue": "sheep0000"
+    },
+    {
+     "word": "羊回家",
+     "row": 0,
+     "col": 1,
+     "down": true,
+     "clue": "b_shepherd"
+    },
+    {
+     "word": "回到家",
+     "row": 1,
+     "col": 1,
+     "down": false,
+     "clue": "house"
+    },
+    {
+     "word": "家裡",
+     "row": 1,
+     "col": 3,
+     "down": true,
+     "clue": "lamp"
+    },
+    {
+     "word": "大家",
+     "row": 2,
+     "col": 0,
+     "down": false,
+     "clue": "c_ruth"
+    }
+   ],
+   "3": [
+    {
+     "word": "一個罪人",
+     "row": 0,
+     "col": 2,
+     "down": true,
+     "clue": "他悔改，天上就歡喜"
+    },
+    {
+     "word": "每個人",
+     "row": 1,
+     "col": 1,
+     "down": false,
+     "clue": "神愛誰？"
+    },
+    {
+     "word": "一個人",
+     "row": 3,
+     "col": 0,
+     "down": false,
+     "clue": "只有自己，沒有別人"
+    },
+    {
+     "word": "一直找",
+     "row": 3,
+     "col": 0,
+     "down": true,
+     "clue": "牧羊人沒有放棄，他……"
+    },
+    {
+     "word": "找不到",
+     "row": 5,
+     "col": 0,
+     "down": false,
+     "clue": "不知道在哪裡"
+    },
+    {
+     "word": "不夠",
+     "row": 5,
+     "col": 1,
+     "down": true,
+     "clue": "還要再多一點"
+    }
+   ]
+  }
+ },
+ "missing": {
+  "en": {
+   "1": {
+    "tiles": [
+     "b",
+     "l",
+     "h",
+     "s"
+    ],
+    "words": [
+     {
+      "word": "home",
+      "art": "house",
+      "gap": 0
+     },
+     {
+      "word": "lost",
+      "art": "lost",
+      "gap": 0
+     },
+     {
+      "word": "help",
+      "art": "b_shepherd",
+      "gap": 0
+     }
+    ]
+   },
+   "2": {
+    "tiles": [
+     "a",
+     "e",
+     "i",
+     "o"
+    ],
+    "words": [
+     {
+      "word": "hill",
+      "art": "hill",
+      "gap": 1
+     },
+     {
+      "word": "glad",
+      "art": "happy",
+      "gap": 2
+     },
+     {
+      "word": "flock",
+      "art": "flock",
+      "gap": 2
+     }
+    ]
+   },
+   "3": {
+    "tiles": [
+     "a",
+     "e",
+     "i",
+     "o"
+    ],
+    "words": [
+     {
+      "word": "sheep",
+      "art": "sheep",
+      "gap": 2
+     },
+     {
+      "word": "happy",
+      "art": "happy",
+      "gap": 1
+     },
+     {
+      "word": "friend",
+      "art": "c_ruth",
+      "gap": 2
+     },
+     {
+      "word": "shepherd",
+      "art": "b_shepherd",
+      "gap": 5
+     }
+    ]
+   }
+  },
+  "zh": {
+   "1": {
+    "tiles": [
+     "家",
+     "友",
+     "羊",
+     "人"
+    ],
+    "words": [
+     {
+      "word": "小羊",
+      "art": "sheep",
+      "gap": 1
+     },
+     {
+      "word": "回家",
+      "art": "house",
+      "gap": 1
+     },
+     {
+      "word": "朋友",
+      "art": "c_ruth",
+      "gap": 1
+     }
+    ]
+   },
+   "2": {
+    "tiles": [
+     "人",
+     "到",
+     "隻",
+     "入"
+    ],
+    "words": [
+     {
+      "word": "一百隻",
+      "art": "flock",
+      "gap": 2
+     },
+     {
+      "word": "牧羊人",
+      "art": "b_shepherd",
+      "gap": 2
+     },
+     {
+      "word": "找到了",
+      "art": "happy",
+      "gap": 1
+     }
+    ]
+   },
+   "3": {
+    "tiles": [
+     "舍",
+     "肩",
+     "野",
+     "樂"
+    ],
+    "words": [
+     {
+      "word": "歡樂",
+      "art": "happy",
+      "gap": 1
+     },
+     {
+      "word": "鄰舍",
+      "art": "c_builder",
+      "gap": 1
+     },
+     {
+      "word": "曠野",
+      "art": "hill",
+      "gap": 1
+     },
+     {
+      "word": "肩膀上",
+      "art": "c_shepherd",
+      "gap": 0
+     }
+    ]
+   }
+  }
+ },
+ "sums": {
+  "1": [
+   {
+    "terms": [
+     4,
+     3
+    ],
+    "answer": 7,
+    "en": "4 sheep are by the stream. 3 are on the hill. How many sheep?",
+    "zh": "溪水邊有 4 隻羊，山坡上有 3 隻羊。一共有幾隻？"
+   },
+   {
+    "terms": [
+     6,
+     2
+    ],
+    "answer": 8,
+    "en": "6 sheep are asleep. 2 are awake. How many sheep?",
+    "zh": "6 隻羊睡著了，2 隻羊醒著。一共有幾隻？"
+   },
+   {
+    "terms": [
+     5,
+     4
+    ],
+    "answer": 9,
+    "en": "5 big sheep and 4 little sheep. How many sheep?",
+    "zh": "大羊有 5 隻，小羊有 4 隻。一共有幾隻？"
+   }
+  ],
+  "2": [
+   {
+    "terms": [
+     14,
+     -6
+    ],
+    "answer": 8,
+    "en": "14 sheep are in the field. 6 go to drink. How many stay?",
+    "zh": "草地上有 14 隻羊，6 隻去喝水。還剩幾隻？"
+   },
+   {
+    "terms": [
+     11,
+     -4
+    ],
+    "answer": 7,
+    "en": "11 sheep are on the hill. 4 walk down. How many are left?",
+    "zh": "山坡上有 11 隻羊，4 隻走下山。還剩幾隻？"
+   },
+   {
+    "terms": [
+     15,
+     -9
+    ],
+    "answer": 6,
+    "en": "15 sheep are eating. 9 lie down to rest. How many still eat?",
+    "zh": "15 隻羊在吃草，9 隻躺下休息。還有幾隻在吃草？"
+   }
+  ],
+  "3": [
+   {
+    "terms": [
+     8,
+     6,
+     -5
+    ],
+    "answer": 9,
+    "en": "8 sheep, and 6 more come. 5 go to drink. How many are here now?",
+    "zh": "有 8 隻羊，又來了 6 隻，5 隻去喝水。現在有幾隻？"
+   },
+   {
+    "terms": [
+     7,
+     9,
+     -4
+    ],
+    "answer": 12,
+    "en": "7 sheep, and 9 more come. 4 lie down. How many still stand?",
+    "zh": "有 7 隻羊，又來了 9 隻，4 隻躺下。還有幾隻站著？"
+   },
+   {
+    "terms": [
+     9,
+     8,
+     -7
+    ],
+    "answer": 10,
+    "en": "9 sheep, and 8 more come. 7 walk up the hill. How many are left?",
+    "zh": "有 9 隻羊，又來了 8 隻，7 隻走上山。還剩幾隻？"
+   }
+  ]
+ },
+ "readme": "Picture names without a prefix (house, flock, happy) are art/i_<name>.webp.",
+ "icon": "i_sheep",
+ "maze": {
+  "ask": {
+   "en": "Find a path to the lost sheep.",
+   "zh": "幫牧羊人找到迷失的羊。"
+  },
+  "start": "b_shepherd",
+  "goal": "i_sheep",
+  "done": {
+   "en": "You found the lost sheep!",
+   "zh": "你找到迷失的羊了！"
+  }
+ },
+ "match": {
+  "set": "sheep",
+  "ask": {
+   "1": {
+    "en": "Find the sheep that matches.",
+    "zh": "找出 1 隻一模一樣的羊。"
+   },
+   "2": {
+    "en": "Find the 2 sheep that match.",
+    "zh": "找出 2 隻一模一樣的羊。"
+   },
+   "3": {
+    "en": "Find the 3 sheep that match.",
+    "zh": "找出 3 隻一模一樣的羊。"
+   },
+   "4": {
+    "en": "Find the 4 sheep that match.",
+    "zh": "找出 4 隻一模一樣的羊。"
+   }
+  },
+  "like": {
+   "1": {
+    "en": "Find 1 like me",
+    "zh": "找出 1 隻一樣的"
+   },
+   "2": {
+    "en": "Find 2 like me",
+    "zh": "找出 2 隻一樣的"
+   },
+   "3": {
+    "en": "Find 3 like me",
+    "zh": "找出 3 隻一樣的"
+   },
+   "4": {
+    "en": "Find 4 like me",
+    "zh": "找出 4 隻一樣的"
+   }
+  },
+  "left": {
+   "1": {
+    "en": "Good! One more!",
+    "zh": "很好！還有一隻！"
+   },
+   "2": {
+    "en": "Good! Two more!",
+    "zh": "很好！還有兩隻！"
+   },
+   "3": {
+    "en": "One found. Three more!",
+    "zh": "找到一隻，還有三隻！"
+   }
+  },
+  "first": {
+   "1": {
+    "en": "One found. One more!",
+    "zh": "找到一隻，還有一隻！"
+   },
+   "2": {
+    "en": "One found. Two more!",
+    "zh": "找到一隻，還有兩隻！"
+   }
+  },
+  "done": {
+   "1": {
+    "en": "Yes! That one matches.",
+    "zh": "對了！這隻一模一樣。"
+   },
+   "2": {
+    "en": "You found both. God knows every one.",
+    "zh": "兩隻都找到了！每一隻神都認識。"
+   },
+   "3": {
+    "en": "You found all three. God knows every one.",
+    "zh": "三隻都找到了！每一隻神都認識。"
+   },
+   "4": {
+    "en": "You found all four. God knows every one.",
+    "zh": "四隻都找到了！每一隻神都認識。"
+   }
+  },
+  "hints": [
+   {
+    "en": "Look at the face. Is it the same color?",
+    "zh": "看看臉，顏色一樣嗎？"
+   },
+   {
+    "en": "Look at the neck. Is there a bell?",
+    "zh": "看看脖子，有沒有鈴鐺？"
+   },
+   {
+    "en": "Look at the neck. Is there a scarf?",
+    "zh": "看看脖子，有沒有圍巾？"
+   },
+   {
+    "en": "Look at the wool. Do you see a spot?",
+    "zh": "看看羊毛，有沒有斑點？"
+   }
+  ]
+ }
+}
