@@ -8,7 +8,8 @@ import * as make from '../js/games/generate.js';
 
 const problems = [];
 const waiting = { 2: [], 3: [] }; // stories that would stop a child from finishing that season
-const fail = (m) => problems.push(m);
+let list = problems; // where a problem is written down
+const fail = (m) => list.push(m);
 const ok = (test, m) => { if (!test) fail(m); };
 
 // Version
@@ -28,71 +29,204 @@ const questions = json('content/questions.json');
 const artFile = (n) => (n === 'lost' ? 'i_sheep1000' : /^[a-z]_/.test(n) ? n : 'i_' + n);
 const picture = (n, where) => ok(existsSync(join(root, `art/${n}.webp`)), `${where}: the picture ${n}.webp is missing.`);
 ok(stories.length === 41, 'There must be 41 stories.');
-for (const s of stories) {
-  const name = `Story ${s.id} (${s.title.en})`;
-  ok(s.games.picture.length === 3 && s.games.word.length === 3 && s.games.math.length === 2, `${name} needs 3 picture, 3 word and 2 math games.`);
-  if (!s.ready) { waiting[2].push(s.id); waiting[3].push(s.id); continue; }
-  const file = `content/stories/${String(s.id).padStart(2, '0')}.json`;
-  if (!existsSync(join(root, file))) { fail(`${name} is marked ready, but ${file} is missing.`); continue; }
-  const f = json(file);
-  for (const d of ['ipad', 'iphone']) { picture(s.art.background[d], name); for (const p of f.pages) picture(p.picture[d], `${name}, page ${p.page}`); }
-  ok(f.pages.length >= 4 && f.pages.length <= 6, `${name} needs 4 to 6 pages.`);
-  for (const p of f.pages) for (const l of ['en', 'zh']) ok(p[l]?.text.includes(p[l].highlight), `${name}, page ${p.page}: the key word is not in the ${l} text.`);
-  for (const [n, o] of Object.entries(f.odd)) {
-    ok(o.choices.filter((c) => c.name === o.answer).length === 1, `${name}, Odd one out, season ${n}: there must be one right answer.`);
-    for (const c of o.choices) if (c.name !== o.answer) ok(c.why && c.whyZh, `${name}, Odd one out, season ${n}: "${c.name}" needs a reason in both languages.`);
+
+/** Runs one check. When content is not there at all, it says which part is missing. */
+const part = (name, check) => { try { check(); } catch { fail(`${name}: this part is missing or not complete.`); } };
+const both = (x) => !!(x?.en && x?.zh);
+const langs = ['en', 'zh'];
+
+/** One check for each game. "f" is the story file, "seasons" the seasons that must be there. */
+const checks = {
+  maze(f, name) {
+    ok(both(f.maze.ask) && both(f.maze.done), `${name} needs "ask" and "done" in both languages.`);
+    picture(f.maze.start, name); picture(f.maze.goal, name);
+  },
+  match(f, name) {
+    const m = f.match;
+    const own = m.pictures;
+    ok(own || m.set === 'sheep', `${name} needs "pictures", because it does not use the sheep.`);
+    for (const n of [1, 2, 3, 4]) ok(both(m.ask[n]) && both(m.like[n]) && both(m.done[n]) && (n === 4 || both(m.left[n])) && (n > 2 || both(m.first[n])), `${name}: a line for ${n} is missing.`);
+    ok(m.hints.length === 4 && m.hints.every(both), `${name} needs four hints in both languages.`);
+    if (!own) return;
+    for (const k of own.kinds) { ok(/^[01]{4}$/.test(k), `${name}: "${k}" must be four numbers, each 0 or 1.`); picture(own.prefix + k, name); }
+    ok(both(f.lines?.allMatchHint), `${name} needs its own line "allMatchHint".`);
+    ok(matchBoards(own.kinds), `${name}: these pictures do not give a right board every time.`);
+  },
+  odd(f, name, seasons) {
+    for (const n of seasons) {
+      const o = f.odd[n];
+      ok(o.choices.filter((c) => c.name === o.answer).length === 1, `${name}, season ${n}: there must be one right answer.`);
+      ok(langs.every((l) => o[l].ask && o[l].hint && o[l].yes), `${name}, season ${n}: a line is missing.`);
+      for (const c of o.choices) {
+        if (c.name !== o.answer) ok(c.why && c.whyZh, `${name}, season ${n}: "${c.name}" needs a reason in both languages.`);
+        for (const x of c.art === 'friends' ? ['c_builder', 'c_ruth'] : [c.art]) picture(x, name);
+      }
+    }
+  },
+  path(f, name) {
+    const x = f.path;
+    ok(both(x.ask) && both(x.done) && both(x.goal), `${name} needs "ask", "goal" and "done" in both languages.`);
+    ok(x.items.length === 3 && new Set(x.items.map((i) => i.art)).size === 3 && x.items.every(both), `${name} needs three different pictures with names.`);
+    for (const i of [...x.items, x.goal]) picture(i.art, name);
+  },
+  next(f, name) {
+    const { items } = f.next;
+    ok(items.length === 3 && new Set(items.map((i) => i.art)).size === 3 && items.every(both), `${name} needs three different pictures with names.`);
+    for (const i of items) picture(i.art, name);
+  },
+  differences(f, name, seasons) {
+    for (const n of seasons) {
+      const d = f.differences[n];
+      const where = `${name}, season ${n}`;
+      ok(both(d.ask) && langs.every((l) => d.ask[l].includes('{n}')) && both(d.done), `${where} needs "ask" (with {n} for the number) and "done" in both languages.`);
+      ok(d.pictures.length === 2 && d.pictures.every((x) => both(x.alt)), `${where} needs two pictures with descriptions.`);
+      for (const x of d.pictures) picture(x.art, where);
+      ok(d.changes.length >= make.changeCount[n + 1], `${where} needs at least ${make.changeCount[n + 1]} changes.`);
+      ok(d.changes.every((c) => both(c.name) && both(c.found) && c.r > 0 && c.x >= 0 && c.x <= 1180 && c.y >= 0 && c.y <= 590), `${where}: a change has no name, no line or no place in the picture.`);
+      d.changes.forEach((a, i) => d.changes.slice(0, i).forEach((b) => ok(Math.hypot(a.x - b.x, a.y - b.y) >= 100, `${where}: "${a.name.en}" and "${b.name.en}" are too close together to tap.`)));
+    }
+  },
+  sounds(f, name, seasons) {
+    for (const l of langs) for (const n of seasons) {
+      const set = f.sounds[l][n];
+      ok(set.pictures.filter((x) => x.right).length >= 2, `${name}, season ${n}, ${l}: at least two pictures must be right.`);
+      for (const x of set.pictures) { picture(artFile(x.art), name); ok(x.note, `${name}, season ${n}, ${l}: "${x.art}" needs a note.`); }
+    }
+  },
+  missing(f, name, seasons) {
+    for (const l of langs) for (const n of seasons) for (const w of f.missing[l][n].words) {
+      picture(artFile(w.art), name);
+      ok([...w.word][w.gap] && f.missing[l][n].tiles.includes([...w.word][w.gap]), `${name}, season ${n}, ${l}: the letter missing in "${w.word}" is not among the tiles.`);
+    }
+  },
+  crossword(f, name, seasons) {
+    for (const l of langs) for (const n of seasons) for (const help of [-1, 0, 1]) {
+      const where = `${name}, season ${n}, ${l}`;
+      const words = f.crossword[l][n];
+      const g = make.crossword(words, f.crosswordBlanks[l][n], help);
+      ok(g.cells.every((c) => !c.clash), `${where}: two words cross with different letters.`);
+      ok(make.joined(g.words), `${where}: the words are not all joined.`);
+      ok(g.blanks.length && f.crosswordBlanks[l][n].every(([row, col]) => words.some((w) => [...w.word].some((_, i) => w.row + (w.down ? i : 0) === row && w.col + (w.down ? 0 : i) === col))), `${where}: an empty square is outside the words.`);
+      ok(g.words.every((w, i) => [...w.word].length > g.blanks.filter((b) => b.word === i).length), `${where}: a word has no letter to start with.`);
+      for (const w of words) if (!/\s/.test(w.clue) && /^[a-z_0-9]+$/.test(w.clue)) picture(artFile(w.clue), where);
+    }
+  },
+  wordsearch(f, name, seasons) {
+    for (const l of langs) for (const n of seasons) {
+      const where = `${name}, season ${n}, ${l}`;
+      const words = f.wordsearch[l][n];
+      ok(words.every((w) => (l === 'en' ? /^[a-z]+$/ : /^[\u4e00-\u9fff]+$/).test(w)), `${where}: use only ${l === 'en' ? 'small letters' : 'Chinese characters'}, with no spaces.`);
+      ok(new Set(words).size === words.length && !words.some((a) => words.some((b) => a !== b && (b.includes(a) || b.includes([...a].reverse().join(''))))), `${where}: a word is there twice, or stands inside another word.`);
+      let good = true;
+      for (const level of [n, n + 1, n + 2]) {
+        const [size, count] = make.wordSize[level];
+        if (make.wordsFor(words, level).length < count) { good = false; fail(`${where}: it needs at least ${count} words with 2 to ${size} letters.`); }
+      }
+      if (good && !words.some((a) => words.some((b) => a !== b && b.includes(a)))) for (const level of [n, n + 1, n + 2]) wordBoards(words, l, level, where);
+    }
+  },
+  wordpicture(f, name, seasons) {
+    for (const n of seasons) {
+      const set = f.wordpicture[n];
+      ok(set.length >= make.pairCount[n + 1], `${name}, season ${n} needs at least ${make.pairCount[n + 1]} words with a picture.`);
+      ok(set.every(both) && ['art', 'en', 'zh'].every((k) => new Set(set.map((x) => x[k])).size === set.length), `${name}, season ${n}: every picture needs its own word in both languages.`);
+      for (const x of set) picture(x.art, name);
+    }
+  },
+  sums(f, name, seasons) {
+    if (f.count) picture(f.count, name); else fail(`${name} needs "count", the picture to count.`);
+    if (f.count !== 'i_ewe') for (const k of ['sumsAsk', 'sumsStart', 'sumsWrong', 'countHint']) ok(both(f.lines?.[k]), `${name} does not count sheep, so it needs its own line "${k}".`);
+    for (const n of seasons) {
+      ok(f.sums[n].length === 3 && f.sums[n].every(both), `${name}, season ${n} needs 3 sums with a question in both languages.`);
+      for (const q of f.sums[n]) ok(q.terms.reduce((a, b) => a + b, 0) === q.answer, `${name}: the sum ${q.terms} is not ${q.answer}.`);
+    }
+  },
+  balance(f, name, seasons) {
+    if (f.count !== 'i_ewe') for (const k of ['balanceAsk', 'balanceStart', 'balanceTake', 'scaleAlt']) ok(both(f.lines?.[k]), `${name} does not count sheep, so it needs its own line "${k}".`);
+    for (const n of seasons) {
+      ok(f.balance[n].length === 3, `${name}, season ${n} needs 3 scales.`);
+      for (const q of f.balance[n]) ok(q.left.reduce((a, b) => a + b, 0) === q.right + q.answer, `${name}, season ${n}: ${q.left} is not ${q.right} + ${q.answer}.`);
+    }
+  },
+};
+const gameName = (g) => lines[{ missing: 'missingLetters', next: 'whatNext' }[g] || g].en;
+const allGames = { picture: ['maze', 'path', 'match', 'odd', 'next', 'differences'], word: ['sounds', 'missing', 'wordsearch', 'crossword', 'wordpicture'], math: ['sums', 'balance'] };
+
+/** 200 boards: every word can be found once, and only the words are there. */
+function wordBoards(words, l, level, where) {
+  for (let seed = 1; seed <= 200; seed++) {
+    const m = make.wordsearch(seed * 7907, level, words, l);
+    ok(m.grid.length === m.size ** 2 && m.grid.every(Boolean) && m.words.length === make.wordSize[level][1], `${where}, level ${level}: board ${seed} is not complete.`);
+    ok(m.words.every((w) => make.places(m.grid, m.size, w.word).length === 1 && w.cells.map((c) => m.grid[c]).join('') === w.word), `${where}, level ${level}: board ${seed} does not have each word exactly once.`);
   }
-  for (const o of Object.values(f.odd)) for (const c of o.choices) for (const n of c.art === 'friends' ? ['c_builder', 'c_ruth'] : [c.art]) picture(n, `${name}, Odd one out`);
-  for (const list of Object.values(f.sums)) for (const q of list) ok(q.terms.reduce((a, b) => a + b, 0) === q.answer, `${name}: the sum ${q.terms} is not ${q.answer}.`);
-  for (const l of ['en', 'zh']) for (const [n, set] of Object.entries(f.sounds[l])) {
-    ok(set.pictures.filter((x) => x.right).length >= 2, `${name}, Beginning sounds, season ${n}, ${l}: at least two pictures must be right.`);
-    for (const x of set.pictures) { picture(artFile(x.art), `${name}, Beginning sounds`); ok(x.note, `${name}, Beginning sounds, season ${n}, ${l}: "${x.art}" needs a note.`); }
+}
+function matchBoards(kinds) {
+  for (const level of [1, 2, 3, 4, 5]) for (let seed = 1; seed <= 200; seed++) {
+    const b = make.match(seed * 104729, level, kinds);
+    const [count, find] = make.matchSize[level];
+    if (b.cards.length !== count || b.cards.filter((c) => c === b.target).length !== find || !b.cards.every((c) => c === b.target || [1, 2].includes(make.difference(c, b.target)))) return false;
   }
-  for (const l of ['en', 'zh']) for (const [n, set] of Object.entries(f.missing[l])) for (const w of set.words) {
-    picture(artFile(w.art), `${name}, Missing letter`);
-    ok([...w.word][w.gap] && set.tiles.includes([...w.word][w.gap]), `${name}, Missing letter, season ${n}, ${l}: the letter missing in "${w.word}" is not among the tiles.`);
+  return true;
+}
+
+function checkStory(s, f, name) {
+  const pages = f.pages || [];
+  const seasons = [1, 2, 3].filter((n) => n === 1 || questions.some((q) => q.story === s.id && q.season === n));
+  for (const d of ['ipad', 'iphone']) {
+    picture(s.art.background[d], name);
+    if (f.home) picture(f.home.picture[d], name);
+    for (const p of pages) { picture(p.picture[d], `${name}, page ${p.page}`); if (p.background) picture(p.background[d], `${name}, page ${p.page}`); }
   }
-  for (const l of ['en', 'zh']) for (const [n, list] of Object.entries(f.crossword[l])) for (const help of [-1, 0, 1]) {
-    const where = `${name}, Crossword, season ${n}, ${l}`;
-    const g = make.crossword(list, f.crosswordBlanks[l][n], help);
-    ok(g.cells.every((c) => !c.clash), `${where}: two words cross with different letters.`);
-    ok(make.joined(g.words), `${where}: the words are not all joined.`);
-    ok(g.blanks.length && f.crosswordBlanks[l][n].every(([row, col]) => list.some((w) => [...w.word].some((_, i) => w.row + (w.down ? i : 0) === row && w.col + (w.down ? 0 : i) === col))), `${where}: an empty square is outside the words.`);
-    ok(g.words.every((w, i) => [...w.word].length > g.blanks.filter((b) => b.word === i).length), `${where}: a word has no letter to start with.`);
-    for (const w of list) if (!/\s/.test(w.clue) && /^[a-z_0-9]+$/.test(w.clue)) picture(artFile(w.clue), where);
-  }
-  for (const [n, list] of Object.entries(f.balance)) for (const q of list) ok(q.left.reduce((a, b) => a + b, 0) === q.right + q.answer, `${name}, Make it balance, season ${n}: ${q.left} is not ${q.right} + ${q.answer}.`);
+  ok(both(s.message), `${name} needs its one-line message in stories.json, in both languages.`);
+  if (f.icon) picture(f.icon, name); else fail(`${name} needs "icon", its picture on the map.`);
+  ok(langs.every((l) => f.bible?.[l]?.book && f.bible[l].chapter && f.bible[l].verses), `${name} needs "bible": the book, chapter and verses in both languages.`);
+  ok(pages.length >= 4 && pages.length <= 6, `${name} needs 4 to 6 pages.`);
+  for (const p of pages) { ok(both(p.alt), `${name}, page ${p.page}: the picture needs a description.`); for (const l of langs) ok(p[l]?.text.includes(p[l].highlight), `${name}, page ${p.page}: the key word is not in the ${l} text.`); }
+  for (const g of [...s.games.picture, ...s.games.word, ...s.games.math]) part(`${name}, ${gameName(g)}`, () => checks[g](f, `${name}, ${gameName(g)}`, seasons));
+  for (const k of Object.keys(f.lines || {})) ok(lines[k] && both(f.lines[k]), `${name}: its own line "${k}" is not a line of the app, or a language is missing.`);
   for (const n of [1, 2, 3]) {
-    ok(f.sums[n].length === 3 && f.balance[n].length === 3, `${name}, season ${n} needs 3 sums and 3 scales.`);
     const set = questions.filter((q) => q.story === s.id && q.season === n);
     if (n > 1 && !set.length) { waiting[n].push(s.id); continue; }
-    ok(f.odd[n] && f.balance[n] && ['en', 'zh'].every((l) => f.sounds[l][n] && f.crossword[l][n] && f.missing[l][n]), `${name}, season ${n}: a game has no content.`);
-    ok(f.talk[n]?.en.do.length === 3 && f.talk[n]?.zh.do.length === 3, `${name}, Talk and do, season ${n} needs three things to do.`);
+    ok(f.talk?.[n]?.en.do.length === 3 && f.talk[n].zh.do.length === 3, `${name}, Talk and do, season ${n} needs three things to do.`);
     ok(set.length === 5 && [1, 2, 3, 4, 5].every((k) => set.some((q) => q.number === k)), `${name}, season ${n} needs questions 1 to 5.`);
-    for (const l of ['en', 'zh']) ok(f.quizYes[n]?.[l].length === 5, `${name}, season ${n}: five explanations are needed (${l}).`);
+    for (const l of langs) ok(f.quizYes?.[n]?.[l].length === 5, `${name}, season ${n}: five explanations are needed (${l}).`);
     for (const q of set) {
       const at = `Question ${q.id}`;
       if (q.pageStory && !stories.some((x) => x.id === q.pageStory && x.ready)) ok(q.read?.en && q.read?.zh, `${at}: the page is in story ${q.pageStory}, which is not ready, so the question needs its own "read" text.`);
-      ok(q.pageStory || f.pages.some((p) => p.page === q.page), `${at}: page ${q.page} is not in the story.`);
+      ok(q.pageStory || pages.some((p) => p.page === q.page), q.page ? `${at}: page ${q.page} is not in the story.` : `${at} does not say which page to read again ("page").`);
       ok(q.kind === ['', 'story', 'story', 'story', 'others', 'self'][q.number], `${at}: the kind "${q.kind}" is in the wrong place.`);
-      for (const l of ['en', 'zh']) ok(q[l]?.ask && new Set([q[l].answer, ...q[l].wrong]).size === 3, `${at}: it needs three different choices (${l}).`);
-      if (q.kind !== 'story') { for (const d of ['ipad', 'iphone']) picture(q.picture[d], at); ok(q.en.talk && q.zh.talk && q.alt?.en && q.alt?.zh, `${at} needs a talk line and a picture description.`); }
+      if (q.kind !== 'story') { if (q.picture) for (const d of ['ipad', 'iphone']) picture(q.picture[d], at); else fail(`${at} has no picture.`); ok(q.en.talk && q.zh.talk && q.alt?.en && q.alt?.zh, `${at} needs a talk line and a picture description.`); }
     }
   }
   const v = verses[s.id];
-  if (!v) { fail(`${name} has no verse.`); continue; }
-  ok(v.en.parts.join(' ') === v.en.text, `${name}: the English verse parts do not make the verse.`);
-  ok(!v.zh.words || v.zh.words.join('') === v.zh.text, `${name}: the Chinese verse words do not make the verse.`);
+  if (!v) { fail(`${name} has no verse.`); return; }
   // Season 2: the two missing words stand in the verse once, and are among the choices.
-  for (const l of ['en', 'zh']) {
+  if (seasons.includes(2)) for (const l of langs) {
     const words = v[l].words || v[l].text.split(' ');
     ok(v[l].gaps?.length === 2 && v[l].gaps.every((w) => words.filter((x) => x === w).length === 1 && f.verseTiles?.[l].includes(w)), `${name}: the missing words of the verse for Season 2 are not right (${l}).`);
-    const keys = new Set(f.pages.map((p) => p[l].highlight));
-    ok(keys.size >= 3, `${name}: Season 2 needs at least three different key words on the pages (${l}).`);
-    for (const p of f.pages) ok(p[l].text.split(p[l].highlight).length === 2, `${name}, page ${p.page}: the key word stands in the ${l} text more than once.`);
+    ok(new Set(pages.map((p) => p[l].highlight)).size >= 3, `${name}: Season 2 needs at least three different key words on the pages (${l}).`);
+    for (const p of pages) ok(p[l].text.split(p[l].highlight).length === 2, `${name}, page ${p.page}: the key word stands in the ${l} text more than once.`);
   }
-  for (const l of ['en', 'zh']) ok(lines['version' + v[l].version], `${name}: the Bible version "${v[l].version}" has no name in app-text.json.`);
-  ok(v.zh.parts.join('') === v.zh.text, `${name}: the Chinese verse parts do not make the verse.`);
+}
+const drafts = [];
+for (const s of stories) {
+  const name = `Story ${s.id} (${s.title.en})`;
+  for (const [kind, count] of [['picture', 3], ['word', 3], ['math', 2]]) ok(s.games[kind].length === count && new Set(s.games[kind]).size === count && s.games[kind].every((g) => allGames[kind].includes(g)), `${name} needs ${count} different ${kind} games.`);
+  for (const d of ['ipad', 'iphone']) if (s.ready) picture(s.art.scene[d], name);
+  const file = `content/stories/${String(s.id).padStart(2, '0')}.json`;
+  const there = existsSync(join(root, file));
+  if (s.ready && !there) { fail(`${name} is marked ready, but ${file} is missing.`); continue; }
+  if (s.ready) { checkStory(s, json(file), name); continue; }
+  waiting[2].push(s.id); waiting[3].push(s.id);
+  // A story that someone is still working on: say what it still needs. That is not a mistake.
+  if (there) { const before = { 2: [...waiting[2]], 3: [...waiting[3]] }; list = []; checkStory(s, json(file), name); drafts.push([name, [...new Set(list)]]); list = problems; Object.assign(waiting, before); }
+}
+// Games to try in the preview: the same rules as in a story, with fewer changes in the tomb pictures
+const samples = json('content/samples.json');
+for (const { story, game } of samples.list) part(`Games to try, ${gameName(game)}`, () => checks[game](samples[story], `Games to try, ${gameName(game)}`, game === 'differences' ? [1] : [1, 2, 3]));
+for (const [id, v] of Object.entries(verses)) {
+  ok(v.en.parts.join(' ') === v.en.text && v.zh.parts.join('') === v.zh.text && (!v.zh.words || v.zh.words.join('') === v.zh.text), `Verse ${id}: the parts do not make the verse.`);
+  for (const l of langs) ok(lines['version' + v[l].version], `Verse ${id}: the Bible version "${v[l].version}" has no name in app-text.json.`);
 }
 
 // Teacher mode: a lesson and the Season 1 answers for every story
@@ -136,11 +270,27 @@ for (const [device, sizes] of Object.entries(make.mazeSize)) for (const [level, 
   }
   ok(keys.size === 200, `Maze, ${device}, level ${level}: a board came twice.`);
 }
-for (const level of [1, 2, 3, 4, 5]) for (let seed = 1; seed <= 200; seed++) {
-  const b = make.match(seed * 104729, level);
-  const [count, find] = make.matchSize[level];
-  ok(b.cards.length === count && b.cards.filter((c) => c === b.target).length === find, `Find the match, level ${level}: board ${seed} has the wrong number of matches.`);
-  ok(b.cards.every((c) => c === b.target || [1, 2].includes(make.difference(c, b.target))), `Find the match, level ${level}: board ${seed} has a picture that is too different.`);
+ok(matchBoards(make.sheep), 'Find the match: a board has the wrong number of matches, or a picture that is too different.');
+const same = (a, b) => String(a) === String(b);
+for (const [level, [long, short]] of Object.entries(make.pathSize)) for (const device of ['ipad', 'iphone']) for (let seed = 1; seed <= 200; seed++) {
+  const where = `Pattern path, ${device}, level ${level}: board ${seed}`;
+  const m = make.path(seed * 7919, level, device);
+  const count = long * short;
+  ok(m.items.length === count && same([m.cols, m.rows], device === 'ipad' ? [long, short] : [short, long]) && m.walk[0] === 0 && m.walk[m.walk.length - 1] === count - 1 && new Set(m.walk).size === m.walk.length, `${where} has no walk from the start to the goal.`);
+  const near = (i) => m.roads.flatMap(([a, b]) => (a === i ? [b] : b === i ? [a] : []));
+  // At each step, one road and only one leads to the right picture.
+  m.walk.slice(1).forEach((to, k) => ok(same(near(m.walk[k]).filter((i) => !m.walk.slice(0, k + 1).includes(i) && m.items[i] === m.pattern[(k + 1) % m.pattern.length]), [to]), `${where} does not have exactly one right step after step ${k}.`));
+}
+for (const [level, rule] of Object.entries(make.nextRule)) for (let seed = 1; seed <= 200; seed++) {
+  const m = make.next(seed * 7919, level);
+  const where = `What comes next, level ${level}: board ${seed}`;
+  ok(m.rows.length === 3 && new Set(m.rows.map((r) => String(r.items))).size === 3 && same([...m.choices].sort(), [0, 1, 2]), `${where} does not have three different rows and choices.`);
+  for (const row of m.rows) {
+    const letter = (i) => rule.pattern[i % rule.pattern.length];
+    ok(row.items.length === rule.length && row.gaps.length === rule.gaps, `${where} has a row with the wrong length.`);
+    // The picture in the gap also stands somewhere else in the row, at the same place of the pattern.
+    ok(row.gaps.every((g) => row.items.some((x, i) => !row.gaps.includes(i) && i < g && letter(i) === letter(g) && x === row.items[g])) && row.items.every((x, i) => row.items.every((y, k) => (x === y) === (letter(i) === letter(k)))), `${where} does not have one right answer.`);
+  }
 }
 const sumRange = { 1: [1, 5], 2: [1, 10], 3: [2, 17], 4: [3, 17], 5: [20, 30] };
 for (const level of [1, 2, 3, 4, 5]) for (let seed = 1; seed <= 200; seed++) {
@@ -189,7 +339,8 @@ ok(!missing.length, `These characters are not in the small Chinese font: ${missi
 // Public repository: only relative addresses, no network calls
 for (const f of appFiles().filter((x) => /\.(js|css|html|json)$/.test(x))) for (const m of text(f).matchAll(/https?:\/\/[^\s"'`)]+/g)) ok(m[0].startsWith('http://www.w3.org/'), `${f} has an outside address: ${m[0]}`);
 
+for (const [name, missingParts] of drafts) console.log(`${name} is not ready. ${missingParts.length ? 'It still needs:\n  ' + missingParts.join('\n  ') : 'Nothing is missing. After the church review, set "ready" to true.'}`);
 const soon = stories.filter((s) => !s.ready).length;
-console.log(`${stories.length - soon} story is ready, ${soon} say "Coming soon".`);
+console.log(`${stories.length - soon === 1 ? '1 story is' : stories.length - soon + ' stories are'} ready, ${soon} say "Coming soon".`);
 for (const n of [2, 3]) if (waiting[n].length) console.log(`Season ${n} is not ready for ${waiting[n].length} stories, so nobody can finish it yet: ${waiting[n].join(', ')}.`);
 if (problems.length) { console.error(problems.join('\n')); process.exitCode = 1; } else console.log('Everything is right.');

@@ -20,6 +20,7 @@ import teacher from './teacher/lessons.js';
 import lesson from './teacher/lesson.js';
 import answers from './teacher/answers.js';
 import { guarded } from './teacher/state.js';
+import samples from './screens/samples.js';
 import recordings from './screens/recordings.js';
 import game from './games/game.js';
 
@@ -54,11 +55,12 @@ function guardGestures() {
 }
 
 async function start() {
-  await loadContent();
-  store.init(data.version, new URLSearchParams(location.search).get('preview') === '1');
+  const preview = new URLSearchParams(location.search).get('preview') === '1';
+  await loadContent(preview);
+  store.init(data.version, preview);
   console.info('Bible Adventure ' + data.version);
   setLang(store.getApp().lang || (/^zh/i.test(navigator.language) ? 'zh' : 'en'));
-  register({ login, newplayer, map, story, pages, settings, bibleText, game, verse, quiz, talk, finish, seasonDone, lamps, recordings, pin, teacher: guarded('teacher', teacher), lesson: guarded('lesson', lesson), answers: guarded('answers', answers) });
+  register({ login, newplayer, map, story, pages, settings, bibleText, game, verse, quiz, talk, finish, seasonDone, lamps, recordings, samples, pin, teacher: guarded('teacher', teacher), lesson: guarded('lesson', lesson), answers: guarded('answers', answers) });
   initVoice();
   fit();
   size = innerWidth + 'x' + innerHeight;

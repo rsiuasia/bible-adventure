@@ -56,7 +56,7 @@ export function sumWords(full, level, q, lang) {
   const from = full.sums[level <= 2 || level === 5 ? 1 : level === 3 ? 2 : 3][q.words];
   let i = 0;
   const words = from[lang].replace(/\d+/g, () => Math.abs(q.terms[i++]));
-  return lang === 'en' ? words.replace(/\b1( sheep)? are\b/g, '1$1 is') : words;
+  return lang === 'en' ? words.replace(/\b1 (\w+)/g, (all, w) => (full.one?.[w] ? '1 ' + full.one[w] : all)).replace(/\b1( \w+)? are\b/g, '1$1 is') : words;
 }
 export function sums(ctx) {
   const { board, full, season } = ctx;

@@ -1,4 +1,5 @@
 {
+ "dark": ["s_bg_calmsea", "s_bg_den", "s_bg_desertnight", "s_bg_nighthills", "s_bg_nightsea", "s_bg_palacenight", "s_bg_roomnight", "s_bg_stable", "s_bg_stormsea"],
  "chapters": [
   {
    "id": 1,

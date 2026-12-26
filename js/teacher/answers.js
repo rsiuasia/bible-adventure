@@ -6,7 +6,10 @@ import { data, story as find, gameList, questionsFor, hasSeason } from '../conte
 import * as store from '../store.js';
 import * as make from '../games/generate.js';
 import { paintMaze } from '../games/hedge.js';
-import { shape } from '../games/match.js';
+import { shape, pictures } from '../games/match.js';
+import { gridBox, gridPicture } from '../games/wordsearch.js';
+import { changesAt } from '../games/differences.js';
+import { roads } from '../games/path.js';
 import { teacherBar } from './lessons.js';
 
 export const gameName = (key) => t(key === 'next' ? 'whatNext' : key);
@@ -32,11 +35,25 @@ function mazePicture(board, height) {
   c.stroke();
   return canvas;
 }
-function matchPicture(board, wide) {
-  const b = make.match(board.seed, board.level);
+function matchPicture(board, wide, { prefix, kinds }) {
+  const b = make.match(board.seed, board.level, kinds);
   const cols = shape[wide ? 'wide' : 'tall'][b.cards.length][0];
   const places = b.cards.flatMap((k, i) => (k === b.target ? [i + 1] : []));
-  return el('div', { class: 'mini-herd', role: 'img', 'aria-label': places.join(', '), style: `--c:${cols}` }, b.cards.map((k) => el('span', { class: k === b.target ? 'yes' : '' }, k === b.target && art('i_sheep' + k))));
+  return el('div', { class: 'mini-herd', role: 'img', 'aria-label': places.join(', '), style: `--c:${cols}` }, b.cards.map((k) => el('span', { class: k === b.target ? 'yes' : '' }, k === b.target && art(prefix + k))));
+}
+function pathPicture(board, words, unit) {
+  const m = make.path(board.seed, board.level, board.device);
+  const size = Math.min(30, (isWide() ? 200 : 126) / m.cols, 130 / m.rows) * unit;
+  const svg = roads(m, 100, 100, 14);
+  svg.insertAdjacentHTML('beforeend', `<path d="M${m.walk.map((i) => [(i % m.cols + 0.5) * 100, (Math.floor(i / m.cols) + 0.5) * 100]).join('L')}" stroke="#D9480F" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+  return el('div', { class: 'mini-path', role: 'img', 'aria-label': m.walk.map((i) => i + 1).join(', '), style: `width:${m.cols * size}px;height:${m.rows * size}px;--c:${m.cols}` }, svg, m.items.map((k) => art(words.items[k].art)));
+}
+function wordPicture(board, words, unit) {
+  const m = make.wordsearch(board.seed, board.level, words, getLang());
+  const svg = gridBox(m);
+  svg.style.width = svg.style.height = 120 * unit + 'px';
+  svg.innerHTML = gridPicture(m, m.words.map((w) => [w.cells, '#FFC94A']));
+  return svg;
 }
 const signs = (terms) => terms.map((n, i) => (i ? (n < 0 ? ' − ' : ' + ') : '') + Math.abs(n)).join('');
 
@@ -63,24 +80,24 @@ export default function answers({ id, season = 1, tab = 'games', from = 'lesson'
     if (!list.length) return [el('p', { class: 'soonline' }, t('comingSoon'))];
     if (!s.ready) return [el('div', { class: 'answergrid' }, across(t('comingSoon'), gameList(s).filter((g) => !['sums', 'balance'].includes(g)).map(gameName).join(t('listComma'))), numbers(data.sums[id]))];
     if (!hasSeason(id, season)) return [el('p', { class: 'soonline' }, t('comingSoon'))];
-    const sound = full.sounds[lang][season];
-    const odd = full.odd[season];
-    const cross = make.crossword(full.crossword[lang][season], full.crosswordBlanks[lang][season], 0).words;
-    const m = boardOf(id, season, 'missing');
-    const gaps = make.missing(full, m.seed, m.level, season, lang).gaps.map((g) => g.letter);
     const v = pick(data.verses[id]);
     let verse = [v.text];
     if (season === 2) for (const gap of v.gaps) verse = verse.flatMap((x) => { if (typeof x !== 'string' || !x.includes(gap)) return [x]; const i = x.indexOf(gap); return [x.slice(0, i), el('u', {}, gap), x.slice(i + gap.length)]; });
     const known = {
       maze: () => box(t('maze'), mazePicture(boardOf(id, season, 'maze'), (wide ? 108 : 104) * unit)),
-      match: () => box(t('match'), matchPicture(boardOf(id, season, 'match'), wide)),
-      sounds: () => box(`${t('sounds')}${t('comma')}${sound.sound.toLowerCase()}`, el('div', { class: 'soundnames' }, sound.pictures.filter((x) => x.right).map((x) => el('span', {}, thing(x.art), x.note)))),
-      crossword: () => box(t('crossword'), el('p', {}, cross.map((w, i) => `${i + 1} ${w.word}`).join(t('listComma')))),
-      odd: () => { const c = odd.choices.find((x) => x.name === odd.answer); return line(t('odd'), lang === 'zh' ? c.zh : c.name); },
-      missing: () => line(t('missingLetters'), gaps.join(t('listComma'))),
+      match: () => box(t('match'), matchPicture(boardOf(id, season, 'match'), wide, pictures(full))),
+      path: () => box(t('path'), pathPicture(boardOf(id, season, 'path'), full.path, unit)),
+      wordsearch: () => box(t('wordsearch'), wordPicture(boardOf(id, season, 'wordsearch'), full.wordsearch[lang][season], unit)),
+      next: () => { const b = boardOf(id, season, 'next'); return line(t('whatNext'), make.next(b.seed, b.level).rows.map((row, i) => `${i + 1} ${row.gaps.map((at) => pick(full.next.items[row.items[at]])).join(' + ')}`).join(t('listComma'))); },
+      differences: () => box(t('differences'), el('p', {}, full.differences[season].changes.map((c) => pick(c.name)).join(t('listComma')))),
+      wordpicture: () => { const b = boardOf(id, season, 'wordpicture'); return box(t('wordpicture'), el('div', { class: 'soundnames' }, make.pairs(b.seed, b.level, full.wordpicture[season]).cards.map((x) => el('span', {}, art(x.art, 'thing'), pick(x))))); },
+      sounds: () => { const sound = full.sounds[lang][season]; return box(`${t('sounds')}${t('comma')}${sound.sound.toLowerCase()}`, el('div', { class: 'soundnames' }, sound.pictures.filter((x) => x.right).map((x) => el('span', {}, thing(x.art), x.note)))); },
+      crossword: () => box(t('crossword'), el('p', {}, make.crossword(full.crossword[lang][season], full.crosswordBlanks[lang][season], 0).words.map((w, i) => `${i + 1} ${w.word}`).join(t('listComma')))),
+      odd: () => { const odd = full.odd[season]; const c = odd.choices.find((x) => x.name === odd.answer); return line(t('odd'), lang === 'zh' ? c.zh : c.name); },
+      missing: () => { const m = boardOf(id, season, 'missing'); return line(t('missingLetters'), make.missing(full, m.seed, m.level, season, lang).gaps.map((g) => g.letter).join(t('listComma'))); },
     };
-    const order = ['maze', 'match', 'sounds', 'crossword', 'odd', 'missing'].filter((g) => gameList(s).includes(g));
-    return [el('div', { class: 'answergrid' }, order.map((g) => known[g]()), numbers(full), across(t('verse' + season), lang === 'zh' ? ['「', ...verse, '」'] : verse))];
+    const order = ['maze', 'match', 'path', 'wordsearch', 'sounds', 'crossword', 'wordpicture', 'differences', 'next', 'odd', 'missing'].filter((g) => gameList(s).includes(g));
+    return [el('div', { class: `answergrid ${order.includes('sounds') && order.includes('match') ? '' : 'even'}` }, order.map((g) => known[g]()), numbers(full), across(t('verse' + season), lang === 'zh' ? ['「', ...verse, '」'] : verse))];
   }
   const questions = () => (list.length ? el('ol', { class: 'answerlist' }, list.map((q) => el('li', {}, el('b', {}, String(q.number)), el('div', {}, el('p', {}, pick(q).ask), el('p', { class: 'yes' }, pick(q).answer), pick(q).talk && el('p', { class: 'talkline' }, `${t('talkAbout')}${t('comma')}${pick(q).talk}`)))))
     : el('p', { class: 'soonline' }, t('comingSoon')));

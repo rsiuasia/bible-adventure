@@ -1,4 +1,5 @@
 // Shared building blocks: elements, icons, top bar, buttons, guide, backgrounds.
+import { data } from './content.js';
 import { t } from './i18n.js';
 import { go } from './router.js';
 import { play } from './sound.js';
@@ -59,7 +60,7 @@ export function topBar({ title, sub, onBack, onHome, onExit, homeName }) {
     roundButton('exit', t('exit'), onExit || (() => go('login'))));
 }
 /** A full page: painted background, top bar, content. */
-export function page({ background, dark = false, cls = '', bar }, ...children) {
+export function page({ background, dark = data.dark.includes(background.replace(/_(ipad|iphone)$/, '')), cls = '', bar }, ...children) {
   return el('div', { class: `page ${dark ? 'dark' : ''} ${cls}` }, art(background, 'bg'), el('div', { class: 'column' }, bar && topBar(bar), ...children));
 }
 export const dayBackground = () => `s_day_${device()}`;

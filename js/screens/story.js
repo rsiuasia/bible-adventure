@@ -1,23 +1,25 @@
 import { el, art, button, badge, icon, page, comingSoon, guideSays, device, preload } from '../ui.js';
 import { t, pick, getLang } from '../i18n.js';
 import { go } from '../router.js';
-import { data, story as find, gameList, built, hasSeason } from '../content.js';
+import { data, story as find, gameList, hasSeason } from '../content.js';
 import * as store from '../store.js';
+import samples from './samples.js';
 import { player, inClass } from '../session.js';
 
-const pictures = { maze: 'i_maze', match: 'i_sheep', odd: 'i_fish', sounds: { en: 'i_sh', zh: 'i_bo' }, crossword: { en: 'i_abc', zh: 'i_zi' }, sums: 'i_sum', balance: 'i_scale' };
+const pictures = { maze: 'i_maze', match: 'i_sheep', odd: 'i_fish', sounds: { en: 'i_sh', zh: 'i_bo' }, crossword: { en: 'i_abc', zh: 'i_zi' }, sums: 'i_sum', balance: 'i_scale', next: 'i_boat', wordsearch: 'i_shell', path: 'i_shoe', differences: 'i_star', wordpicture: 'i_basket' };
 
-/** The next step in the suggested order, among the parts that are built. */
+/** The next step in the suggested order, among the parts that are not done. */
 export function nextStep(p, s, season) {
   const g = store.peek(p, s.id, season);
   if (!g.read) return 'story';
-  return gameList(s).find((x) => built.has(x) && !g.games[x]) || (!g.verse && 'verse') || (!g.quiz && 'questions') || (!g.talk && 'talk') || null;
+  return gameList(s).find((x) => !g.games[x]) || (!g.verse && 'verse') || (!g.quiz && 'questions') || (!g.talk && 'talk') || null;
 }
 const screens = { story: 'pages', verse: 'verse', questions: 'quiz', talk: 'talk' };
 export function openStep(id, step, season) { return screens[step] ? go(screens[step], { id, season }) : go('game', { id, game: step, season }); }
 /** Goes to the next step. When the last part is done, "Story finished" comes once. */
 export function goOn(id, season, show = false) {
   const p = player();
+  if (!find(id).ready) return go('samples', { season });
   const step = nextStep(p, find(id), season);
   if (step) return openStep(id, step, season);
   // The last of the 41 stories shows "Season finished", once.
@@ -30,6 +32,7 @@ export function goOn(id, season, show = false) {
 export const titleLine = (s, season) => (season > 1 ? t('titleSeason', { t: pick(s.title), n: season }) : pick(s.title));
 
 export default function storyHome({ id, season: wanted }) {
+  if (!find(id).ready) return samples({ season: wanted });
   const p = player();
   const s = find(id);
   const d = device();
@@ -42,8 +45,8 @@ export default function storyHome({ id, season: wanted }) {
   preload([...full.pages.map((x) => x.picture[d]), 'i_wise', 'b_shepherd', 'i_ewe', `s_night_${d}`]);
   const next = nextStep(p, s, season);
   const card = (key, done, picture, onTap) => {
-    const b = button(`tile ${key === next ? 'gold' : ''}`, null, onTap, picture, el('span', {}, t(key)), done && badge('check'));
-    if (done) b.setAttribute('aria-label', `${t(key)}, ${t('finished')}`);
+    const b = button(`tile ${key === 'differences' ? key : ''} ${key === next ? 'gold' : ''}`, null, onTap, picture, el('span', {}, t(key === 'next' ? 'whatNext' : key)), done && badge('check'));
+    if (done) b.setAttribute('aria-label', `${t(key === 'next' ? 'whatNext' : key)}, ${t('finished')}`);
     return b;
   };
   const picture = (key) => {
@@ -65,10 +68,10 @@ export default function storyHome({ id, season: wanted }) {
     b.setAttribute('aria-pressed', n === season);
     return b;
   };
-  const home = id === 34 ? `s_stop_${d}` : s.art.scene[d];
+  const home = id === 34 ? `s_stop_${d}` : (full.home?.picture || s.art.scene)[d];
   return { node: page({ background: s.art.background[d], cls: 'story', bar: { title: pick(s.title), sub: pick(s.passage), onBack: () => (inClass() ? go('pin', { to: 'lesson', params: { id } }) : go('map')) } },
     el('div', { class: 'home' },
-      el('div', { class: 'scene' }, art(home, '', pick(full.pages[3]?.alt)), el('p', {}, pick(s.message))),
+      el('div', { class: 'scene' }, art(home, '', pick(full.home?.alt || full.pages[3]?.alt)), pick(s.message) && el('p', {}, pick(s.message))),
       el('div', { class: 'parts' },
         el('div', { class: 'seasons' }, [1, 2, 3].map(seasonTab)),
         el('div', { class: 'tiles four' },
@@ -76,5 +79,5 @@ export default function storyHome({ id, season: wanted }) {
           card('verse', g.verse, art('i_lamp'), () => go('verse', { id, season })),
           card('questions', g.quiz, el('span', { class: 'ask' }, '?'), () => (g.read ? go('quiz', { id, season }) : guideSays(t('readFirst')))),
           card('talk', g.talk, art('i_talk'), () => go('talk', { id, season }))),
-        el('div', { class: 'tiles eight' }, gameList(s).map((key) => card(key, g.games[key], picture(key), built.has(key) ? () => go('game', { id, game: key, season }) : comingSoon)))))) };
+        el('div', { class: 'tiles eight' }, gameList(s).map((key) => card(key, g.games[key], picture(key), () => go('game', { id, game: key, season }))))))) };
 }

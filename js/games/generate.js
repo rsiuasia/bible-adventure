@@ -55,11 +55,11 @@ export function route(m, from, to) {
 }
 export const difference = (a, b) => [...a].filter((c, i) => c !== b[i]).length;
 /** Pictures that match the target, and others with one or two small changes. */
-export function match(seed, level) {
+export function match(seed, level, kinds = sheep) {
   const r = rng(seed);
   const [count, find] = matchSize[level];
-  const target = r.pick(sheep);
-  const near = r.shuffle(sheep.filter((k) => difference(k, target) === 1 || difference(k, target) === 2));
+  const target = r.pick(kinds);
+  const near = r.shuffle(kinds.filter((k) => difference(k, target) === 1 || difference(k, target) === 2));
   const wrong = [];
   while (wrong.length < count - find) wrong.push(near[wrong.length % near.length]);
   return { target, find, cards: r.shuffle([...Array(find).fill(target), ...wrong]) };
@@ -168,4 +168,128 @@ export function crossword(words, written, help) {
   const top = Math.min(...all.map((c) => c.row)), left = Math.min(...all.map((c) => c.col));
   all.forEach((c) => { c.row -= top; c.col -= left; });
   return { words: list, cells: all, blanks, rows: Math.max(...all.map((c) => c.row)) + 1, cols: Math.max(...all.map((c) => c.col)) + 1 };
+}
+
+/** Pattern path: columns, rows and the pattern. The numbers are places in the list of pictures. */
+export const pathSize = { 1: [4, 3, [0, 1]], 2: [4, 4, [0, 1, 2]], 3: [5, 4, [0, 1, 2]], 4: [6, 5, [0, 1, 2]], 5: [6, 6, [0, 0, 1, 2]] };
+/** At every step, exactly one road leads to the picture that comes next. */
+export function path(seed, level, device) {
+  const r = rng(seed);
+  const [long, short, pattern] = pathSize[level];
+  const [cols, rows] = device === 'ipad' ? [long, short] : [short, long];
+  const count = cols * rows;
+  const near = (i) => moves.map(([, dx, dy]) => [(i % cols) + dx, Math.floor(i / cols) + dy]).filter(([x, y]) => x >= 0 && x < cols && y >= 0 && y < rows).map(([x, y]) => y * cols + x);
+  for (;;) {
+    // A walk that never comes back to the same circle.
+    const walk = [0];
+    while (walk[walk.length - 1] !== count - 1) {
+      const ways = near(walk[walk.length - 1]).filter((n) => !walk.includes(n));
+      if (!ways.length) break;
+      walk.push(r.pick(ways));
+    }
+    if (walk[walk.length - 1] !== count - 1 || walk.length < cols + rows - 1 || walk.length > Math.max(cols + rows - 1, count * 0.7)) continue;
+    const items = Array(count);
+    walk.forEach((i, k) => { items[i] = pattern[k % pattern.length]; });
+    const kinds = Math.max(...pattern) + 1;
+    /** True when this road would be a second right way. */
+    const wrongWay = (a, b) => {
+      const k = walk.indexOf(a);
+      return k >= 0 && k < walk.length - 1 && b !== walk[k + 1] && !walk.slice(0, k).includes(b) && items[b] === pattern[(k + 1) % pattern.length];
+    };
+    for (let i = 0; i < count; i++) if (items[i] === undefined) {
+      const bad = (x) => { items[i] = x; return near(i).filter((n) => wrongWay(n, i)).length; };
+      const list = r.shuffle([...Array(kinds).keys()]).map((x) => [bad(x), x]);
+      items[i] = list.reduce((a, b) => (b[0] < a[0] ? b : a))[1];
+    }
+    const roads = [];
+    let closed = 0;
+    for (let a = 0; a < count; a++) for (const b of near(a)) if (a < b) { if (wrongWay(a, b) || wrongWay(b, a)) closed++; else roads.push([a, b]); }
+    // Most roads stay open, and no circle stands alone.
+    if (closed > (roads.length + closed) * 0.35 || !items.every((_, i) => roads.some((e) => e.includes(i)))) continue;
+    return { cols, rows, pattern, items, roads, walk };
+  }
+}
+
+/** What comes next: the pattern, how many pictures stand in a row, and where one may be missing. */
+export const nextRule = {
+  1: { pattern: 'ABB', length: 6, holes: [5], gaps: 1 },
+  2: { pattern: 'ABC', length: 6, holes: [5], gaps: 1 },
+  3: { pattern: 'AABB', length: 8, holes: [7], gaps: 1 },
+  4: { pattern: 'ABC', length: 7, holes: [3, 4, 5, 6], gaps: 2 },
+  5: { pattern: 'ABABBABBB', length: 9, holes: [5, 6, 7, 8], gaps: 1, groups: [2, 3, 4] },
+};
+/** Three rows. Each has its own order, so no row gives away another. */
+export function next(seed, level) {
+  const r = rng(seed);
+  const rule = nextRule[level];
+  const letters = new Set(rule.pattern).size;
+  const orders = [0, 1, 2].flatMap((a) => [0, 1, 2].flatMap((b) => [0, 1, 2].map((c) => [a, b, c]))).filter((x) => new Set(x).size === 3).map((x) => x.slice(0, letters)).filter((x, i, all) => all.findIndex((y) => String(y) === String(x)) === i);
+  const rows = r.shuffle(orders).slice(0, 3).map((order) => {
+    const items = Array.from({ length: rule.length }, (_, i) => order[rule.pattern.charCodeAt(i % rule.pattern.length) - 65]);
+    const gaps = r.shuffle(rule.holes).slice(0, rule.gaps).sort((a, b) => a - b);
+    return { items, gaps, order };
+  });
+  return { rows, choices: r.shuffle([0, 1, 2]), groups: rule.groups || null, period: rule.pattern.length };
+}
+
+/** Word search: squares on each side, and how many words. Levels 4 and 5 also go down. */
+export const wordSize = { 1: [4, 2], 2: [5, 3], 3: [6, 4], 4: [8, 6], 5: [9, 7] };
+const others = { en: [...'bcdfghjkmpqvwxyz'], zh: [...'布瓜傘鼓窗筆鏡帽梯箏碗'] };
+/** The written words that fit at this level. */
+export const wordsFor = (words, level) => words.filter((w) => [...w].length >= 2 && [...w].length <= wordSize[level][0]);
+export function wordsearch(seed, level, words, lang) {
+  const r = rng(seed);
+  const [size, most] = wordSize[level];
+  const fit = wordsFor(words, level);
+  for (let turn = 0; ; turn++) {
+    const list = r.shuffle(fit).slice(0, most);
+    const grid = Array(size * size).fill('');
+    const spots = [];
+    // Long words first: they are the hardest to place.
+    for (const word of [...list].sort((a, b) => [...b].length - [...a].length)) {
+      const n = [...word].length;
+      const ways = [];
+      for (const down of level >= 4 ? [false, true] : [false]) for (let a = 0; a < size; a++) for (let b = 0; b + n <= size; b++) {
+        const cells = [...word].map((_, i) => (down ? (b + i) * size + a : a * size + b + i));
+        if (cells.every((c, i) => !grid[c] || grid[c] === [...word][i])) ways.push({ word, down, cells });
+      }
+      if (!ways.length) break;
+      // Both directions are used, when there are two.
+      const down = r.int(2) === 1;
+      const best = ways.filter((x) => x.down === down);
+      const spot = r.pick(best.length ? best : ways);
+      spot.cells.forEach((c, i) => { grid[c] = [...word][i]; });
+      spots.push(spot);
+    }
+    if (spots.length < list.length) continue;
+    const used = new Set(list.join(''));
+    const free = others[lang].filter((c) => !used.has(c));
+    grid.forEach((c, i) => { if (!c) grid[i] = r.pick(free.filter((x) => x !== grid[i - 1] && x !== grid[i - size])); });
+    if (level >= 4 && turn < 60 && new Set(spots.map((x) => x.down)).size < 2) continue;
+    if (list.every((w) => places(grid, size, w).length === 1)) return { size, grid, words: list.map((w) => spots.find((x) => x.word === w)) };
+  }
+}
+/** Every place where a word can be read, in any straight direction. */
+export function places(grid, size, word) {
+  const letters = [...word];
+  const found = [];
+  const squares = new Set(); // a word like "noon" reads the same from both ends
+  for (let i = 0; i < grid.length; i++) for (const [dx, dy] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) {
+    const x = (i % size) + dx * (letters.length - 1), y = Math.floor(i / size) + dy * (letters.length - 1);
+    if (x >= 0 && x < size && y >= 0 && y < size && letters.every((c, k) => grid[i + k * (dx + dy * size)] === c)) {
+      const ends = [i, i + (letters.length - 1) * (dx + dy * size)].sort((a, b) => a - b).join();
+      if (!squares.has(ends)) { squares.add(ends); found.push([i, dx, dy]); }
+    }
+  }
+  return found;
+}
+
+/** Written games: how many things at each level. A story may hold fewer; then all of them are shown. */
+export const changeCount = { 1: 3, 2: 4, 3: 5, 4: 6, 5: 8 };
+export const pairCount = { 1: 2, 2: 3, 3: 4, 4: 5, 5: 6 };
+/** Word and picture: the cards and the words, each in its own order. */
+export function pairs(seed, level, list) {
+  const r = rng(seed);
+  const cards = r.shuffle(list).slice(0, pairCount[level]);
+  return { cards, words: r.shuffle(cards) };
 }

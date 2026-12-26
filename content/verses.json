@@ -13,59 +13,9 @@
   "approved": false
  },
  "verses": {
-  "34": {
-   "ref": {
-    "en": "Luke 15:6",
-    "zh": "路加福音 15:6"
-   },
-   "en": {
-    "version": "ESV",
-    "text": "Rejoice with me, for I have found my sheep that was lost.",
-    "parts": [
-     "Rejoice",
-     "with me,",
-     "for I have",
-     "found",
-     "my",
-     "sheep",
-     "that was",
-     "lost."
-    ],
-    "gaps": [
-     "found",
-     "sheep"
-    ]
-   },
-   "zh": {
-    "version": "CNVT",
-    "text": "請大家和我一同歡樂，因為我失去的羊已經找到了！",
-    "parts": [
-     "請大家",
-     "和我",
-     "一同歡樂，",
-     "因為",
-     "我失去的",
-     "羊",
-     "已經",
-     "找到了！"
-    ],
-    "words": [
-     "請大家",
-     "和我",
-     "一同",
-     "歡樂，",
-     "因為",
-     "我",
-     "失去的",
-     "羊",
-     "已經",
-     "找到了！"
-    ],
-    "gaps": [
-     "歡樂，",
-     "羊"
-    ]
-   }
-  }
+  "34": {"ref": {"en": "Luke 15:6", "zh": "路加福音 15:6"}, "en": {"version": "ESV", "text": "Rejoice with me, for I have found my sheep that was lost.", "parts": ["Rejoice", "with me,", "for I have", "found", "my", "sheep", "that was", "lost."], "gaps": ["found", "sheep"]}, "zh": {"version": "CNVT", "text": "請大家和我一同歡樂，因為我失去的羊已經找到了！", "parts": ["請大家", "和我", "一同歡樂，", "因為", "我失去的", "羊", "已經", "找到了！"], "words": ["請大家", "和我", "一同", "歡樂，", "因為", "我", "失去的", "羊", "已經", "找到了！"], "gaps": ["歡樂，", "羊"]}},
+  "33": {"ref": {"en": "Luke 10:37", "zh": "路加福音 10:37"}, "en": {"version": "ESV", "text": "You go, and do likewise.", "parts": ["You go,", "and", "do", "likewise."]}, "zh": {"version": "CNVT", "text": "你去，照樣作吧。", "parts": ["你", "去，", "照樣", "作吧。"]}},
+  "26": {"ref": {"en": "John 6:35", "zh": "約翰福音 6:35"}, "en": {"version": "ESV", "text": "I am the bread of life", "parts": ["I am", "the bread", "of", "life"]}, "zh": {"version": "CNVT", "text": "我就是生命的食物", "parts": ["我", "就是", "生命的", "食物"]}},
+  "38": {"ref": {"en": "Luke 24:6", "zh": "路加福音 24:6"}, "en": {"version": "ESV", "text": "He is not here, but has risen.", "parts": ["He is", "not here,", "but has", "risen."]}, "zh": {"version": "CNVT", "text": "他不在這裡，已經復活了。", "parts": ["他", "不在這裡，", "已經", "復活了。"]}}
  }
 }

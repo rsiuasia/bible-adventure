@@ -1,4 +1,4 @@
-# Bible Adventure 1.0.0-phase4
+# Bible Adventure 1.0.0-phase5
 
 A Bible story game for iPad and iPhone, in English and Traditional Chinese.
 
@@ -18,11 +18,53 @@ It is plain HTML, CSS and JavaScript. There is nothing to install and no server.
 - `content/verses.json`: the verses. Never change a verse here without the approved text.
 - `version.json`: the only place where the version is written by hand. The first line of this file must match it.
 
+## Adding a story
+
+No code has to change. For story 25, for example:
+
+1. Put its pictures in `art/`, its verse in `content/verses.json`, and its one-line `message` in `content/stories.json`.
+2. Write `content/stories/25.json` in the format below. The easiest way is to copy `34.json` and change it.
+3. Run `node tools/validate.mjs`. While the story says `"ready": false` in `content/stories.json`, it lists what is still missing, and children see "Coming soon".
+4. After the church review, set `"ready": true` and follow "Before each push".
+
+A story needs only the eight games that `content/stories.json` names for it. `{ en, zh }` means the same line in both languages. `1`, `2` and `3` are the seasons. A picture is written without `.webp`.
+
+| Part | What is in it |
+| --- | --- |
+| `pages` | 4 to 6 pages: `page`, `en` and `zh` (each with `text` and `highlight`, the key word), `picture` (`ipad`, `iphone`), `alt` (what the picture shows), and `background` if the page has its own |
+| `icon` | The picture on the map |
+| `home` | Only if the picture on the story page is not the main scene: `picture` (`ipad`, `iphone`) and `alt` |
+| `quizYes` | For each season and language: five short explanations, in the order of the questions |
+| `talk` | For each season and language: `ask`, three things to `do`, `feelings` |
+| `verseTiles` | For each language: the choices for the two missing words of the verse, in Season 2 |
+| `bible` | For each language: `book`, `chapter`, `verses`, to read in a real Bible |
+| `lines` | Only if needed: lines of `app-text.json` that this story says in its own words |
+
+| Game | What is in it |
+| --- | --- |
+| `maze` | `ask`, `done`, and the pictures `start` and `goal` |
+| `path` (Pattern path) | `ask`, `done`, three `items` (`art`, `en`, `zh`) and the `goal` (`art`, `en`, `zh`) |
+| `match` (Find the match) | `set`: `sheep`, and the lines for 1 to 4 matches. For other pictures add `pictures`: `prefix` and `kinds`. Each kind is four numbers, 0 or 1, one for each thing that can differ, for example `i_boat0110`. `hints` has one line for each of the four |
+| `odd` (Odd one out) | For each season: `ask`, `hint` and `yes`, the `choices` (`name`, `zh`, `art`, and `why`, `whyZh` for the wrong ones) and the `answer` |
+| `next` (What comes next) | Three `items` (`art`, `en`, `zh`) |
+| `differences` (Spot the difference) | For each season: `ask` (with `{n}` for the number), `done`, two `pictures` (`art`, `alt`, `label`) and the `changes`. A change has `name`, `found` (what the guide says) and its place: `x` and `y` of the middle and `r`, half its width, on a picture of 1180 by 590. At least 4, 5 and 6 changes; "Harder" shows up to 5, 6 and 8 |
+| `sounds` (Beginning sounds) | For each language and season: `sound`, `start`, `done` and the `pictures` (`art`, `note`, and `right` for the right ones) |
+| `missing` (Missing letters) | For each language and season: the `words` (`word`, `art`, `gap` = which letter is missing, counted from 0) and the letter `tiles` |
+| `wordsearch` (Word search) | For each language and season: a list of words. The app makes the grid. English words in small letters. The checker says how many are needed, and how long they may be |
+| `crossword`, `crosswordBlanks` | For each language and season: the words (`word`, `clue`, `row`, `col`, `down`), and the empty squares (`row`, `col`) |
+| `wordpicture` (Word and picture) | For each season: at least 3, 4 and 5 words with a picture (`art`, `en`, `zh`) |
+| `sums`, `balance` | For each season: three questions, as in `34.json`. The numbers are also in `content/sums.json` |
+| `count` | The picture that is counted in both math games. If it is not the sheep `i_ewe`, `lines` needs `sumsAsk`, `sumsStart`, `sumsWrong`, `countHint`, `balanceAsk`, `balanceStart`, `balanceTake` and `scaleAlt`. `one` gives the word for one thing: `{ "boats": "boat" }` |
+
+Pattern path, What comes next, Word search, Maze and Find the match make a new board each time. In `content/stories.json`, `dark` lists the backgrounds that need white titles.
+
+`content/samples.json` holds five games from the approved sample screens, for stories that are not ready. They are only there with `?preview=1`: choose the player called "Preview".
+
 ## Seasons
 
 - The next season opens when all 41 stories of the season before it are finished. Stories that still say "Coming soon" count too, so Season 2 stays closed until every story is in the app.
 - In Settings, "Next season" decides if it opens by itself, or if a grown-up opens it with the teacher PIN. The PIN is 2027 on a new install. It only keeps children away. It is not real security.
-- For testing only: open the page with `?preview=1` at the end of the address. This adds a player called "Preview" with all three seasons open. It never changes the other players, and it is gone again without `?preview=1`.
+- For testing only: open the page with `?preview=1` at the end of the address. This adds a player called "Preview" with all three seasons open. It starts on "Games to try"; the yellow button there opens the journey map. It never changes the other players, and it is gone again without `?preview=1`.
 - In Season 2, the choices on a story page are the key words (`highlight`) of the pages. `verseTiles` in the story file holds the choices for the two missing words of the verse.
 - A question with `pageStory` sends the child to a page of another story. Until that story is ready, the question shows its own `read` text.
 

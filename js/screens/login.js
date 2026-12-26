@@ -22,7 +22,7 @@ export default function login() {
   const everyone = [...store.listPlayers(), store.previewPlayer()].filter(Boolean);
   const tiles = everyone.map((p) => {
     const n = store.countFinished(p, 1);
-    return tile('t_kid_' + p.picture, p.name, n === 1 ? t('lanterns1') : t('lanterns', { n }), () => { enter(p); refreshVoice(); go('map'); });
+    return tile('t_kid_' + p.picture, p.name, n === 1 ? t('lanterns1') : t('lanterns', { n }), () => { enter(p); refreshVoice(); go(p.id === store.PREVIEW ? 'samples' : 'map'); });
   });
   everyone.forEach((p, i) => { if ([...p.name].reduce((n, c) => n + (c > '\u2e7f' ? 2 : 1), 0) > 7) tiles[i].classList.add('long'); });
   const add = button('player add', null, () => (store.listPlayers().length >= store.MAX_PLAYERS ? guideSays(t('full')) : go('newplayer')),
