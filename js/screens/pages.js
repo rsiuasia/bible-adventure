@@ -48,7 +48,7 @@ export default function pages({ id, season, n, again, shown }) {
   const d = device();
   const now = full.pages[i];
   if (!last) preload([full.pages[i + 1].picture[d]]);
-  const open = (k) => go('pages', { id, season, n: k });
+  const open = (k) => { if (k !== i) play('page'); go('pages', { id, season, n: k }); };
   const forward = () => {
     if (empty) { play('tap'); say(t('fillAsk')); return undefined; }
     if (!last) return open(i + 1);

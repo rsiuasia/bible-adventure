@@ -3,6 +3,7 @@ import { data } from './content.js';
 import { t } from './i18n.js';
 import { go } from './router.js';
 import { play } from './sound.js';
+import { sheep } from './games/generate.js';
 
 export function el(tag, props = {}, ...children) {
   const node = document.createElement(tag);
@@ -90,4 +91,43 @@ const kept = new Map();
 export function preload(names) {
   for (const n of names) if (n && !kept.has(n)) { const i = new Image(); i.src = `./art/${n}.webp`; i.decode?.().catch(() => {}); kept.set(n, i); }
 }
+/** The same, but quietly: one picture after the other, so nothing on the screen has to wait. */
+const waiting = [];
+let working = false;
+export async function later(names) {
+  waiting.unshift(...names.filter((n) => n && !kept.has(n))); // what was asked last is needed first
+  if (working) return;
+  working = true;
+  await new Promise((r) => setTimeout(r, 350));
+  while (waiting.length) {
+    const n = waiting.shift();
+    if (kept.has(n)) continue;
+    preload([n]);
+    await kept.get(n).decode?.().catch(() => {});
+    await new Promise((r) => setTimeout(r, 16));
+  }
+  working = false;
+}
+/** Every picture that the games and the other parts of a story use. */
+export function storyArt(id, season) {
+  const full = data.full[id];
+  if (!full) return [];
+  const names = new Set();
+  const file = (n) => (n === 'lost' ? 'i_sheep1000' : /^[a-z]_/.test(n) ? n : 'i_' + n);
+  const look = (x) => {
+    if (Array.isArray(x)) x.forEach(look);
+    else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) { if (k === 'art' && typeof v === 'string' && v !== 'friends') names.add(file(v)); else look(v); }
+  };
+  for (const part of ['odd', 'sounds', 'missing', 'differences', 'wordpicture']) for (const x of [full[part], full[part]?.en, full[part]?.zh]) look(x?.[season]);
+  look([full.path, full.next]);
+  if (full.odd) names.add('c_builder').add('c_ruth');
+  for (const l of ['en', 'zh']) for (const w of full.crossword?.[l][season] || []) if (/^[a-z_0-9]+$/.test(w.clue)) names.add(file(w.clue));
+  (full.talk?.[season]?.art || full.talk?.[1].art || []).forEach((n) => names.add(n));
+  if (full.match) { const m = full.match.pictures || { prefix: 'i_sheep', kinds: sheep }; m.kinds.forEach((k) => names.add(m.prefix + k)); }
+  if (full.maze) names.add(full.maze.start).add(full.maze.goal);
+  names.add(full.count).add('i_star').add('i_lamp').add('i_talk').add('i_book').add(`s_night_${device()}`);
+  return [...names].filter(Boolean);
+}
+/** A small jump, to show where something is new. */
+export function hop(node) { if (!calm()) node.animate?.([{ transform: 'scale(1)' }, { transform: 'scale(1.045)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'ease-out' }); }
 export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;

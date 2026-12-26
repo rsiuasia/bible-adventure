@@ -231,6 +231,7 @@ for (const [id, v] of Object.entries(verses)) {
 
 // Teacher mode: a lesson and the Season 1 answers for every story
 const lessons = json('content/lessons.json');
+for (const x of json('content/people.json')) ok(x.en && x.zh && /^c_\w+$/.test(x.art) && appFiles().includes(`art/${x.art}.webp`), `People in the stories: ${x.en || x.art} needs a name in both languages and a picture in art/.`);
 const sums = json('content/sums.json');
 ok(lessons.steps.length === 6 && lessons.steps.reduce((at, x) => (x.at === at ? at + x.minutes : NaN), 0) === 45, 'The six steps of a lesson must fill 45 minutes, one after the other.');
 for (const x of lessons.steps) ok(lines[x.name], `The lesson step "${x.name}" has no name in app-text.json.`);

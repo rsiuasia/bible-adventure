@@ -20,6 +20,7 @@ function purpose({ season, id, to, params }) {
     right: () => { store.openSeason(p, season); play('done'); go('map'); },
   };
   if (to === 'change') return { title: t('changePin'), words: t('pinNow'), label: t('next'), back: () => go('settings', params) };
+  if (to === 'players') return { title: t('playersBackup'), words: t('forGrownUps'), label: t('open'), back: () => go('settings', { from: 'login', ...params }), right: () => { leaveSession(); unlock(); go(to); } };
   return {
     title: t('teacher'), words: t('teacherLocked'), label: t('openTeacher'),
     back: () => (inClass() ? go('story', { id: p.here }) : go('login')),

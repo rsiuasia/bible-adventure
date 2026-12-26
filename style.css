@@ -441,16 +441,37 @@ img { display: block; -webkit-user-drag: none; pointer-events: none; }
 .samplegames { flex: 1; min-height: 0; display: grid; } .samplegames small { font-weight: 600; color: #7A4A20; } .wide .samplegames { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.6rem; max-height: 34rem; } .wide .samplegames img { width: 12rem; height: 12rem; } .wide .samplegames small { font-size: 1.7rem; } .tall .samplegames { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; } .tall .samplegames img { width: 6.4rem; height: 6.4rem; } .tall .samplegames small { font-size: 1.3rem; }
 .dark .askline p { color: #FFF; text-shadow: 0 .2rem .6rem rgba(10,20,50,.7); }
 
-/* Small, calm movements */
+/* Players and backup */
+.person { width: 100%; text-align: left; align-items: center; color: inherit; } .person > img { flex: none; object-fit: cover; border-radius: 50%; background: linear-gradient(180deg, #BFE0EA, #FFF1C9); box-shadow: 0 0 0 .2rem var(--line); } .person .recwords { display: flex; flex-direction: column; } .person strong { line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .person small.takes { color: var(--ink); font-weight: 600; } .backupbuttons { display: flex; flex-wrap: wrap; } .badge.off { background: #FFF; box-shadow: inset 0 0 0 .3rem #A07C4E; } .pickrow .badge { position: static; flex: none; }
+.wide .person { gap: 1.4rem; padding: 1rem 1.4rem; } .wide .person > img { width: 6rem; height: 6rem; } .wide .person strong { font-size: 2.2rem; } .wide .person .recwords small { font-size: 1.7rem; line-height: 1.3; } .wide .person .recbuttons { gap: .8rem; } .wide .person .btn.small { padding: 0 1.5rem; font-size: 1.8rem; } .wide .backupbuttons { gap: 1.4rem; }
+.tall .person { flex-direction: row; flex-wrap: wrap; gap: .8rem 1rem; padding: 1rem; } .tall .person > img { width: 5rem; height: 5rem; } .tall .person strong { font-size: 1.8rem; } .tall .person .recwords small { font-size: 1.4rem; line-height: 1.3; } .tall .person:not(.pickrow) .recbuttons { width: 100%; } .tall .person .btn.small { flex: 1; } .tall .pickrow { flex-wrap: nowrap; } .tall .backupbuttons { gap: 1rem; } .tall .backupbuttons .btn { flex: 1 1 100%; }
+.say label { display: block; font-family: var(--read); font-weight: 700; } .say input { display: block; box-sizing: border-box; width: 100%; height: 6rem; margin-top: .8rem; border: .3rem solid #A07C4E; border-radius: 1.8rem; background: #FFF; padding: 0 1.6rem; font: inherit; color: var(--ink); -webkit-user-select: text; user-select: text; appearance: none; }
+.tall .settings section p { font-size: 1.65rem; line-height: 1.45; } .wide .grownups { gap: .6rem !important; padding-bottom: 1.4rem !important; } .wide .grownups .soft { min-height: 4.6rem; }
+/* People in the stories */
+.crowdcard { flex: 1; min-height: 0; display: grid; align-content: space-evenly; } .someone { background: none; color: inherit; display: flex; flex-direction: column; align-items: center; min-width: 0; } .someone span { overflow: hidden; background: linear-gradient(180deg, #BFE0EA, #FFF1C9); box-shadow: 0 0 0 .2rem var(--line); } .someone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; } .someone strong { white-space: nowrap; }
+.wide .crowdcard { grid-template-columns: repeat(10, minmax(0, 1fr)); border-radius: 3.2rem; padding: 1.8rem 2rem; } .wide .someone span { width: 9.6rem; height: 10.4rem; border-radius: 2.6rem; } .wide .someone strong { font-size: 1.85rem; line-height: 1.2; }
+.tall .crowdcard { grid-template-columns: repeat(5, minmax(0, 1fr)); border-radius: 2.4rem; padding: 1.4rem .8rem; } .tall .someone span { width: 5.8rem; height: 6rem; border-radius: 1.6rem; } .tall .someone strong { font-size: 1.35rem; line-height: 1.3; } .short .crowdcard { padding: .8rem; } .short .someone span { width: 5rem; height: 4.6rem; border-radius: 1.3rem; } .short .someone strong { font-size: 1.25rem; line-height: 1.2; }
+.tall .chapters { position: relative; } .tall .peoplebutton { position: absolute; left: 0; top: calc(100% + 1rem); } .short.tall .peoplebutton { top: calc(100% + .5rem); }
+.peoplebutton img { width: 84%; height: 84%; border-radius: 50%; object-fit: cover; }
+
+/* Small, calm movements. Only "transform" and "opacity" move, so an older iPad stays smooth. */
 @media (prefers-reduced-motion: no-preference) {
   button { transition: transform .12s ease-out; } button:active { transform: scale(.95); } .spot:active { transform: translateX(-50%) scale(.95); }
+  .arrive .column > :not(.top) { animation: arrive .3s ease-out; }
   .wise { animation: float 4s ease-in-out infinite; } .here .disc { animation: float 3.4s ease-in-out infinite; }
   .pick.wrong, .key.wrong { animation: tilt .5s ease-in-out; } .part.fresh, .slot.fresh { animation: warm 1.1s ease-out; }
-  .scale g, .pan { transition: transform .7s ease-in-out; } .later { transition: opacity .4s; } .bigLamp.lit img { animation: float 4s ease-in-out infinite; }
+  .mark.yes, .ring.on .icon { animation: pop .3s ease-out; } .gold.ready { animation: call 1.6s ease-in-out 3; }
+  .scale g, .pan { transition: transform .7s ease-in-out; } .later { transition: opacity .4s; }
+  .bigLamp.lit img { animation: float 4s ease-in-out infinite; } .bigLamp.fresh.lit span { animation: kindle 1.6s ease-out; }
+  .lamp.lit img { transform-origin: 50% 0; animation: sway 5s ease-in-out infinite; } .lamp.lit:nth-child(3n) img { animation-delay: -1.7s; } .lamp.lit:nth-child(3n + 1) img { animation-delay: -3.1s; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 @keyframes float { 50% { transform: translateY(-.4rem); } }
 @keyframes tilt { 25% { transform: rotate(-3deg); } 60% { transform: rotate(3deg); } 85% { transform: rotate(-1deg); } }
-@keyframes warm { 0% { background: #6E4D33; transform: scale(.94); } 50% { background: #FFE39A; transform: scale(1.05); } }
+@keyframes warm { 0% { opacity: .25; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.05); } }
 @keyframes call { 50% { transform: scale(1.06); } }
 @keyframes glow { 50% { opacity: .35; } }
+@keyframes arrive { 0% { opacity: 0; transform: translateY(1rem); } }
+@keyframes pop { 0% { transform: scale(.3); } 70% { transform: scale(1.15); } }
+@keyframes kindle { 0% { opacity: .2; transform: scale(.8); } 55% { opacity: 1; transform: scale(1.08); } }
+@keyframes sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }

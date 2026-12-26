@@ -27,7 +27,8 @@ function write(k, value) {
     const old = localStorage.getItem(k);
     if (old) { try { JSON.parse(old); localStorage.setItem(k + '.good', old); } catch { /* keep the older good copy */ } }
     localStorage.setItem(k, JSON.stringify(value));
-  } catch (e) { console.error('Could not save', e); }
+    return true;
+  } catch (e) { console.error('Could not save', e); return false; }
 }
 /** Brings an older save forward. Add a step here when FORMAT changes. */
 function migrate(p) { return p; }
@@ -46,7 +47,7 @@ export function init(version, preview = false) {
     return !!p;
   });
   if (preview) {
-    const p = read(key(PREVIEW)) || newPlayer(PREVIEW, 'Preview', 'g4', app.lang || 'en');
+    const p = read(key(PREVIEW)) || blankPlayer(PREVIEW, 'Preview', 'g4', app.lang || 'en');
     p.open = 3;
     players.set(PREVIEW, p);
   }
@@ -58,22 +59,41 @@ export const listPlayers = () => app.order.map((id) => players.get(id));
 export const previewPlayer = () => players.get(PREVIEW) || null;
 export const getPlayer = (id) => players.get(id) || null;
 
-const newPlayer = (id, name, picture, lang) => ({ format: FORMAT, appVersion, id, name, picture, lang, difficulty: 1, nextSeason: 'opens', voice: 'parent', readAloud: true, effects: true, here: 34, open: 1, stories: {}, boards: {}, used: {}, plays: {} });
+export const blankPlayer = (id, name, picture, lang) => ({ format: FORMAT, appVersion, id, name, picture, lang, difficulty: 1, nextSeason: 'opens', voice: 'parent', readAloud: true, effects: true, here: 34, open: 1, stories: {}, boards: {}, used: {}, plays: {} });
 export function addPlayer(name, picture, lang) {
   if (app.order.length >= MAX_PLAYERS) return null;
   const id = Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
-  const p = newPlayer(id, name, picture, lang);
+  const p = blankPlayer(id, name, picture, lang);
   players.set(id, p);
   save(p);
   save(p); // the second save makes the safe copy
   saveApp({ order: [...app.order, id], last: id });
   return p;
 }
+export function removePlayer(id) {
+  players.delete(id);
+  saveApp({ order: app.order.filter((x) => x !== id), last: app.last === id ? null : app.last });
+  saveApp({}); // also takes the name out of the safe copy
+  localStorage.removeItem(key(id));
+  localStorage.removeItem(key(id) + '.good');
+}
+/** Puts players from a backup on this device: all of them, or none when there is no space. */
+export function restorePlayers(list) {
+  const before = list.map((p) => [p.id, localStorage.getItem(key(p.id)), localStorage.getItem(key(p.id) + '.good')]);
+  const ok = list.every((p) => { p.appVersion = appVersion; return write(key(p.id), p) && write(key(p.id), p); });
+  if (!ok) {
+    for (const [id, now, good] of before) for (const [k, v] of [[key(id), now], [key(id) + '.good', good]]) if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v);
+    return false;
+  }
+  for (const p of list) players.set(p.id, migrate(p));
+  saveApp({ order: [...new Set([...app.order, ...list.map((p) => p.id)])] });
+  return true;
+}
 /** The class starts afresh each day. On the same day it carries on where it was. */
 export function classPlayer(lang) {
   const day = new Date().toDateString();
   let p = players.get(CLASS) || read(key(CLASS));
-  if (!p || p.day !== day) p = { ...newPlayer(CLASS, 'Class', 'g1', lang), open: 3, day };
+  if (!p || p.day !== day) p = { ...blankPlayer(CLASS, 'Class', 'g1', lang), open: 3, day };
   p.lang = lang;
   players.set(CLASS, p);
   return p;

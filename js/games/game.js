@@ -1,5 +1,5 @@
 // The frame around every game: question, guide, verse panel, Hint and Next.
-import { el, art, page, wideButton, roundButton, speakerButton, device, isWide } from '../ui.js';
+import { hop, el, art, page, wideButton, roundButton, speakerButton, device, isWide } from '../ui.js';
 import { t, pick, storyLines } from '../i18n.js';
 import { go, redraw } from '../router.js';
 import { data, story as find, gameList, fullOf } from '../content.js';
@@ -66,7 +66,7 @@ export default function game({ id, game: name, season, again }) {
   const save = () => store.save(p);
 
   const bubble = el('div', { class: 'bubble', 'aria-live': 'polite' });
-  const say = (words, aloud = true) => { bubble.textContent = words; if (aloud) autoSpeak(words); };
+  const say = (words, aloud = true) => { bubble.textContent = words; if (aloud) { hop(bubble); autoSpeak(words); } };
 
   // A short verse has room for a small lantern on each part.
   const few = verse.parts.length <= 4;
@@ -103,7 +103,8 @@ export default function game({ id, game: name, season, again }) {
       save();
       play('done');
       say(words);
-      if (first) drawVerse(true);
+      if (first) { const lit = panel.querySelectorAll('.lit').length; drawVerse(true); if (panel.querySelectorAll('.lit').length > lit) play('light'); }
+      forwardButton.classList.add('ready');
     },
   });
   const hint = () => { if (!board.finished) g.hint(); };

@@ -15,7 +15,7 @@ export default function login() {
   leaveSession();
   lock();
   const d = device();
-  preload([`s_map_${d}`, `s_day_${d}`]);
+  preload([`s_map_${d}`, `s_day_${d}`, 'i_lampoff', 'i_lamp', 'b_shepherd', 'b_king', 'b_queen', ...['noah', 'moses', 'esther'].map((x) => 'b_' + x), 'i_stable', 'i_chest', 'i_sun', ...Object.values(data.full).map((x) => x.icon)]);
   const other = getLang() === 'en' ? 'zh' : 'en';
   const tile = (picture, name, note, onTap, extra) => button('player', null, onTap,
     el('span', { class: 'face' }, art(picture)), el('span', { class: 'who' }, el('strong', {}, name), el('small', {}, note)), extra);

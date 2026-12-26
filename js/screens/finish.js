@@ -44,11 +44,11 @@ export function finish({ id, season, again }) {
   const g = store.progress(p, id, season);
   g.shown = true;
   store.save(p);
-  if (!again) { play('done'); autoSpeak(`${t('storyFinished')} ${t('lanternLit')}`); }
+  if (!again) { play('lantern'); autoSpeak(`${t('storyFinished')} ${t('lanternLit')}`); }
   const lamps = [1, 2, 3].map((n) => {
     const lit = store.isFinished(p, id, n);
     const count = store.countFinished(p, n);
-    return el('div', { class: `bigLamp ${lit ? 'lit g' + n : ''}` }, el('span', {}, art(lit ? 'i_lamp' : 'i_lampoff')), el('strong', {}, t('seasonN', { n })), el('small', {}, lit || n <= season ? t('ofStories', { n: count }) : t(store.isOpen(p, n) ? 'openNow' : 'locked')));
+    return el('div', { class: `bigLamp ${lit ? 'lit g' + n : ''} ${n === season && !again ? 'fresh' : ''}` }, el('span', {}, art(lit ? 'i_lamp' : 'i_lampoff')), el('strong', {}, t('seasonN', { n })), el('small', {}, lit || n <= season ? t('ofStories', { n: count }) : t(store.isOpen(p, n) ? 'openNow' : 'locked')));
   });
   const left = 41 - store.countFinished(p, season);
   return { node: page({ background: `s_night_${device()}`, dark: true, cls: 'finish', bar: { title: titleLine(s, season), onBack: () => go('story', { id, season }) } },
@@ -64,8 +64,8 @@ export function seasonDone({ season, again }) {
   if (!p.seasonsShown?.includes(season)) { p.seasonsShown = [...(p.seasonsShown || []), season]; store.save(p); }
   const next = season + 1;
   const title = t('seasonFinished', { n: season });
-  if (!again) { play('done'); autoSpeak(`${title} ${t('allStories')}`); }
-  const lamps = [1, 2, 3].map((n) => el('div', { class: `bigLamp ${n <= season ? 'lit g' + n : ''}` }, el('span', {}, art(n <= season ? 'i_lamp' : 'i_lampoff')), el('strong', {}, t('seasonN', { n })),
+  if (!again) { play('season'); autoSpeak(`${title} ${t('allStories')}`); }
+  const lamps = [1, 2, 3].map((n) => el('div', { class: `bigLamp ${n <= season ? 'lit g' + n : ''} ${n === season && !again ? 'fresh' : ''}` }, el('span', {}, art(n <= season ? 'i_lamp' : 'i_lampoff')), el('strong', {}, t('seasonN', { n })),
     el('small', {}, t(n <= season ? 'all41' : store.isOpen(p, n) ? 'openNow' : 'locked'))));
   const [head, words] = [['asksWhy', 'readStoriesAgain'], ['livesIt', 'tellStories'], ['journeyDone', 'stillOpen']][season - 1];
   const start = season < 3

@@ -1,4 +1,4 @@
-import { el, art, button, roundButton, badge, page, guideSays, isWide, device, preload } from '../ui.js';
+import { later, storyArt, el, art, button, roundButton, badge, page, guideSays, isWide, device, preload } from '../ui.js';
 import { t, pick } from '../i18n.js';
 import { go, redraw } from '../router.js';
 import { data } from '../content.js';
@@ -40,6 +40,8 @@ export default function map({ chapter } = {}) {
   const season = store.currentSeason(p);
   preload(['i_lampoff', here.art.background[d], here.art.scene[d], `s_stop_${d}`, ...['book', 'lamp', 'talk', 'maze', 'fish', 'sh', 'abc', 'sum', 'scale', 'bo', 'zi'].map((x) => 'i_' + x)]);
 
+  later(['b_shepherd', ...storyArt(here.id, season), ...data.people.map((x) => x.art)]);
+
   const spots = places[isWide() ? 'wide' : 'tall'][list.length];
   const stage = el('div', { class: `spots n${list.length}` });
   list.forEach((s, i) => {
@@ -65,11 +67,13 @@ export default function map({ chapter } = {}) {
     b.setAttribute('aria-pressed', c.id === now);
     return b;
   });
+  const crowd = button('round peoplebutton', t('people'), () => go('people'), art('b_shepherd', 'round-art skyback'));
   const node = page({ background: `s_map_${d}`, cls: 'map' + (pick(data.chapters[now - 1]).length > 20 ? ' longname' : '') }, el('header', { class: 'top' },
     roundButton('back', t('backPlayers'), () => go('login')),
     el('div', { class: 'title' }, el('h1', {}, pick(data.chapters[now - 1])), el('div', { class: 'sub' }, t(isWide() ? 'mapCount' : 'mapCountShort', { s: season, n }))),
+    isWide() && crowd,
     isWide() ? button('btn gold', null, () => go('lamps'), t('myVerses')) : button('round', t('myVerses'), () => go('lamps'), art('i_lamp'))),
-  el('nav', { class: 'chapters' }, chapters));
+  el('nav', { class: 'chapters' }, chapters, !isWide() && crowd));
   node.insertBefore(stage, node.querySelector('.column'));
   return { node };
 }

@@ -42,13 +42,16 @@ export default function settings({ from }) {
   const quote = getLang() === 'zh' ? `「${verse.zh.text}」` : verse.en.text;
   const record = card(t('recordVerse'), wide && el('p', {}, quote), wideButton(t('record'), () => go('recordings', { from }), { gold: true, mark: 'mic' }));
   record.classList.add('record');
-  const grown = wide && card(t('grownUps'), el('div', { class: 'row' }, el('span', {}, t('teacherPin')), button('soft', t('changePin'), changePin, t('change'))));
+  // Next to the PIN row on the iPad, in its own card on the iPhone.
+  const backup = el('div', { class: 'row' }, el('span', {}, t('playersBackup')), button('soft', t('playersBackup'), () => go('players', { from }), t('open')));
+  const grown = card(t('grownUps'), wide && el('div', { class: 'row' }, el('span', {}, t('teacherPin')), button('soft', t('changePin'), changePin, t('change'))), backup);
+  grown.classList.add('grownups');
   const bible = button('bibleline', null, () => go('bibleText', { from }), t('bibleText'));
   const back = () => go(from === 'login' ? 'login' : 'map');
   return { node: page({ background: dayBackground(), cls: 'settings', bar: { title: t('settings'), onBack: back, onHome: () => go(player() ? 'map' : 'login') } },
     el('div', { class: 'body scroll' }, wide
       ? el('div', { class: 'cols' }, el('div', {}, about, sound), el('div', {}, language, record, grown))
-      : el('div', { class: 'cols' }, about, language, sound, record), bible)) };
+      : el('div', { class: 'cols' }, about, language, sound, record, grown), bible)) };
 }
 
 export function bibleText({ from }) {

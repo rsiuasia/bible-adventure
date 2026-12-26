@@ -1,6 +1,6 @@
 // The verse. Season 1: put the words in order. Season 2: two words are missing.
 // Season 3: say it from memory, and look at a word when it is needed.
-import { el, art, button, icon, page, wideButton, roundButton, guideSays, device, isWide } from '../ui.js';
+import { hop, el, art, button, icon, page, wideButton, roundButton, guideSays, device, isWide } from '../ui.js';
 import { t, pick, getLang } from '../i18n.js';
 import { go } from '../router.js';
 import { data, story as find } from '../content.js';
@@ -46,7 +46,7 @@ export default function verse({ id, season, l = getLang(), again, keep }) {
   const cols = wide ? Math.max(4, Math.ceil(words.length / 2)) : 3;
 
   const bubble = el('div', { class: 'bubble', 'aria-live': 'polite' });
-  const say = (line, aloud = true) => { bubble.textContent = line; if (aloud) autoSpeak(line); };
+  const say = (line, aloud = true) => { bubble.textContent = line; if (aloud) { hop(bubble); autoSpeak(line); } };
   const slots = words.map(() => el('div', { class: 'slot' }));
   const tiles = order.map((w) => button('wordtile pick', choices[w], () => {
     if (mine.used.includes(w) || isDone()) return;
@@ -69,6 +69,7 @@ export default function verse({ id, season, l = getLang(), again, keep }) {
     if (isDone()) g.verse = true;
     save();
     draw(true);
+    if (isDone()) play('light');
     play(isDone() ? 'done' : byHeart ? 'tap' : 'right');
     if (isDone() || !byHeart) say(t(isDone() ? end : start));
   }

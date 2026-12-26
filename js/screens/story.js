@@ -4,6 +4,7 @@ import { go } from '../router.js';
 import { data, story as find, gameList, hasSeason } from '../content.js';
 import * as store from '../store.js';
 import samples from './samples.js';
+import { later, storyArt } from '../ui.js';
 import { player, inClass } from '../session.js';
 
 const pictures = { maze: 'i_maze', match: 'i_sheep', odd: 'i_fish', sounds: { en: 'i_sh', zh: 'i_bo' }, crossword: { en: 'i_abc', zh: 'i_zi' }, sums: 'i_sum', balance: 'i_scale', next: 'i_boat', wordsearch: 'i_shell', path: 'i_shoe', differences: 'i_star', wordpicture: 'i_basket' };
@@ -43,6 +44,7 @@ export default function storyHome({ id, season: wanted }) {
   if (p.here !== id) { p.here = id; store.save(p); }
   const full = data.full[id];
   preload([...full.pages.map((x) => x.picture[d]), 'i_wise', 'b_shepherd', 'i_ewe', `s_night_${d}`]);
+  later(storyArt(id, season));
   const next = nextStep(p, s, season);
   const card = (key, done, picture, onTap) => {
     const b = button(`tile ${key === 'differences' ? key : ''} ${key === next ? 'gold' : ''}`, null, onTap, picture, el('span', {}, t(key === 'next' ? 'whatNext' : key)), done && badge('check'));

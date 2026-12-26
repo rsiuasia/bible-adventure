@@ -1,4 +1,4 @@
-# Bible Adventure 1.0.0-phase5
+# Bible Adventure 1.0.0-phase6
 
 A Bible story game for iPad and iPhone, in English and Traditional Chinese.
 
@@ -17,6 +17,18 @@ It is plain HTML, CSS and JavaScript. There is nothing to install and no server.
 - `content/questions.json`: the story questions. `page` is the page the child reads again after a wrong answer.
 - `content/verses.json`: the verses. Never change a verse here without the approved text.
 - `version.json`: the only place where the version is written by hand. The first line of this file must match it.
+
+## Changing the words on a screen
+
+1. Find the line in `content/app-text.json`. Each line has `en` and `zh`. Change only the words between the quotes. Keep parts such as `{n}` and `{name}`: the app puts a number or a name there.
+2. The words of a story are in its own file, for example `content/stories/34.json`, and its questions are in `content/questions.json`.
+3. Release it as a new version (see below). New Chinese characters need step 1 of "Before each push", or they show in the wrong font.
+
+## Adding a verse
+
+1. Use only the approved text, letter for letter. Add it to `content/verses.json` under the number of the story, in the same form as verse 34: for each language the `text`, the reference and version, the `parts` (one lights up after each game), and the two `gaps` for Season 2.
+2. The words shown one by one must give the whole verse when they are put together. `node tools/validate.mjs` checks this.
+3. `notice` in the same file is the copyright text on the "Bible text" page in Settings. **It still holds a placeholder. Replace it before the app is shared with anyone outside the family.**
 
 ## Adding a story
 
@@ -81,6 +93,33 @@ Pattern path, What comes next, Word search, Maze and Find the match make a new b
 
 In the app, open Settings and tap Record. A parent can record each verse and each story page, in both languages. Recordings stay on that iPad or iPhone. They are never in this repository, and they are gone if the app is deleted from the device.
 
+To add one: choose the language at the top, tap Record next to the verse or page, read it aloud, and tap Stop. Listen, Record again and Delete are beside it. The first time, the iPad asks to use the microphone.
+
 A verse is only heard from a recording. A story page without a recording uses the voice of the device.
+
+## Players and backup
+
+- Settings, "For grown-ups", "Players and backup". It asks for the teacher PIN.
+- A grown-up can rename or delete a player there. Delete asks twice.
+- "Save a backup" makes one file with all players, their progress and their unfinished games, and opens the share sheet. "Restore" first shows what is in the file. Nothing changes until the grown-up chooses players and taps Restore. A player who is already on the device is replaced, after a question.
+- Recordings and the PIN are not in the backup.
+- The Home Screen app and a Safari tab keep separate saves. A backup is the way to move players from one to the other, or from iPad to iPhone.
+- Each player is saved in `localStorage` as one object with a `format` number and the `appVersion`, and a safe copy of the save before it. When the form of the data changes, raise `FORMAT` in `js/store.js` and add a step to `migrate`, so older saves and older backups still work.
+
+## Releasing a new version
+
+1. Make the changes. Write the new number in `version.json`, in the first line of this file and in `CHANGELOG.md`. Fixes and new stories are 1.0.1, 1.0.2 and so on.
+2. Follow "Before each push".
+3. Commit and push to `main`. GitHub Pages shows it after a minute or two.
+4. Tag it: `git tag v1.0.1`, then `git push origin v1.0.1`. Never move or delete a tag.
+5. On the iPad, open the app once with the internet on and wait a moment. The new version is stored in the background, and it is used the next time the app opens. It never changes in the middle of a game, and players keep their progress.
+
+**Going back to version 1.0:** `git checkout v1.0.0 -- .`, give it a new number such as 1.0.3 (a device only takes a version it does not have yet), and release it as above.
+
+**Starting version 2:** `git checkout -b version-2 v1.0.0`. Work in that branch. `main` keeps running version 1 on the live page until version 2 is ready to be merged.
+
+## Sound and movement
+
+`js/sound.js` makes every sound itself. There are no sound files. The movements are at the end of `style.css`. They only use `transform` and `opacity`, so they stay smooth on an older iPad, and they stop when "Reduce Motion" is on.
 
 The Bible text and the artwork are not free to copy. The fonts have their own open licenses in `fonts/`.
