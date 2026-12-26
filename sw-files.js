@@ -1,6 +1,6 @@
 // Made by tools/build.mjs. Do not change by hand.
 self.APP_VERSION = '1.0.0-phase6';
-self.APP_HASH = 'aa042be2c1';
+self.APP_HASH = '527c0bd4ea';
 self.APP_FILES = [
  "./index.html",
  "./style.css",

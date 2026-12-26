@@ -3,7 +3,9 @@
 importScripts('./sw-files.js'); // made by tools/build.mjs from version.json
 const NAME = `bible-adventure-${self.APP_VERSION}-${self.APP_HASH}`;
 self.addEventListener('install', (e) => e.waitUntil(caches.open(NAME).then(async (c) => {
-  const files = self.APP_FILES.map((f) => new Request(f, { cache: 'reload' }));
+  // If the app was closed before everything was stored, it goes on where it stopped.
+  const have = new Set((await c.keys()).map((r) => r.url));
+  const files = self.APP_FILES.map((f) => new Request(f, { cache: 'reload' })).filter((r) => !have.has(r.url));
   for (let i = 0; i < files.length; i += 12) await c.addAll(files.slice(i, i + 12));
 })));
 self.addEventListener('activate', (e) => e.waitUntil((async () => {

@@ -112,7 +112,7 @@ A verse is only heard from a recording. A story page without a recording uses th
 2. Follow "Before each push".
 3. Commit and push to `main`. GitHub Pages shows it after a minute or two.
 4. Tag it: `git tag v1.0.1`, then `git push origin v1.0.1`. Never move or delete a tag.
-5. On the iPad, open the app once with the internet on and wait a moment. The new version is stored in the background, and it is used the next time the app opens. It never changes in the middle of a game, and players keep their progress.
+5. On the iPad, open the app once with the internet on and leave it open for a minute. The new version is stored in the background, and it is used the next time the app opens. It never changes in the middle of a game, and players keep their progress.
 
 **Going back to version 1.0:** `git checkout v1.0.0 -- .`, give it a new number such as 1.0.3 (a device only takes a version it does not have yet), and release it as above.
 
