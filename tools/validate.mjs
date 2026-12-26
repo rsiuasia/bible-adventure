@@ -95,6 +95,34 @@ for (const s of stories) {
   ok(v.zh.parts.join('') === v.zh.text, `${name}: the Chinese verse parts do not make the verse.`);
 }
 
+// Teacher mode: a lesson and the Season 1 answers for every story
+const lessons = json('content/lessons.json');
+const sums = json('content/sums.json');
+ok(lessons.steps.length === 6 && lessons.steps.reduce((at, x) => (x.at === at ? at + x.minutes : NaN), 0) === 45, 'The six steps of a lesson must fill 45 minutes, one after the other.');
+for (const x of lessons.steps) ok(lines[x.name], `The lesson step "${x.name}" has no name in app-text.json.`);
+const asked = new Set();
+for (const q of questions) for (const l of ['en', 'zh']) {
+  ok(q[l]?.ask && new Set([q[l].answer, ...q[l].wrong]).size === 3, `Question ${q.id} needs three different choices (${l}).`);
+  ok(q.kind === 'story' || q[l]?.talk, `Question ${q.id} needs a talk line (${l}).`);
+  const line = l + q[l]?.ask + q[l]?.answer;
+  ok(!asked.has(line), `Question ${q.id} is in the app twice (${l}).`);
+  asked.add(line);
+}
+for (const s of stories) {
+  const name = `Story ${s.id} (${s.title.en})`;
+  ok([1, 2, 3, 4, 5].every((n) => questions.filter((q) => q.story === s.id && q.season === 1 && q.number === n).length === 1), `${name} needs Season 1 questions 1 to 5 for the teacher.`);
+  for (const l of ['en', 'zh']) {
+    const x = lessons.stories[s.id]?.[l];
+    ok(x && ['song', 'iceBreaker', 'craft', 'need', 'prayer', 'jesusLink', 'youngerChildren'].every((k) => x[k]), `${name}: the lesson outline is not complete (${l}).`);
+    if (x?.steps) ok(x.steps.length === 6 && x.steps.every((y) => y.todo.length && y.say && y.younger && y.need), `${name}: the full lesson needs six complete steps (${l}).`);
+  }
+  if (s.ready) continue;
+  for (const n of [1, 2, 3]) {
+    ok(sums[s.id]?.sums[n].length === 3 && sums[s.id].sums[n].every((q) => q.terms.reduce((a, b) => a + b, 0) === q.answer), `${name}: the sums of season ${n} are not right.`);
+    ok(sums[s.id]?.balance[n].length === 3 && sums[s.id].balance[n].every((q) => q.left.reduce((a, b) => a + b, 0) === q.right + q.answer), `${name}: the scales of season ${n} are not right.`);
+  }
+}
+
 // Generated boards: 200 for each level
 for (const [device, sizes] of Object.entries(make.mazeSize)) for (const [level, size] of Object.entries(sizes)) {
   const keys = new Set();

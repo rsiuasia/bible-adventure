@@ -1,4 +1,4 @@
-# Bible Adventure 1.0.0-phase3
+# Bible Adventure 1.0.0-phase4
 
 A Bible story game for iPad and iPhone, in English and Traditional Chinese.
 
@@ -25,6 +25,15 @@ It is plain HTML, CSS and JavaScript. There is nothing to install and no server.
 - For testing only: open the page with `?preview=1` at the end of the address. This adds a player called "Preview" with all three seasons open. It never changes the other players, and it is gone again without `?preview=1`.
 - In Season 2, the choices on a story page are the key words (`highlight`) of the pages. `verseTiles` in the story file holds the choices for the two missing words of the verse.
 - A question with `pageStory` sends the child to a page of another story. Until that story is ready, the question shows its own `read` text.
+
+## Teacher mode
+
+- "Teacher" on the login page asks for a 4-digit PIN: 2027 on a new install. Change it in Settings, under "Teacher PIN". It only keeps children away from the answers. It is not real security: it is saved on the device, and anyone can read this repository.
+- A forgotten PIN cannot be shown. Deleting the app from the Home Screen brings back 2027, but it also deletes every player and recording on that device.
+- `content/lessons.json`: `steps` is the plan of 45 minutes. Each story has its outline in both languages. When a story has its own `steps` (six of them, each with `todo`, `say`, `younger` and `need`), the full lesson shows instead of the outline.
+- `content/sums.json`: the sums of the stories that are not ready yet, for the answer page.
+- "Open the story" plays with a separate player called "class", so no child's progress changes. It uses fixed boards: every iPad in class shows the same ones, and the answer page shows their answers. Mazes have other sizes on iPhone than on iPad, so open the answers on the same kind of device. It starts afresh each day.
+- Going back from the story to the lesson asks for the PIN again.
 
 ## Recordings
 

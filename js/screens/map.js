@@ -3,7 +3,8 @@ import { t, pick } from '../i18n.js';
 import { go, redraw } from '../router.js';
 import { data } from '../content.js';
 import * as store from '../store.js';
-import { player } from '../session.js';
+import { player, inClass } from '../session.js';
+import storyHome from './story.js';
 
 // Where the stories stand on the painted path, for each number of stories in a chapter.
 // These are the middles of the round pictures, in the units of the design.
@@ -23,11 +24,15 @@ const places = {
     10: [[82, 742], [308, 716], [196, 672], [82, 612], [308, 580], [82, 480], [308, 448], [196, 400], [82, 330], [308, 290]],
   },
 };
-const chapterPicture = { 1: 'b_noah', 2: 'b_moses', 3: 'b_esther', 4: 'i_stable', 5: 'i_chest', 6: 'i_sun' };
-const face = (name) => (name.startsWith('b_') ? 'round-art' : '');
+export const chapterPicture = { 1: 'b_noah', 2: 'b_moses', 3: 'b_esther', 4: 'i_stable', 5: 'i_chest', 6: 'i_sun' };
+export const face = (name) => (name.startsWith('b_') ? 'round-art' : '');
+/** Two titles have a shorter form in the design. */
+export const shortTitle = (s) => ([29, 31].includes(s.id) ? t('map' + s.id) : pick(s.title));
 
 export default function map({ chapter } = {}) {
   const p = player();
+  // The class has no journey of its own. It stays in the story of the lesson.
+  if (inClass()) return storyHome({ id: p.here });
   const d = device();
   const here = data.stories.find((s) => s.id === p.here) || data.stories.find((s) => s.ready);
   const now = chapter || here.chapter;
@@ -40,7 +45,7 @@ export default function map({ chapter } = {}) {
   list.forEach((s, i) => {
     const done = [1, 2, 3].filter((n) => store.isFinished(p, s.id, n)).length;
     const isHere = s.ready && s.id === here.id;
-    const name = [29, 31].includes(s.id) ? t('map' + s.id) : pick(s.title);
+    const name = shortTitle(s);
     const label = [name, !s.ready && t('comingSoon'), done > 0 && t('finished'), isHere && t('youAreHere')].filter(Boolean).join(', ');
     const picture = s.ready ? data.full[s.id].icon : 'i_lampoff';
     const node = button(`spot ${done ? 'done' : ''} ${isHere ? 'here' : ''} ${s.ready ? '' : 'soon'}`, label, () => (s.ready ? go('story', { id: s.id }) : guideSays(`${pick(s.title)}${t('comma')}${t('comingSoon')}`)),

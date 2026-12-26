@@ -4,7 +4,7 @@ import { t, pick, getLang } from '../i18n.js';
 import { go } from '../router.js';
 import { data, story as find, questionsFor } from '../content.js';
 import * as store from '../store.js';
-import { player } from '../session.js';
+import { player, inClass } from '../session.js';
 import { titleLine } from './story.js';
 import { rng, newSeed } from '../rng.js';
 import { speak, autoSpeak, stop, readPage } from '../voice.js';
@@ -86,7 +86,7 @@ export default function quiz({ id, season, again }) {
     if (!wide) reading.focus && (inside.querySelector('img').style.objectPosition = reading.focus);
   } else {
     const picture = talk
-      ? el('div', { class: 'quizpicture talkcard' }, art('i_talk'), el('div', {}, el('h3', {}, t('talkWith')), el('p', {}, words.talk)))
+      ? el('div', { class: 'quizpicture talkcard' }, art('i_talk'), el('div', {}, el('h3', {}, t(inClass() ? 'talkAbout' : 'talkWith')), el('p', {}, words.talk)))
       : el('div', { class: 'quizpicture' }, life ? art(q.picture[d], 'life', pick(q.alt)) : art(s.art.scene[d], 'scenery'), life && el('span', { class: 'kind' }, t(q.kind === 'self' ? 'inHeart' : 'withOthers')));
     const answers = state.order.map((i, k) => button(`reply pick ${state.ok ? (i === 0 ? 'right' : 'rest') : ''}`, `${letters[k]}, ${choices[i]}`, () => choose(i),
       el('b', {}, letters[k]), el('span', {}, choices[i]), el('span', { class: 'mark yes' }, icon('check'))));

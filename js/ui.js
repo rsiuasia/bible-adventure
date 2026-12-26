@@ -27,6 +27,7 @@ const paths = {
   speaker: '<path d="M5 13v6h5l7 6V7l-7 6ZM22 12q3 4 0 8M25 9q6 7 0 14"/>',
   bulb: '<path d="M12 22h8M13 27h6M16 5a8 8 0 0 0-5 14c1 1 1 2 1 3h8c0-1 0-2 1-3a8 8 0 0 0-5-14Z"/>',
   stop: '<rect x="8" y="8" width="16" height="16" rx="2"/>',
+  clock: '<circle cx="16" cy="16" r="11"/><path d="M16 9v7l5 3"/>',
   mic: '<rect x="12" y="4" width="8" height="14" rx="4"/><path d="M7 15q0 8 9 8t9-8M16 23v5"/>',
 };
 export function icon(name, cls = '') {
@@ -49,10 +50,10 @@ export const roundButton = (name, label, onTap, cls = '') => button('round ' + c
 export const wideButton = (label, onTap, { gold = false, mark = null, cls = '' } = {}) =>
   button(`btn ${gold ? 'gold' : ''} ${cls}`, null, onTap, el('span', {}, label), mark && icon(mark));
 
-export function topBar({ title, sub, onBack, onHome, onExit }) {
+export function topBar({ title, sub, onBack, onHome, onExit, homeName }) {
   return el('header', { class: 'top' },
     roundButton('back', t('back'), onBack),
-    roundButton('home', t('home'), onHome || (() => go('map'))),
+    roundButton('home', homeName || t('home'), onHome || (() => go('map'))),
     el('div', { class: 'title' }, el('h1', {}, title), sub && el('div', { class: 'sub' }, sub)),
     el('div', { class: 'gap' }),
     roundButton('exit', t('exit'), onExit || (() => go('login'))));

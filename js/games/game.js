@@ -6,7 +6,7 @@ import { data, story as find, gameList } from '../content.js';
 import * as store from '../store.js';
 import { player } from '../session.js';
 import { newSeed } from '../rng.js';
-import { boardKey } from './generate.js';
+import { boardKey, classBoard } from './generate.js';
 import { speak, autoSpeak, stop } from '../voice.js';
 import { play } from '../sound.js';
 import { goOn } from '../screens/story.js';
@@ -26,6 +26,12 @@ function getBoard(p, id, season, name, again) {
   const level = store.level(p, season);
   const old = p.boards[slot];
   if (old && (again || (!old.finished && old.level === level))) return old;
+  if (p.id === store.CLASS) {
+    const board = classBoard(id, season, name, level, device());
+    p.boards[slot] = board;
+    store.save(p);
+    return board;
+  }
   const used = (p.used[name] ??= []);
   const full = data.full[id];
   let board;

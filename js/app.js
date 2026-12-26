@@ -16,6 +16,10 @@ import verse from './screens/verse.js';
 import quiz from './screens/quiz.js';
 import { talk, finish, seasonDone, lamps } from './screens/finish.js';
 import pin from './screens/pin.js';
+import teacher from './teacher/lessons.js';
+import lesson from './teacher/lesson.js';
+import answers from './teacher/answers.js';
+import { guarded } from './teacher/state.js';
 import recordings from './screens/recordings.js';
 import game from './games/game.js';
 
@@ -54,7 +58,7 @@ async function start() {
   store.init(data.version, new URLSearchParams(location.search).get('preview') === '1');
   console.info('Bible Adventure ' + data.version);
   setLang(store.getApp().lang || (/^zh/i.test(navigator.language) ? 'zh' : 'en'));
-  register({ login, newplayer, map, story, pages, settings, bibleText, game, verse, quiz, talk, finish, seasonDone, lamps, recordings, pin });
+  register({ login, newplayer, map, story, pages, settings, bibleText, game, verse, quiz, talk, finish, seasonDone, lamps, recordings, pin, teacher: guarded('teacher', teacher), lesson: guarded('lesson', lesson), answers: guarded('answers', answers) });
   initVoice();
   fit();
   size = innerWidth + 'x' + innerHeight;

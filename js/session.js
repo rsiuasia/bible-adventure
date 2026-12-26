@@ -15,6 +15,16 @@ export function enter(p) {
   if (p.id !== store.PREVIEW) store.saveApp({ last: p.id, lang: p.lang });
   apply(p);
 }
+/** The teacher opens a story for the class, with every season open. */
+export function enterClass(story) {
+  const p = store.classPlayer(getLang());
+  p.here = story;
+  store.save(p);
+  id = p.id;
+  langTouched = false;
+  apply(p);
+}
+export const inClass = () => id === store.CLASS;
 export function leaveSession() { id = null; }
 export function switchLanguage(l, p) {
   setLang(l);

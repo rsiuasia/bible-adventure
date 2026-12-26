@@ -1,0 +1,169 @@
+{
+ "steps": [{"name": "song", "minutes": 5, "at": 0}, {"name": "iceBreaker", "minutes": 6, "at": 5}, {"name": "story", "minutes": 10, "at": 11}, {"name": "craft", "minutes": 12, "at": 21}, {"name": "summary", "minutes": 8, "at": 33}, {"name": "prayer", "minutes": 4, "at": 41}],
+ "stories": {
+  "1": {
+   "en": {"song": "He’s Got the Whole World in His Hands", "iceBreaker": "Day call: call a day of creation, and children act out what God made", "craft": "Creation wheel: draw one thing for each day on a paper circle, then pin on a cover with a window", "need": "Paper circles, crayons, split pins", "prayer": "Thank God for one thing he made", "jesusLink": "Everything was made through Jesus (John 1:3)", "youngerChildren": "Give them a finished wheel to color and add stickers"},
+   "zh": {"song": "全世界都在祂手中（He’s Got the Whole World in His Hands）", "iceBreaker": "第幾天：喊出創造的一天，孩子把神造的東西演出來", "craft": "創造轉盤：在圓紙上畫出每一天，再釘上有窗口的蓋子", "need": "圓形紙、蠟筆、雙腳釘", "prayer": "為神所造的一樣東西感謝祂", "jesusLink": "萬物都是藉著耶穌造的（約翰福音 1:3）", "youngerChildren": "給他們做好的轉盤，只要塗色和貼貼紙"}
+  },
+  "2": {
+   "en": {"song": "God Is So Good", "iceBreaker": "Do not touch: pass items around, but nobody may touch the red one. Talk about how hard it was", "craft": "Heart fruit: fold a paper fruit that opens to show “God still loves me. God promised a rescuer”. Any fruit is fine, because the Bible does not name it", "need": "Red and green paper, crayons, glue", "prayer": "Say sorry to God, and thank him for his love", "jesusLink": "God promised a rescuer (Genesis 3:15)", "youngerChildren": "Cut the fruit first. A helper writes the words"},
+   "zh": {"song": "神真美好（God Is So Good）", "iceBreaker": "不可以摸：傳東西，但是紅色的不能碰。談談忍住有多難", "craft": "愛心果子：摺一個紙果子，打開寫著「神還是愛我，神應許了一位拯救者」。哪種果子都可以，因為聖經沒有說是什麼果子", "need": "紅色和綠色的紙、蠟筆、膠水", "prayer": "向神認錯，謝謝祂的愛", "jesusLink": "神應許了一位拯救者（創世記 3:15）", "youngerChildren": "果子先剪好，大人幫忙寫字"}
+  },
+  "3": {
+   "en": {"song": "Rise and Shine (Arky, Arky)", "iceBreaker": "Find your pair: whisper an animal to each child. They make its sound to find their partner", "craft": "Rainbow ark: glue a paper ark under a rainbow of paper strips", "need": "Colored paper strips, brown paper, glue", "prayer": "Thank God that he keeps his promises", "jesusLink": "Noah was saved because he trusted God (Hebrews 11:7)", "youngerChildren": "Show a picture of each animal instead of whispering its name"},
+   "zh": {"song": "起來發光（Rise and Shine）", "iceBreaker": "找朋友：悄悄告訴每個孩子一種動物，學牠的叫聲找到同伴", "craft": "彩虹方舟：在彩色紙條做的彩虹下貼一艘方舟", "need": "彩色紙條、咖啡色紙、膠水", "prayer": "感謝神守應許", "jesusLink": "挪亞因為信靠神而得救（希伯來書 11:7）", "youngerChildren": "給他們看動物圖片，不用悄悄說"}
+  },
+  "4": {
+   "en": {"song": "Father Abraham", "iceBreaker": "Star count: guess how many stars are in a jar, then count them", "craft": "Promise night sky: stick stars on black paper and add your own name among them", "need": "Black paper, star stickers, white crayons", "prayer": "Ask God to help us wait and trust", "jesusLink": "Jesus came from Abraham’s family (Matthew 1:1)", "youngerChildren": "Use stickers only. A helper writes the name"},
+   "zh": {"song": "父親亞伯拉罕（Father Abraham）", "iceBreaker": "數星星：猜瓶子裡有幾顆星，再一起數", "craft": "應許的夜空：在黑紙上貼星星，把自己的名字也放進去", "need": "黑紙、星星貼紙、白色蠟筆", "prayer": "求神幫助我們等候和信靠", "jesusLink": "耶穌是亞伯拉罕的後代（馬太福音 1:1）", "youngerChildren": "只用貼紙，大人幫忙寫名字"}
+  },
+  "5": {
+   "en": {"song": "We Are Climbing Jacob’s Ladder", "iceBreaker": "Who is it? One child closes their eyes and guesses who is speaking in a funny voice", "craft": "Sorry card: make a card with two hugging brothers whose arms fold open", "need": "Card, crayons, scissors", "prayer": "Ask God to help us say sorry and forgive", "jesusLink": "God was kind to Jacob, who did not deserve it (Genesis 32:10)", "youngerChildren": "Fold the card first. They draw two smiling faces"},
+   "zh": {"song": "我們爬雅各的梯子（We Are Climbing Jacob’s Ladder）", "iceBreaker": "我是誰：一個孩子閉上眼睛，猜是誰用好笑的聲音說話", "craft": "對不起卡：做一張卡片，兩兄弟的手臂打開就抱在一起", "need": "卡紙、蠟筆、剪刀", "prayer": "求神幫助我們道歉和饒恕", "jesusLink": "雅各不配，神還是恩待他（創世記 32:10）", "youngerChildren": "卡片先摺好，孩子畫兩張笑臉"}
+  },
+  "6": {
+   "en": {"song": "My God Is So Big", "iceBreaker": "Coat relay: two teams race to put on a big coat, button it and pass it on", "craft": "Joseph’s coat: decorate a paper coat with colored scraps", "need": "Coat shapes, tissue paper, glue, two large coats", "prayer": "Thank God that he is working for good, even on bad days", "jesusLink": "God worked for good through evil, most of all at the cross (Acts 2:23)", "youngerChildren": "In the relay, just put the coat on. No buttons"},
+   "zh": {"song": "我的神真偉大（My God Is So Big）", "iceBreaker": "外套接力：兩隊輪流穿上大外套，扣好再傳下去", "craft": "約瑟的彩衣：用彩色碎紙裝飾一件紙外套", "need": "外套形狀的紙、棉紙、膠水、兩件大外套", "prayer": "感謝神在不好的日子裡也作美好的事", "jesusLink": "神藉著惡事成就美意，在十字架上最清楚（使徒行傳 2:23）", "youngerChildren": "接力的時候只要穿上外套，不用扣釦子"}
+  },
+  "7": {
+   "en": {"song": "Trust and Obey", "iceBreaker": "Trust walk: in pairs, guide a partner whose eyes are closed around soft cushions", "craft": "Sunshine and rain mobile: hang a sun and a cloud, with “God is with me” between them", "need": "Card, yarn, cotton balls, crayons", "prayer": "Tell God about a sad thing, and thank him for staying near", "jesusLink": "Job knew that his Redeemer lives (Job 19:25)", "youngerChildren": "Pair each child with a grown-up for the trust walk"},
+   "zh": {"song": "信靠順服（Trust and Obey）", "iceBreaker": "信任走路：兩人一組，帶著閉眼睛的同伴繞過軟墊", "craft": "晴天雨天吊飾：掛上太陽和雲，中間寫「神與我同在」", "need": "卡紙、毛線、棉球、蠟筆", "prayer": "告訴神一件難過的事，謝謝祂在身邊", "jesusLink": "約伯知道他的救贖主活著（約伯記 19:25）", "youngerChildren": "信任走路時，每個孩子配一位大人"}
+  },
+  "8": {
+   "en": {"song": "Go Down, Moses", "iceBreaker": "Cross the sea: two helpers lift a blue sheet, and children cross while the path is open", "craft": "Parting sea: fold blue paper so that it opens to show people walking through", "need": "Blue paper, brown paper, crayons, a blue sheet", "prayer": "Thank God that he makes a way", "jesusLink": "God saves his people. They cannot save themselves (Exodus 14:13)", "youngerChildren": "Fold the sea first. They stick on people"},
+   "zh": {"song": "去吧，摩西（Go Down, Moses）", "iceBreaker": "過紅海：兩位大人舉起藍布，路打開的時候孩子走過去", "craft": "分開的海：摺藍紙，打開就看見人走過去", "need": "藍紙、咖啡色紙、蠟筆、一塊藍布", "prayer": "感謝神為我們開路", "jesusLink": "是神拯救百姓，他們救不了自己（出埃及記 14:13）", "youngerChildren": "海先摺好，孩子貼上人物"}
+  },
+  "9": {
+   "en": {"song": "Joshua Fought the Battle of Jericho", "iceBreaker": "March and shout: march around paper-cup walls seven times in silence, then shout and knock them down", "craft": "Trumpet: roll and decorate a paper trumpet", "need": "Paper cups, card, tape, stickers", "prayer": "Ask God to help us obey him", "jesusLink": "The walls fell by faith (Hebrews 11:30)", "youngerChildren": "March three times instead of seven, counting aloud"},
+   "zh": {"song": "約書亞攻打耶利哥（Joshua Fought the Battle of Jericho）", "iceBreaker": "繞城呼喊：安靜地繞紙杯城牆七圈，再大喊，把牆推倒", "craft": "號角：捲一支紙號角，再裝飾", "need": "紙杯、卡紙、膠帶、貼紙", "prayer": "求神幫助我們聽祂的話", "jesusLink": "城牆因著信倒塌（希伯來書 11:30）", "youngerChildren": "繞三圈就好，大聲數"}
+  },
+  "10": {
+   "en": {"song": "This Little Light of Mine", "iceBreaker": "Guess wet or dry: feel wool inside a bag and guess whether it is wet or dry", "craft": "Torch in a jar: make a paper jar with an orange flame that slides up", "need": "Brown card, orange tissue, glue, two pieces of wool, a bag", "prayer": "Ask God to help us when we feel small", "jesusLink": "God’s power works in weak people (2 Corinthians 12:9)", "youngerChildren": "Cut the jar and flame first"},
+   "zh": {"song": "我這小小的光（This Little Light of Mine）", "iceBreaker": "濕的還是乾的：摸袋子裡的羊毛，猜是濕還是乾", "craft": "瓶中火把：做一個紙瓶，橘色火焰可以往上推", "need": "咖啡色卡紙、橘色棉紙、膠水、兩塊羊毛、一個袋子", "prayer": "覺得自己很小的時候，求神幫助", "jesusLink": "神的能力在軟弱的人身上顯出來（哥林多後書 12:9）", "youngerChildren": "瓶子和火焰先剪好"}
+  },
+  "11": {
+   "en": {"song": "The Joy of the Lord Is My Strength", "iceBreaker": "Strong poses: copy the leader’s strong poses and freeze on “God is strong”", "craft": "Samson’s hair: glue yarn hair onto a paper face, then braid it. Say that Samson’s strength came from God, and his hair was only a sign that he belonged to God", "need": "Yarn, paper faces, glue", "prayer": "Thank God that he gives us strength", "jesusLink": "Samson only began to save Israel (Judges 13:5). Jesus saves completely", "youngerChildren": "Stick the yarn on loose. No braiding"},
+   "zh": {"song": "靠耶和華而得的喜樂是我的力量（The Joy of the Lord Is My Strength）", "iceBreaker": "大力士：跟著老師做有力的動作，聽到「神有能力」就停住", "craft": "參孫的頭髮：在紙臉上貼毛線頭髮，再編辮子。說明力氣是從神來的，頭髮只是他屬於神的記號", "need": "毛線、紙臉、膠水", "prayer": "感謝神給我們力量", "jesusLink": "參孫只是開始拯救以色列（士師記 13:5），耶穌的拯救是完全的", "youngerChildren": "毛線直接貼上，不用編辮子"}
+  },
+  "12": {
+   "en": {"song": "Blest Be the Tie That Binds", "iceBreaker": "Stay together: pairs hold a ribbon and cross the room without letting it go tight", "craft": "Wheat bundle: tie paper wheat into a bundle with a “thank you” tag for someone who cares for you", "need": "Yellow paper, ribbon, tags", "prayer": "Thank God for people who stay with us", "jesusLink": "Ruth is in the family line of Jesus (Matthew 1:5)", "youngerChildren": "A helper ties the bundle. They draw on the tag"},
+   "zh": {"song": "愛的聯繫（Blest Be the Tie That Binds）", "iceBreaker": "不分開：兩人拿著一條緞帶走過教室，不讓它拉緊", "craft": "一捆麥子：把紙麥穗綁成一捆，掛上「謝謝你」的卡片，送給照顧你的人", "need": "黃紙、緞帶、卡片", "prayer": "為陪伴我們的人感謝神", "jesusLink": "路得在耶穌的家譜裡（馬太福音 1:5）", "youngerChildren": "大人幫忙綁麥子，孩子在卡片上畫畫"}
+  },
+  "13": {
+   "en": {"song": "Here I Am, Lord", "iceBreaker": "Who called me? A child with closed eyes hears their name and points to the caller", "craft": "Samuel’s mat: make a paper Samuel who sits up from his mat when you pull a tab", "need": "Paper, card strips, cloth scraps, glue", "prayer": "Sit quietly for ten seconds, then say, “Speak, Lord, I am listening”", "jesusLink": "God tells us to listen to his Son (Matthew 17:5)", "youngerChildren": "Make the pull tab first. They decorate the mat"},
+   "zh": {"song": "我在這裡，主（Here I Am, Lord）", "iceBreaker": "誰叫我：閉著眼睛的孩子聽見自己的名字，指出是誰叫的", "craft": "撒母耳的床：拉一下紙條，紙做的撒母耳就坐起來", "need": "紙、卡紙條、碎布、膠水", "prayer": "安靜十秒，再說：「主啊，請說，僕人在聽。」", "jesusLink": "神叫我們聽祂的兒子（馬太福音 17:5）", "youngerChildren": "拉的紙條先做好，孩子裝飾床"}
+  },
+  "14": {
+   "en": {"song": "Only a Boy Named David", "iceBreaker": "Paper stones: throw five paper balls at a tall Goliath drawn on the wall", "craft": "Five smooth stones: decorate five paper stones, each with one word: God, is, always, with, me. The words are our reminder. The Bible gives the stones no special meaning", "need": "Gray paper, crayons, envelopes, a large sheet of paper", "prayer": "Ask God for courage", "jesusLink": "God wins the battle for us through Jesus (1 Corinthians 15:57)", "youngerChildren": "Draw a heart or a smile on each stone, not words"},
+   "zh": {"song": "小男孩大衛（Only a Boy Named David）", "iceBreaker": "紙石頭：對著牆上畫的高大歌利亞丟五顆紙球", "craft": "五顆光滑石子：裝飾五顆紙石子，每顆寫一個詞：神、永遠、和、我、同在。這些字是給我們的提醒，聖經沒有說石子有特別的意思", "need": "灰紙、蠟筆、信封、一張大紙", "prayer": "求神給我們勇氣", "jesusLink": "神藉著耶穌使我們得勝（哥林多前書 15:57）", "youngerChildren": "在石子上畫愛心或笑臉，不寫字"}
+  },
+  "15": {
+   "en": {"song": "What a Friend We Have in Jesus", "iceBreaker": "Friend facts: pairs have one minute to find three things they both like", "craft": "Friendship bracelet: thread beads for you, a friend and God", "need": "Yarn, large beads", "prayer": "Pray for a friend by name", "jesusLink": "Jesus calls us his friends (John 15:15)", "youngerChildren": "Use pipe cleaners and paper beads, not small beads"},
+   "zh": {"song": "耶穌恩友（What a Friend We Have in Jesus）", "iceBreaker": "朋友大發現：兩人一組，一分鐘內找出三樣都喜歡的東西", "craft": "友誼手環：串上代表自己、朋友和神的珠子", "need": "毛線、大珠子", "prayer": "說出一個朋友的名字，為他禱告", "jesusLink": "耶穌稱我們為朋友（約翰福音 15:15）", "youngerChildren": "用毛根和紙珠子，不用小珠子"}
+  },
+  "16": {
+   "en": {"song": "Open My Eyes, That I May See", "iceBreaker": "Wise choice: read a simple problem, and children move to the side of the room they would choose", "craft": "Wisdom crown: make a crown and write “God, help me choose what is right”", "need": "Card strips, stickers, tape", "prayer": "Ask God for wisdom at home and school", "jesusLink": "Jesus is greater than Solomon (Matthew 12:42)", "youngerChildren": "Tape the crown first. They add jewel stickers"},
+   "zh": {"song": "求主開我眼睛（Open My Eyes, That I May See）", "iceBreaker": "聰明的選擇：讀一個簡單的難題，孩子走到他選的那一邊", "craft": "智慧冠冕：做一頂冠冕，寫上「神啊，幫助我選對的事」", "need": "卡紙條、貼紙、膠帶", "prayer": "求神在家裡和學校給我們智慧", "jesusLink": "耶穌比所羅門更大（馬太福音 12:42）", "youngerChildren": "冠冕先黏好，孩子貼寶石貼紙"}
+  },
+  "17": {
+   "en": {"song": "What a Mighty God We Serve", "iceBreaker": "Build the altar: two teams stack 12 blocks without talking", "craft": "Altar with fire: glue 12 paper stones and add tissue flames", "need": "Gray paper, red and orange tissue, glue, 24 blocks", "prayer": "Tell God that he is the true God", "jesusLink": "God turns hearts back to him (1 Kings 18:37)", "youngerChildren": "Stack 6 blocks for each team. They tear the tissue"},
+   "zh": {"song": "我們的神有大能（What a Mighty God We Serve）", "iceBreaker": "築壇：兩隊不說話，各疊 12 塊積木", "craft": "有火的祭壇：貼 12 塊紙石頭，再加上棉紙火焰", "need": "灰紙、紅色和橘色棉紙、膠水、24 塊積木", "prayer": "對神說，祂是真神", "jesusLink": "神使人心回轉歸向祂（列王紀上 18:37）", "youngerChildren": "每隊疊 6 塊積木，孩子撕棉紙"}
+  },
+  "18": {
+   "en": {"song": "Give Me Oil in My Lamp", "iceBreaker": "Fill the jars: pass a cup of water down the line and fill as many cups as you can", "craft": "Overflowing jar: decorate a paper jar and add yellow paper oil spilling out, each drop with something God gives", "need": "Paper jars, yellow paper, glue, cups, water, a towel", "prayer": "Thank God for what he gives us", "jesusLink": "God gives us what we need (Philippians 4:19)", "youngerChildren": "Use big plastic cups. Cut the oil drops first"},
+   "zh": {"song": "求主加油在我燈裡（Give Me Oil in My Lamp）", "iceBreaker": "裝滿瓶子：一杯水一個傳一個，看能裝滿幾個杯子", "craft": "滿出來的瓶子：裝飾紙瓶，貼上流出來的黃色紙油，每一滴寫一樣神給的東西", "need": "紙瓶、黃紙、膠水、杯子、水、毛巾", "prayer": "為神所給的感謝祂", "jesusLink": "神供應我們所需要的（腓立比書 4:19）", "youngerChildren": "用大塑膠杯，油滴先剪好"}
+  },
+  "19": {
+   "en": {"song": "Who Did Swallow Jonah?", "iceBreaker": "Nineveh or Tarshish: name each wall and call a city. Children run the right way", "craft": "Fish with Jonah inside: make a paper-plate fish that opens to show Jonah praying", "need": "Paper plates, crayons, split pins", "prayer": "Thank God for second chances", "jesusLink": "Jesus compared his three days in the tomb to Jonah (Matthew 12:40)", "youngerChildren": "Put a picture on each wall. A helper adds the split pins"},
+   "zh": {"song": "是誰吞了約拿（Who Did Swallow Jonah?）", "iceBreaker": "尼尼微還是他施：給兩面牆取名字，喊出城市，孩子跑對的方向", "craft": "肚子裡有約拿的魚：做一條紙盤魚，打開看見約拿在禱告", "need": "紙盤、蠟筆、雙腳釘", "prayer": "感謝神再給我們機會", "jesusLink": "耶穌把自己在墳墓裡三天和約拿相比（馬太福音 12:40）", "youngerChildren": "牆上貼圖片，大人幫忙釘雙腳釘"}
+  },
+  "20": {
+   "en": {"song": "The B-I-B-L-E", "iceBreaker": "Find the lost book: search the room for a hidden scroll", "craft": "My scroll: write a short verse on paper, then roll it around two sticks", "need": "Paper, craft sticks, ribbon", "prayer": "Ask God to help us love his Word", "jesusLink": "All the Scriptures point to Jesus (Luke 24:44)", "youngerChildren": "Draw a picture on the scroll instead of a verse"},
+   "zh": {"song": "聖經（The B-I-B-L-E）", "iceBreaker": "找回那本書：在教室裡找藏起來的書卷", "craft": "我的書卷：在紙上寫一節短經文，用兩根棍子捲起來", "need": "紙、冰棒棍、緞帶", "prayer": "求神幫助我們愛祂的話", "jesusLink": "全部聖經都指向耶穌（路加福音 24:44）", "youngerChildren": "在書卷上畫圖，不寫經文"}
+  },
+  "21": {
+   "en": {"song": "Dare to Be a Daniel", "iceBreaker": "Sleeping lions: lie still while one child tries to make you laugh, without touching", "craft": "Lion mask: glue a paper mane onto a plate with the eyes already cut", "need": "Paper plates, orange and yellow strips, glue, craft sticks", "prayer": "Choose a time to pray each day", "jesusLink": "Daniel trusted God, and God rescued him (Daniel 6:23)", "youngerChildren": "Cut the eyes first and use sticky paper for the mane"},
+   "zh": {"song": "敢做但以理（Dare to Be a Daniel）", "iceBreaker": "睡覺的獅子：躺著不動，一個孩子逗大家笑，但不能碰人", "craft": "獅子面具：在挖好眼睛的紙盤上貼紙鬃毛", "need": "紙盤、橘色和黃色紙條、膠水、冰棒棍", "prayer": "選一個每天禱告的時間", "jesusLink": "但以理信靠神，神救了他（但以理書 6:23）", "youngerChildren": "眼睛先剪好，用貼紙做鬃毛"}
+  },
+  "22": {
+   "en": {"song": "Stand Up, Stand Up for Jesus", "iceBreaker": "May I come in? Children walk to the “king” only when he holds out the scepter", "craft": "Gold scepter: wrap a tube in gold paper and add “Speak up to help”", "need": "Card tubes, gold paper, stickers", "prayer": "Ask God to help us speak up for others", "jesusLink": "Esther risked her life for her people. Jesus gave his (John 10:11)", "youngerChildren": "Wrap the tube first. They decorate it"},
+   "zh": {"song": "為耶穌站立（Stand Up, Stand Up for Jesus）", "iceBreaker": "我可以進來嗎：「王」伸出金杖，孩子才能走過去", "craft": "金杖：用金色紙包紙筒，寫上「勇敢說話，幫助別人」", "need": "紙筒、金色紙、貼紙", "prayer": "求神幫助我們為別人說話", "jesusLink": "以斯帖為百姓冒生命危險，耶穌捨了生命（約翰福音 10:11）", "youngerChildren": "紙筒先包好，孩子裝飾"}
+  },
+  "23": {
+   "en": {"song": "Bind Us Together", "iceBreaker": "Team wall: everyone adds one box to a wall while two helpers try to distract them", "craft": "Our wall: each child decorates a paper brick with their name, then the class joins them", "need": "Paper bricks, crayons, tape, boxes", "prayer": "Ask God to help us work together", "jesusLink": "Even enemies saw that God had done it (Nehemiah 6:16)", "youngerChildren": "Draw their own face on the brick"},
+   "zh": {"song": "使我們合一（Bind Us Together）", "iceBreaker": "同心築牆：每個人放一個盒子，兩位大人在旁邊干擾", "craft": "我們的牆：每個孩子裝飾一塊寫了名字的紙磚，再合成一面牆", "need": "紙磚、蠟筆、膠帶、盒子", "prayer": "求神幫助我們同工", "jesusLink": "連敵人都看出是神做成的（尼希米記 6:16）", "youngerChildren": "在紙磚上畫自己的臉"}
+  },
+  "24": {
+   "en": {"song": "Away in a Manger", "iceBreaker": "No room: musical chairs, but nobody is out. Everyone squeezes onto fewer chairs", "craft": "Manger scene: fold a paper manger, add straw and lay a paper baby inside", "need": "Brown card, yellow paper strips, glue, chairs", "prayer": "Thank God for sending Jesus", "jesusLink": "He is the Savior, Christ the Lord (Luke 2:11)", "youngerChildren": "Fold the manger first. They tear the straw"},
+   "zh": {"song": "遠遠在馬槽裡（Away in a Manger）", "iceBreaker": "沒有地方：玩搶椅子，但沒有人出局，大家擠在越來越少的椅子上", "craft": "馬槽：摺一個紙馬槽，放稻草，再放進紙嬰孩", "need": "咖啡色卡紙、黃色紙條、膠水、椅子", "prayer": "感謝神差耶穌來", "jesusLink": "祂是救主，就是主基督（路加福音 2:11）", "youngerChildren": "馬槽先摺好，孩子撕稻草"}
+  },
+  "25": {
+   "en": {"song": "With Christ in the Vessel", "iceBreaker": "Storm and calm: make storm sounds with hands and feet. Stop at once on “Be still!”", "craft": "Rocking boat: make a paper-plate boat that rocks on blue waves", "need": "Paper plates, blue paper, craft sticks, glue", "prayer": "Tell Jesus about something scary", "jesusLink": "Wind and sea obey him (Mark 4:41)", "youngerChildren": "Make the boat first. They color the waves"},
+   "zh": {"song": "有基督在船上（With Christ in the Vessel）", "iceBreaker": "風暴和平靜：用手腳做風暴的聲音，聽到「靜了吧！」馬上停", "craft": "搖搖船：用紙盤做一艘在藍色波浪上搖的船", "need": "紙盤、藍紙、冰棒棍、膠水", "prayer": "告訴耶穌一件害怕的事", "jesusLink": "風和海都聽從祂（馬可福音 4:41）", "youngerChildren": "船先做好，孩子塗波浪"}
+  },
+  "26": {
+   "en": {"song": "Count Your Blessings", "iceBreaker": "Not enough: give out five paper loaves for the whole class, and find that it is not enough. Ask, “Who could make this enough?”", "craft": "Picnic basket: weave a paper basket and add five loaves and two fish", "need": "Paper strips, loaf and fish shapes, glue", "prayer": "Ask God to use the little we have", "jesusLink": "Jesus is the bread of life (John 6:35)", "youngerChildren": "Stick food on a paper basket. No weaving"},
+   "zh": {"song": "數算主恩（Count Your Blessings）", "iceBreaker": "不夠吃：只有五個紙餅要分給全班，發現不夠。問：「誰能讓它夠？」", "craft": "野餐籃：編一個紙籃子，放進五個餅和兩條魚", "need": "紙條、餅和魚形狀的紙、膠水", "prayer": "求神使用我們的一點點", "jesusLink": "耶穌是生命的糧（約翰福音 6:35）", "youngerChildren": "把食物貼在紙籃子上，不用編"}
+  },
+  "27": {
+   "en": {"song": "Turn Your Eyes Upon Jesus", "iceBreaker": "Eyes on the leader: cross the room on paper steps while looking only at the leader", "craft": "Peter on the waves: slide a paper Peter along a slot between blue waves, towards Jesus", "need": "Blue card, craft sticks, crayons", "prayer": "Ask Jesus to help us keep looking to him", "jesusLink": "Jesus is the Son of God (Matthew 14:33)", "youngerChildren": "Cut the slot first. They move Peter along"},
+   "zh": {"song": "當轉眼仰望耶穌（Turn Your Eyes Upon Jesus）", "iceBreaker": "看著老師：踩著紙腳印走過教室，眼睛只看老師", "craft": "水面上的彼得：讓紙彼得沿著波浪中間的縫走向耶穌", "need": "藍色卡紙、冰棒棍、蠟筆", "prayer": "求耶穌幫助我們一直看著祂", "jesusLink": "耶穌是神的兒子（馬太福音 14:33）", "youngerChildren": "縫先割好，孩子移動彼得"}
+  },
+  "28": {
+   "en": {"song": "Zacchaeus Was a Wee Little Man", "iceBreaker": "Can you see me? One child tries to see a picture behind a “crowd” of friends", "craft": "Zacchaeus in the tree: make a tree with leaves that lift to show Zacchaeus", "need": "Green and brown paper, glue, crayons", "prayer": "Pray for someone who feels left out", "jesusLink": "Jesus came to seek and save the lost (Luke 19:10)", "youngerChildren": "Tape the leaves first. They color and lift them"},
+   "zh": {"song": "矮小的撒該（Zacchaeus Was a Wee Little Man）", "iceBreaker": "看得見嗎：一個孩子想辦法看見「人群」後面的圖片", "craft": "樹上的撒該：做一棵樹，掀開葉子就看見撒該", "need": "綠色和咖啡色紙、膠水、蠟筆", "prayer": "為一個被冷落的人禱告", "jesusLink": "耶穌來尋找並拯救失喪的人（路加福音 19:10）", "youngerChildren": "葉子先黏好，孩子塗色和掀開"}
+  },
+  "29": {
+   "en": {"song": "The Wise Man Built His House Upon the Rock", "iceBreaker": "Storm test: teams build a small tower on a tray of sand or on a flat stone, then fan it with card", "craft": "Two houses: glue one house on real pebbles and one on sand", "need": "Card, pebbles, sand, glue, trays, blocks", "prayer": "Ask God to help us do what Jesus says", "jesusLink": "Wise people hear Jesus and do what he says (Matthew 7:24)", "youngerChildren": "Use large flat stones only, with a grown-up watching"},
+   "zh": {"song": "聰明人把房子蓋在磐石上（The Wise Man Built His House Upon the Rock）", "iceBreaker": "暴風雨測試：兩隊在沙盤上或平的石頭上蓋小塔，再用卡紙搧風", "craft": "兩間房子：一間貼在真的小石頭上，一間貼在沙子上", "need": "卡紙、小石頭、沙子、膠水、托盤、積木", "prayer": "求神幫助我們照耶穌的話去做", "jesusLink": "聰明人聽了耶穌的話就去做（馬太福音 7:24）", "youngerChildren": "只用大塊平的石頭，旁邊要有大人看著"}
+  },
+  "30": {
+   "en": {"song": "Read Your Bible, Pray Every Day", "iceBreaker": "Grow! Curl up like a seed, then act out each kind of ground", "craft": "Plant a seed: decorate a cup, add soil and plant a bean", "need": "Cups, soil, beans, stickers, water", "prayer": "Ask God to grow his Word in us", "jesusLink": "The seed is the good news of God’s Kingdom (Matthew 13:19)", "youngerChildren": "A helper adds the soil. They push in the bean"},
+   "zh": {"song": "天天讀經禱告（Read Your Bible, Pray Every Day）", "iceBreaker": "長大：像種子一樣縮起來，再演出每一種土地", "craft": "種一顆種子：裝飾杯子，放進泥土，種一顆豆子", "need": "杯子、泥土、豆子、貼紙、水", "prayer": "求神讓祂的話在我們心裡長大", "jesusLink": "種子是天國的好消息（馬太福音 13:19）", "youngerChildren": "大人放泥土，孩子把豆子壓進去"}
+  },
+  "31": {
+   "en": {"song": "Seek Ye First", "iceBreaker": "Treasure hunt: follow three picture clues to a treasure box", "craft": "Treasure chest: fold a paper chest. Inside, write “God’s Kingdom” and add a pearl sticker", "need": "Brown card, stickers, crayons, three clue cards", "prayer": "Ask God to help us put him first", "jesusLink": "We do not buy the Kingdom. God is glad to give it (Luke 12:32)", "youngerChildren": "Fold the chest first. They add a pearl sticker"},
+   "zh": {"song": "先求祂的國（Seek Ye First）", "iceBreaker": "尋寶：跟著三張圖片線索找到寶箱", "craft": "寶箱：摺一個紙寶箱，裡面寫「神的國」，貼上珍珠貼紙", "need": "咖啡色卡紙、貼紙、蠟筆、三張線索卡", "prayer": "求神幫助我們把祂放在第一", "jesusLink": "神的國不是我們買來的，神樂意賜給我們（路加福音 12:32）", "youngerChildren": "寶箱先摺好，孩子貼珍珠貼紙"}
+  },
+  "32": {
+   "en": {"song": "They’ll Know We Are Christians", "iceBreaker": "Big debt, small debt: pile 50 blocks in one child’s arms and one in another’s. Compare them", "craft": "Forgiveness heart: write a hurt on paper, tear it up, and glue the pieces under a big heart", "need": "Red paper, scrap paper, glue, 51 blocks", "prayer": "Ask God to help us forgive someone", "jesusLink": "We forgive because God forgave us in Christ (Ephesians 4:32)", "youngerChildren": "Draw an angry face, then cover it with a heart"},
+   "zh": {"song": "因愛認出我們（They’ll Know We Are Christians）", "iceBreaker": "大債小債：一個孩子抱 50 塊積木，另一個抱一塊，比一比", "craft": "饒恕的心：把受傷的事寫在紙上，撕掉，貼在大愛心下面", "need": "紅紙、廢紙、膠水、51 塊積木", "prayer": "求神幫助我們饒恕一個人", "jesusLink": "神在基督裡饒恕我們，所以我們饒恕人（以弗所書 4:32）", "youngerChildren": "畫一張生氣的臉，再用愛心蓋住"}
+  },
+  "33": {
+   "en": {"song": "Jesu, Jesu, Fill Us with Your Love", "iceBreaker": "Bandage relay: teams take turns wrapping a helper’s arm with paper", "craft": "Helping hands kit: trace a hand, add a bandage, and write one way to help", "need": "Paper, bandages, crayons, toilet paper", "prayer": "Ask God to show us who needs help", "jesusLink": "Jesus says, “You go, and do likewise” (Luke 10:37)", "youngerChildren": "A helper traces the hand. They add the bandage"},
+   "zh": {"song": "使我們充滿祢的愛（Jesu, Jesu, Fill Us with Your Love）", "iceBreaker": "包紮接力：兩隊輪流用紙包大人的手臂", "craft": "幫助的手：描下手的形狀，貼上繃帶，寫一個幫助人的方法", "need": "紙、OK 繃、蠟筆、衛生紙", "prayer": "求神讓我們看見誰需要幫助", "jesusLink": "耶穌說：「你去，照樣作吧。」（路加福音 10:37）", "youngerChildren": "大人描手，孩子貼繃帶"}
+  },
+  "34": {
+   "en": {"song": "I Am Jesus’ Little Lamb", "iceBreaker": "Find the missing sheep: see the full lesson above", "craft": "My own little sheep: see the full lesson above", "need": "See the full lesson above", "prayer": "Thank God that he looks for us", "jesusLink": "Jesus is the good shepherd (John 10:11)", "youngerChildren": "Write the names and cut the pieces first", "steps": [{"todo": ["Greet each child by name at the door.", "Sing it once, one line at a time.", "Sing it again with sheep actions."], "say": "Today we'll meet a shepherd who lost something very important.", "younger": "Actions only. They do not need to know the words.", "need": "Song: I Am Jesus’ Little Lamb. A speaker"}, {"todo": ["Count the 9 paper sheep on the wall together.", "Children search for number 10. Call warm or cold.", "Cheer when it is found."], "say": "We still had nine. Why did we look for just one?", "younger": "Let them search with a grown-up.", "need": "10 paper sheep, 1 hidden before class"}, {"todo": ["Sit in a circle and read the story pages slowly.", "Baa together, search together, then cheer.", "Ask who is like the shepherd, and who is like the sheep."], "say": "The sheep is like you and me. When we turn back to God, there is joy in heaven.", "younger": "Tell it in three short lines, and point to each picture.", "need": "iPad with the story open"}, {"todo": ["Write each child’s name on the back of a plate.", "Glue on cotton balls, then the face and legs.", "Tape on a yarn loop to hang it up."], "say": "This sheep has your name. God knows your name too.", "younger": "Give them cut pieces, a sticker face and big cotton balls.", "need": "Plates, cotton balls, black card, glue, yarn"}, {"todo": ["Retell the story in four sentences.", "Ask the five questions. Little ones can point to the pictures.", "Ask who might feel left out this week."], "say": "What does this story show us about God?", "younger": "Read the three choices slowly, and let them point.", "need": "The answer key"}, {"todo": ["Say the verse together, loudly, then in a whisper.", "Pray one line at a time, and let them repeat.", "Send the sheep home with a job: ask someone alone to play."], "say": "Dear God, thank you that you look for me when I am lost. Amen.", "younger": "They say only, “I have found my sheep!”", "need": "Each child’s finished sheep"}]},
+   "zh": {"song": "我是耶穌小羊（I Am Jesus’ Little Lamb）", "iceBreaker": "找不見的羊：看上面的完整教案", "craft": "我的小羊：看上面的完整教案", "need": "看上面的完整教案", "prayer": "感謝神尋找我們", "jesusLink": "耶穌是好牧人（約翰福音 10:11）", "youngerChildren": "先寫好名字，剪好紙片", "steps": [{"todo": ["在門口叫每個孩子的名字，歡迎他們。", "一句一句教，先唱一遍。", "加上小羊的動作再唱一次。"], "say": "今天我們要認識一個牧羊人，他不見了一樣很重要的東西。", "younger": "只做動作就好，不用會唱歌詞。", "need": "詩歌〈我是耶穌小羊〉、喇叭"}, {"todo": ["一起數牆上的 9 隻紙羊。", "孩子們找第 10 隻羊。靠近就喊「熱」，遠離就喊「冷」。", "找到的時候，大家一起歡呼。"], "say": "我們還有九隻，為什麼要找那一隻？", "younger": "讓他們和大人一起找。", "need": "10 隻紙羊，上課前先藏好 1 隻"}, {"todo": ["圍成一圈坐下，慢慢讀故事。", "一起學羊叫，一起找，再一起歡呼。", "問：「誰像牧羊人？誰像羊？」"], "say": "羊就像你和我。我們回轉歸向神，天上就充滿喜樂。", "younger": "用三句短短的話來講，邊講邊指圖片。", "need": "iPad，打開故事"}, {"todo": ["在紙盤背面寫上每個孩子的名字。", "貼上棉球，再貼上臉和腳。", "貼上毛線圈，可以掛起來。"], "say": "這隻羊有你的名字。神也知道你的名字。", "younger": "給他們剪好的紙片、臉部貼紙和大棉球。", "need": "紙盤、棉球、黑色卡紙、膠水、毛線"}, {"todo": ["用四句話再講一次故事。", "問那五個問題。年紀小的孩子可以用手指圖片。", "問：「這個星期，誰可能覺得被冷落？」"], "say": "這個故事讓我們看見神是怎樣的？", "younger": "慢慢唸三個選項，讓他們用手指。", "need": "解答"}, {"todo": ["一起唸經文，先大聲，再小聲。", "一句一句帶著禱告，讓孩子跟著說。", "把羊帶回家，還有一個任務：找一個孤單的人一起玩。"], "say": "親愛的神，謝謝祢在我迷路的時候來找我。阿們。", "younger": "他們只要說：「我的羊找到了！」", "need": "每個孩子做好的羊"}]}
+  },
+  "35": {
+   "en": {"song": "I’ve Got the Joy, Joy, Joy, Joy", "iceBreaker": "Run home: children tiptoe away and run back when the “father” opens his arms", "craft": "Hugging father: make a paper father whose long arms fold around the son", "need": "Card, crayons, split pins", "prayer": "Thank God that he welcomes us home", "jesusLink": "The Father welcomes everyone who turns back (Luke 15:20–24)", "youngerChildren": "Attach the arms first. They practice the hug"},
+   "zh": {"song": "我有喜樂在心裡（I’ve Got the Joy, Joy, Joy, Joy）", "iceBreaker": "跑回家：孩子悄悄走開，「父親」張開手臂就跑回來", "craft": "擁抱的父親：做一個紙父親，長長的手臂抱住兒子", "need": "卡紙、蠟筆、雙腳釘", "prayer": "感謝神歡迎我們回家", "jesusLink": "父親歡迎每一個回轉的人（路加福音 15:20–24）", "youngerChildren": "手臂先釘好，孩子練習擁抱"}
+  },
+  "36": {
+   "en": {"song": "Take My Life and Let It Be", "iceBreaker": "What can you do? Each child shows one thing they can do, and everyone copies it", "craft": "My gifts: open a paper coin purse and add coins that each name something you can do for others", "need": "Yellow circles, brown paper, glue, crayons", "prayer": "Thank God that he loves us first, and ask him to help us use our gifts", "jesusLink": "We are saved by grace, then we serve (Ephesians 2:8–10)", "youngerChildren": "Draw one thing they can do on a big coin"},
+   "zh": {"song": "獻上我的生命（Take My Life and Let It Be）", "iceBreaker": "你會什麼：每個孩子做一件他會的事，大家跟著做", "craft": "我的恩賜：打開紙錢包，每枚錢幣寫一件你能為別人做的事", "need": "黃色圓紙、咖啡色紙、膠水、蠟筆", "prayer": "感謝神先愛我們，求祂幫助我們善用恩賜", "jesusLink": "我們靠恩典得救，然後服事（以弗所書 2:8–10）", "youngerChildren": "在一枚大錢幣上畫一件他會做的事"}
+  },
+  "37": {
+   "en": {"song": "Jesus Loves Me", "iceBreaker": "Kind words circle: pass a paper heart. Each child says something kind to the next", "craft": "Cross of love: fill a paper cross with small torn hearts", "need": "Card crosses, red paper, glue", "prayer": "Thank Jesus quietly for his love", "jesusLink": "Christ died for our sins (1 Corinthians 15:3)", "youngerChildren": "Use large pieces of torn paper"},
+   "zh": {"song": "耶穌愛我（Jesus Loves Me）", "iceBreaker": "好話圈：傳一顆紙愛心，每個孩子對下一位說一句好話", "craft": "愛的十字架：用撕碎的小愛心貼滿紙十字架", "need": "卡紙十字架、紅紙、膠水", "prayer": "安靜地感謝耶穌的愛", "jesusLink": "基督為我們的罪死了（哥林多前書 15:3）", "youngerChildren": "用大片的碎紙"}
+  },
+  "38": {
+   "en": {"song": "Christ the Lord Is Risen Today", "iceBreaker": "What’s inside? Open boxes one by one. The last is empty, and that is the good news", "craft": "Empty tomb: make a paper-plate tomb with a stone that rolls away", "need": "Paper plates, gray card, split pins, four boxes", "prayer": "Thank God that Jesus is alive", "jesusLink": "He is not here. He is risen (Luke 24:6)", "youngerChildren": "Attach the stone first. They roll it away"},
+   "zh": {"song": "基督我主今復活（Christ the Lord Is Risen Today）", "iceBreaker": "裡面有什麼：一個一個打開盒子。最後一個是空的，這就是好消息", "craft": "空墳墓：用紙盤做一個墳墓，石頭可以滾開", "need": "紙盤、灰色卡紙、雙腳釘、四個盒子", "prayer": "感謝神，耶穌活著", "jesusLink": "祂不在這裡，已經復活了（路加福音 24:6）", "youngerChildren": "石頭先釘好，孩子把它滾開"}
+  },
+  "39": {
+   "en": {"song": "Spirit of the Living God", "iceBreaker": "Hello around the world: learn to say hello in four languages", "craft": "Flame headband: make a headband with paper flames", "need": "Card strips, red and orange paper, tape", "prayer": "Ask the Holy Spirit to help us tell others", "jesusLink": "Everyone who calls on the Lord will be saved (Acts 2:21)", "youngerChildren": "Learn hello in two languages. Use flame stickers"},
+   "zh": {"song": "永生神的靈（Spirit of the Living God）", "iceBreaker": "世界各地說你好：學四種語言的「你好」", "craft": "火焰頭帶：做一條有紙火焰的頭帶", "need": "卡紙條、紅色和橘色紙、膠帶", "prayer": "求聖靈幫助我們告訴別人", "jesusLink": "求告主名的都必得救（使徒行傳 2:21）", "youngerChildren": "學兩種語言的「你好」，用火焰貼紙"}
+  },
+  "40": {
+   "en": {"song": "I Have Decided to Follow Jesus", "iceBreaker": "Turn around: walk one way, then turn and go the other way on “Jesus!”", "craft": "Before and after Paul: make a two-sided face, one angry and one glad, on a stick", "need": "Paper plates, crayons, craft sticks", "prayer": "Thank Jesus that he can change us", "jesusLink": "Jesus came to save sinners, even Paul (1 Timothy 1:15)", "youngerChildren": "They draw only the two mouths"},
+   "zh": {"song": "我已決定要跟隨耶穌（I Have Decided to Follow Jesus）", "iceBreaker": "轉過來：往一個方向走，聽到「耶穌！」就轉身往回走", "craft": "以前和以後的保羅：做一張兩面臉，一面生氣，一面高興", "need": "紙盤、蠟筆、冰棒棍", "prayer": "感謝耶穌能改變我們", "jesusLink": "耶穌來拯救罪人，連保羅也是（提摩太前書 1:15）", "youngerChildren": "只要畫兩個嘴巴"}
+  },
+  "41": {
+   "en": {"song": "Soon and Very Soon", "iceBreaker": "No more: name something sad, and everyone answers, “No more!”", "craft": "Shining city: build a bright city collage with paper gates and a river", "need": "Shiny paper, blue paper, pearl stickers, glue", "prayer": "Thank God for the new world he promises", "jesusLink": "Whoever is thirsty may come (Revelation 22:17)", "youngerChildren": "Use large shiny pieces and stickers"},
+   "zh": {"song": "快了，很快了（Soon and Very Soon）", "iceBreaker": "不再有了：說一件難過的事，大家回答：「不再有了！」", "craft": "發光的城：用亮亮的紙、紙城門和一條河拼出一座城", "need": "亮面紙、藍紙、珍珠貼紙、膠水", "prayer": "感謝神應許的新天新地", "jesusLink": "口渴的人都可以來（啟示錄 22:17）", "youngerChildren": "用大片的亮紙和貼紙"}
+  }
+ }
+}

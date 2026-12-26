@@ -71,6 +71,30 @@ export function boardKey(board) {
   return (h >>> 0).toString(36);
 }
 
+/** The board for the class: always the same one, so every iPad in class shows it. */
+export function classBoard(id, season, name, level, device) {
+  let seed = 2166136261;
+  for (const c of `class.${id}.${season}.${name}`) seed = Math.imul(seed ^ c.charCodeAt(0), 16777619);
+  return { seed: seed >>> 0, level, device, tries: 0, finished: false, state: {}, written: level === season + 1, key: null };
+}
+
+/** The words of Missing letter in the order of the board, and the letters that are missing. */
+export function missing(full, seed, level, season, lang) {
+  const help = level - season - 1;
+  const r = rng(seed);
+  let words = r.shuffle(full.missing[lang][season].words);
+  if (help < 0) words = words.slice(0, -1); // Easier: one word fewer
+  // Harder: the middle letter is missing, and later two letters in each word.
+  // A word of two characters always keeps one, with more characters to choose from.
+  const middle = help > 0 && level === 3 && lang === 'en';
+  const gaps = words.flatMap((w, row) => {
+    const n = [...w.word].length;
+    const places = middle ? [Math.floor((n - 1) / 2)] : help > 0 && n > 2 ? [w.gap, (w.gap + n - 1) % n] : [w.gap];
+    return places.sort((a, b) => a - b).map((at) => ({ row, at, letter: [...w.word][at] }));
+  });
+  return { words, gaps, middle, help, r };
+}
+
 /** Three sums at one level. "words" says which written question the numbers go into. */
 export function sums(seed, level) {
   const r = rng(seed);

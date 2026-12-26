@@ -1,6 +1,6 @@
 // Made by tools/build.mjs. Do not change by hand.
-self.APP_VERSION = '1.0.0-phase3';
-self.APP_HASH = 'f8bad5fa09';
+self.APP_VERSION = '1.0.0-phase4';
+self.APP_HASH = 'bdce9d77d9';
 self.APP_FILES = [
  "./index.html",
  "./style.css",
@@ -37,12 +37,18 @@ self.APP_FILES = [
  "./js/session.js",
  "./js/sound.js",
  "./js/store.js",
+ "./js/teacher/answers.js",
+ "./js/teacher/lesson.js",
+ "./js/teacher/lessons.js",
+ "./js/teacher/state.js",
  "./js/ui.js",
  "./js/voice.js",
  "./content/app-text.json",
+ "./content/lessons.json",
  "./content/questions.json",
  "./content/stories.json",
  "./content/stories/34.json",
+ "./content/sums.json",
  "./content/verses.json",
  "./art/b_esther.webp",
  "./art/b_king.webp",

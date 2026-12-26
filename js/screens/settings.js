@@ -1,4 +1,4 @@
-import { el, art, button, page, wideButton, comingSoon, dayBackground, isWide } from '../ui.js';
+import { el, art, button, page, wideButton, dayBackground, isWide } from '../ui.js';
 import { t, pick, getLang } from '../i18n.js';
 import { go, redraw } from '../router.js';
 import { data } from '../content.js';
@@ -12,6 +12,7 @@ export default function settings({ from }) {
   // From the login page, Settings belongs to the player who played last.
   const p = player() || store.getPlayer(store.getApp().last) || store.listPlayers()[0] || null;
   const wide = isWide();
+  const changePin = () => go('pin', { to: 'change', params: { from } });
   const change = (values) => { Object.assign(p, values); store.save(p); apply(p); redraw(); };
   const choice = (label, options, value, onPick) => el('div', { class: 'row' }, el('span', {}, label),
     el('div', { class: 'choice', role: 'group', 'aria-label': label, style: `--n:${options.length}` }, options.map(([v, words, l]) => {
@@ -36,12 +37,12 @@ export default function settings({ from }) {
   });
   const onOff = (label, key) => p && choice(label, [[false, t('off')], [true, t('on')]], p[key], (v) => change({ [key]: v }));
   const sound = card(wide ? t('sound') : null, onOff(t('readAloud'), 'readAloud'), onOff(t('soundEffects'), 'effects'),
-    el('div', { class: 'row' }, el('span', {}, t(wide ? 'teacherPicture' : 'teacher')), el('div', { class: 'faces' }, !wide && button('soft', null, comingSoon, t('changePin')), teacherFaces)));
+    el('div', { class: 'row' }, el('span', {}, t(wide ? 'teacherPicture' : 'teacher')), el('div', { class: 'faces' }, !wide && button('soft', null, changePin, t('changePin')), teacherFaces)));
   const verse = data.verses[34];
   const quote = getLang() === 'zh' ? `「${verse.zh.text}」` : verse.en.text;
   const record = card(t('recordVerse'), wide && el('p', {}, quote), wideButton(t('record'), () => go('recordings', { from }), { gold: true, mark: 'mic' }));
   record.classList.add('record');
-  const grown = wide && card(t('grownUps'), el('div', { class: 'row' }, el('span', {}, t('teacherPin')), button('soft', null, comingSoon, t('change'))));
+  const grown = wide && card(t('grownUps'), el('div', { class: 'row' }, el('span', {}, t('teacherPin')), button('soft', t('changePin'), changePin, t('change'))));
   const bible = button('bibleline', null, () => go('bibleText', { from }), t('bibleText'));
   const back = () => go(from === 'login' ? 'login' : 'map');
   return { node: page({ background: dayBackground(), cls: 'settings', bar: { title: t('settings'), onBack: back, onHome: () => go(player() ? 'map' : 'login') } },

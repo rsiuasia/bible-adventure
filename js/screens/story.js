@@ -3,7 +3,7 @@ import { t, pick, getLang } from '../i18n.js';
 import { go } from '../router.js';
 import { data, story as find, gameList, built, hasSeason } from '../content.js';
 import * as store from '../store.js';
-import { player } from '../session.js';
+import { player, inClass } from '../session.js';
 
 const pictures = { maze: 'i_maze', match: 'i_sheep', odd: 'i_fish', sounds: { en: 'i_sh', zh: 'i_bo' }, crossword: { en: 'i_abc', zh: 'i_zi' }, sums: 'i_sum', balance: 'i_scale' };
 
@@ -66,7 +66,7 @@ export default function storyHome({ id, season: wanted }) {
     return b;
   };
   const home = id === 34 ? `s_stop_${d}` : s.art.scene[d];
-  return { node: page({ background: s.art.background[d], cls: 'story', bar: { title: pick(s.title), sub: pick(s.passage), onBack: () => go('map') } },
+  return { node: page({ background: s.art.background[d], cls: 'story', bar: { title: pick(s.title), sub: pick(s.passage), onBack: () => (inClass() ? go('pin', { to: 'lesson', params: { id } }) : go('map')) } },
     el('div', { class: 'home' },
       el('div', { class: 'scene' }, art(home, '', pick(full.pages[3]?.alt)), el('p', {}, pick(s.message))),
       el('div', { class: 'parts' },

@@ -1,23 +1,12 @@
 import { el, thing, button } from '../ui.js';
 import { t, getLang } from '../i18n.js';
-import { rng } from '../rng.js';
+import * as make from './generate.js';
 import { tilt } from './choices.js';
 
 export default function missing({ board, full, season, level, say, save, done, right, wrong }) {
   const lang = getLang();
   const set = full.missing[lang][season];
-  const help = level - season - 1;
-  const r = rng(board.seed);
-  let words = r.shuffle(set.words);
-  if (help < 0) words = words.slice(0, -1); // Easier: one word fewer
-  // Harder: the middle letter is missing, and later two letters in each word.
-  // A word of two characters always keeps one, with more characters to choose from.
-  const middle = help > 0 && level === 3 && lang === 'en';
-  const gaps = words.flatMap((w, row) => {
-    const n = [...w.word].length;
-    const places = middle ? [Math.floor((n - 1) / 2)] : help > 0 && n > 2 ? [w.gap, (w.gap + n - 1) % n] : [w.gap];
-    return places.sort((a, b) => a - b).map((at) => ({ row, at, letter: [...w.word][at] }));
-  });
+  const { words, gaps, middle, help, r } = make.missing(full, board.seed, level, season, lang);
   const mine = (board.state[lang] ??= { n: 0 });
   if (board.finished) mine.n = gaps.length;
   const others = middle ? full.missing.en[2].tiles : help > 0 && words.every((w) => [...w.word].length === 2) ? [...set.tiles, ...words.flatMap((w) => [...w.word])] : set.tiles;

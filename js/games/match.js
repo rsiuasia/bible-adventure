@@ -4,7 +4,7 @@ import * as make from './generate.js';
 import { choiceCard, tilt } from './choices.js';
 
 // Columns and tallest row for each number of cards, on a wide and a tall screen.
-const shape = { wide: { 6: [3, 19.6], 8: [4, 19.6], 9: [3, 14.4], 12: [4, 14.4], 16: [4, 10.5] }, tall: { 6: [2, 10.4], 8: [2, 7.8], 9: [3, 10.4], 12: [3, 7.8], 16: [4, 7.8] } };
+export const shape = { wide: { 6: [3, 19.6], 8: [4, 19.6], 9: [3, 14.4], 12: [4, 14.4], 16: [4, 10.5] }, tall: { 6: [2, 10.4], 8: [2, 7.8], 9: [3, 10.4], 12: [3, 7.8], 16: [4, 7.8] } };
 
 export default function match({ board, full, say, save, done, right, wrong }) {
   const words = full.match;

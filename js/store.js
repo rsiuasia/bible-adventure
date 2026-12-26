@@ -5,6 +5,8 @@ export const MAX_PLAYERS = 6;
 export const STORIES = 41;
 /** The test player. Only there when the page is opened with ?preview=1. */
 export const PREVIEW = 'preview';
+/** The class. Teacher mode plays with it, so no child's progress is changed. */
+export const CLASS = 'class';
 const APP = 'ba.app';
 const key = (id) => 'ba.player.' + id;
 let appVersion = '';
@@ -36,7 +38,7 @@ export function init(version, preview = false) {
   // Find any player whose name dropped out of the list.
   for (let i = 0; i < localStorage.length; i++) {
     const m = /^ba\.player\.(\w+)$/.exec(localStorage.key(i));
-    if (m && m[1] !== PREVIEW && !app.order.includes(m[1])) app.order.push(m[1]);
+    if (m && m[1] !== PREVIEW && m[1] !== CLASS && !app.order.includes(m[1])) app.order.push(m[1]);
   }
   app.order = app.order.filter((id) => {
     const p = read(key(id));
@@ -65,6 +67,15 @@ export function addPlayer(name, picture, lang) {
   save(p);
   save(p); // the second save makes the safe copy
   saveApp({ order: [...app.order, id], last: id });
+  return p;
+}
+/** The class starts afresh each day. On the same day it carries on where it was. */
+export function classPlayer(lang) {
+  const day = new Date().toDateString();
+  let p = players.get(CLASS) || read(key(CLASS));
+  if (!p || p.day !== day) p = { ...newPlayer(CLASS, 'Class', 'g1', lang), open: 3, day };
+  p.lang = lang;
+  players.set(CLASS, p);
   return p;
 }
 export function save(p) { p.appVersion = appVersion; write(key(p.id), p); }
