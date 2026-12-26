@@ -36,7 +36,8 @@ export async function startRecording() {
   const recorder = new MediaRecorder(stream, type ? { mimeType: type } : {});
   const parts = [];
   recorder.ondataavailable = (e) => { if (e.data.size) parts.push(e.data); };
-  recorder.start();
+  // Waits until sound really comes in, so the first word is not lost.
+  await new Promise((resolve) => { recorder.onstart = resolve; setTimeout(resolve, 3000); recorder.start(); });
   const end = () => new Promise((resolve) => {
     // The microphone must close, or the iPad plays everything very softly.
     const close = () => { stream.getTracks().forEach((x) => x.stop()); resolve(); };

@@ -24,8 +24,9 @@ export default function recordings({ from, l = getLang() }) {
     busy = true;
     try {
       const blob = keep ? await session.finish() : await session.cancel();
-      if (keep && blob?.size) { await saveRecording(key, blob); have.add(key); }
-    } catch (e) { console.warn('Could not save the recording', e.name); if (!gone) guideSays(t('notSaved')); }
+      if (keep && !blob?.size) throw new Error('no sound');
+      if (keep) { await saveRecording(key, blob); have.add(key); }
+    } catch (e) { console.warn('Could not save the recording', e.message); if (!gone) guideSays(t('notSaved')); }
     now = null;
     busy = false;
     paint();
