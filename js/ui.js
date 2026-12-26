@@ -1,0 +1,83 @@
+// Shared building blocks: elements, icons, top bar, buttons, guide, backgrounds.
+import { t } from './i18n.js';
+import { go } from './router.js';
+import { play } from './sound.js';
+
+export function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'class') node.className = v;
+    else if (k === 'style') node.style.cssText = v;
+    else if (k.startsWith('on')) node.addEventListener(k.slice(2), v);
+    else node.setAttribute(k, v === true ? '' : v);
+  }
+  node.append(...children.flat(9).filter((c) => c !== null && c !== undefined && c !== false));
+  return node;
+}
+
+const paths = {
+  back: '<path d="M20 6L10 16l10 10"/>',
+  home: '<path d="M5 15L16 6l11 9M8 14v12h16V14"/>',
+  exit: '<path d="M8 8l16 16M24 8L8 24"/>',
+  next: '<path d="M6 16h20M18 8l8 8-8 8"/>',
+  check: '<path d="M7 17l6 6L25 10"/>',
+  plus: '<path d="M16 6v20M6 16h20"/>',
+  lock: '<rect x="7" y="14" width="18" height="13" rx="3"/><path d="M11 14v-4a5 5 0 0 1 10 0v4"/>',
+  speaker: '<path d="M5 13v6h5l7 6V7l-7 6ZM22 12q3 4 0 8M25 9q6 7 0 14"/>',
+  bulb: '<path d="M12 22h8M13 27h6M16 5a8 8 0 0 0-5 14c1 1 1 2 1 3h8c0-1 0-2 1-3a8 8 0 0 0-5-14Z"/>',
+  mic: '<rect x="12" y="4" width="8" height="14" rx="4"/><path d="M7 15q0 8 9 8t9-8M16 23v5"/>',
+};
+export function icon(name, cls = '') {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('viewBox', '0 0 32 32');
+  s.setAttribute('aria-hidden', 'true');
+  s.setAttribute('class', 'icon ' + cls);
+  s.innerHTML = paths[name];
+  return s;
+}
+export const art = (name, cls = '', alt = '') => el('img', { src: `./art/${name}.webp`, alt, class: cls, draggable: 'false' });
+export const isWide = () => document.documentElement.classList.contains('wide');
+export const device = () => (isWide() ? 'ipad' : 'iphone');
+
+/** Every button goes through here, so each has a sound and a name. */
+export function button(cls, label, onTap, ...children) {
+  return el('button', { type: 'button', class: cls, 'aria-label': label, onclick: (e) => { play('tap'); onTap(e); } }, ...children);
+}
+export const roundButton = (name, label, onTap, cls = '') => button('round ' + cls, label, onTap, icon(name));
+export const wideButton = (label, onTap, { gold = false, mark = null, cls = '' } = {}) =>
+  button(`btn ${gold ? 'gold' : ''} ${cls}`, null, onTap, el('span', {}, label), mark && icon(mark));
+
+export function topBar({ title, sub, onBack, onHome, onExit }) {
+  return el('header', { class: 'top' },
+    roundButton('back', t('back'), onBack),
+    roundButton('home', t('home'), onHome || (() => go('map'))),
+    el('div', { class: 'title' }, el('h1', {}, title), sub && el('div', { class: 'sub' }, sub)),
+    el('div', { class: 'gap' }),
+    roundButton('exit', t('exit'), onExit || (() => go('login'))));
+}
+/** A full page: painted background, top bar, content. */
+export function page({ background, dark = false, cls = '', bar }, ...children) {
+  return el('div', { class: `page ${dark ? 'dark' : ''} ${cls}` }, art(background, 'bg'), el('div', { class: 'column' }, bar && topBar(bar), ...children));
+}
+export const dayBackground = () => `s_day_${device()}`;
+export const speakerButton = (onTap) => roundButton('speaker', t('readAloudBtn'), onTap, 'pale speaker');
+export const badge = (name) => el('span', { class: 'badge' }, icon(name));
+
+/** The guide says something in a card over the screen. */
+export function guideSays(words) {
+  const layer = document.getElementById('overlay');
+  const close = () => layer.replaceChildren();
+  layer.replaceChildren(el('div', { class: 'veil', onclick: (e) => { if (e.target === e.currentTarget) close(); } },
+    el('div', { class: 'card say', role: 'dialog', 'aria-modal': 'true' },
+      art('i_wise', 'wise', t('guide')), el('p', {}, words), wideButton(t('close'), close, { gold: true }))));
+  layer.querySelector('.btn').focus({ preventScroll: true });
+}
+export const comingSoon = () => guideSays(t('comingSoon'));
+
+/** Loads pictures early, so they never pop in. */
+const kept = new Map();
+export function preload(names) {
+  for (const n of names) if (n && !kept.has(n)) { const i = new Image(); i.src = `./art/${n}.webp`; i.decode?.().catch(() => {}); kept.set(n, i); }
+}
+export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
