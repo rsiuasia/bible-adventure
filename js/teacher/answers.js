@@ -97,7 +97,7 @@ export default function answers({ id, season = 1, tab = 'games', from = 'lesson'
       missing: () => { const m = boardOf(id, season, 'missing'); return line(t('missingLetters'), make.missing(full, m.seed, m.level, season, lang).gaps.map((g) => g.letter).join(t('listComma'))); },
     };
     const order = ['maze', 'match', 'path', 'wordsearch', 'sounds', 'crossword', 'wordpicture', 'differences', 'next', 'odd', 'missing'].filter((g) => gameList(s).includes(g));
-    return [el('div', { class: `answergrid ${order.includes('sounds') && order.includes('match') ? '' : 'even'}` }, order.map((g) => known[g]()), numbers(full), across(t('verse' + season), lang === 'zh' ? ['「', ...verse, '」'] : verse))];
+    return [el('div', { class: `answergrid ${['match', 'sounds', 'odd', 'missing'].every((g) => order.includes(g)) ? '' : 'even'}` }, order.map((g) => known[g]()), numbers(full), across(t('verse' + season), lang === 'zh' ? ['「', ...verse, '」'] : verse))];
   }
   const questions = () => (list.length ? el('ol', { class: 'answerlist' }, list.map((q) => el('li', {}, el('b', {}, String(q.number)), el('div', {}, el('p', {}, pick(q).ask), el('p', { class: 'yes' }, pick(q).answer), pick(q).talk && el('p', { class: 'talkline' }, `${t('talkAbout')}${t('comma')}${pick(q).talk}`)))))
     : el('p', { class: 'soonline' }, t('comingSoon')));
